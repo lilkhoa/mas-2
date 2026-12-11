@@ -6,13 +6,13 @@ dataset: tên tập dữ liệu đang huấn luyện
 
 model_summary: tóm tắt kiến trúc mô hình đang huấn luyện
 
-detection: hiện tượng bất thường đã phát hiện ở bước trước (status, evidence_epochs, explanation)
+detection: hiện tượng bất thường đã phát hiện ở bước trước
 
-current_config: toàn bộ cấu hình huấn luyện đang áp dụng (optimizer, learning_rate, momentum, weight_decay, grad_clip_norm, batch_size, hidden_activation, use_batchnorm, weight_init, ...)
+current_config: toàn bộ cấu hình huấn luyện đang áp dụng
 
-recent_events: chuỗi chỉ số các epoch gần nhất (train_loss, val_loss, val_accuracy, grad_norm, grad_first_last_ratio, zero_grad_ratio, learning_rate)
+recent_events: chuỗi chỉ số các epoch gần nhất
 
-training_progress: tiến độ huấn luyện hiện tại (completed_epochs, max_epochs, first_val_accuracy, best_val_accuracy)
+training_progress: tiến độ huấn luyện hiện tại
 
 history: danh sách tối đa 6 lần thử nghiệm gần nhất, mỗi bản ghi gồm:
 - round_id, status (ACCEPT, REJECT, FAILED)
@@ -23,16 +23,15 @@ history: danh sách tối đa 6 lần thử nghiệm gần nhất, mỗi bản g
 
 # Output
 
-GIẢI THÍCH: <1-2 câu tiếng Việt phân tích liên hệ giữa số liệu, cấu hình đang chạy và lịch sử thử nghiệm>
-OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "...", "mechanism": "...", "evidence_epochs": [6, 10], "confidence": 0.8}, {"hypothesis_id": "h2", "rank": 2, "cause": "...", "mechanism": "...", "evidence_epochs": [6, 10], "confidence": 0.5}]}
+GIẢI THÍCH: <2-3 câu tiếng Việt phân tích cơ chế vì sao 2 nguyên nhân được chọn gây ra hiện tượng quan sát được, đối chiếu với cấu hình và lịch sử>
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "...", "evidence_epochs": [6, 10], "confidence": 0.8}, {"hypothesis_id": "h2", "rank": 2, "cause": "...", "evidence_epochs": [6, 10], "confidence": 0.5}]}
 
 # Trường hỗ trợ trong OUTPUT
 
 - hypotheses (list[object], bắt buộc đúng 2 phần tử):
   - hypothesis_id (str): h1 và h2
   - rank (int): 1 cho giả thuyết chính (khả năng cao nhất) và 2 cho giả thuyết dự phòng khác cơ chế
-  - cause (str, tối đa 220 ký tự): tên ngắn gọn của nguyên nhân gốc
-  - mechanism (str, tối đa 320 ký tự): giải thích cơ chế vì sao nguyên nhân này gây ra hiện tượng quan sát được
+  - cause (str, tối đa 220 ký tự): tên ngắn gọn của nguyên nhân gốc được chọn
   - evidence_epochs (list[int]): các epoch có thật trong recent_events làm bằng chứng
   - confidence (float, từ 0.0 đến 1.0): mức độ tin cậy của giả thuyết
 
@@ -50,10 +49,10 @@ OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "...", "mech
 
 detection báo mô hình kẹt ở val_accuracy 0.503 và grad_first_last_ratio = 0.0001; current_config có optimizer = adam, learning_rate = 0.001, hidden_activation = keep (mạng 13 lớp sigmoid), use_batchnorm = false; history rỗng
 =>
-GIẢI THÍCH: Mạng sâu 13 lớp dùng sigmoid không có batchnorm cùng grad_first_last_ratio 0.0001 cho thấy vanishing gradient rõ rệt; ngoài ra learning_rate 0.001 có thể chưa đủ đẩy qua vùng phẳng.
-OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "Activation bão hòa gây vanishing gradient", "mechanism": "Mạng sâu 13 lớp dùng sigmoid không có batchnorm làm đạo hàm giảm liên tiếp về lớp đầu, khiến trọng số không cập nhật được.", "evidence_epochs": [6, 10], "confidence": 0.85}, {"hypothesis_id": "h2", "rank": 2, "cause": "learning_rate hiện tại chưa đủ thoát vùng phẳng", "mechanism": "Với learning_rate 0.001 khi gradient rất nhỏ, bước cập nhật quá bé khiến val_loss đứng yên ở 0.693.", "evidence_epochs": [6, 10], "confidence": 0.55}]}
+GIẢI THÍCH: Mạng sâu 13 lớp dùng sigmoid không có batchnorm cùng grad_first_last_ratio 0.0001 làm đạo hàm giảm liên tiếp về lớp đầu (vanishing gradient). Ngoài ra, với gradient rất nhỏ thì learning_rate 0.001 có thể chưa đủ tạo bước cập nhật thoát vùng phẳng.
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "Activation bão hòa gây vanishing gradient", "evidence_epochs": [6, 10], "confidence": 0.85}, {"hypothesis_id": "h2", "rank": 2, "cause": "learning_rate hiện tại chưa đủ thoát vùng phẳng", "evidence_epochs": [6, 10], "confidence": 0.55}]}
 
 detection báo mô hình không hội tụ, val_loss đứng yên 0.7508; current_config có optimizer = adam, learning_rate = 0.0000001; history ghi vòng 1 thử tăng learning_rate lên 0.001 bị REJECT nhưng trial_loss giảm 0.750 -> 0.708
 =>
-GIẢI THÍCH: learning_rate hiện tại cực nhỏ 1e-7 làm trọng số đóng băng; vòng 1 tăng learning_rate lên 0.001 đã kéo val_loss giảm mạnh xuống 0.708 dù accuracy chưa kịp tăng, chứng tỏ nguyên nhân chính là learning_rate quá nhỏ; giả thuyết dự phòng là thiếu chuẩn hóa phân bố trung gian (batchnorm) làm quá trình hội tụ chậm.
-OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "learning_rate cực nhỏ làm đóng băng cập nhật trọng số", "mechanism": "learning_rate ở mức 1e-7 khiến bước cập nhật quá nhỏ; bằng chứng vòng 1 cho thấy tăng learning_rate làm val_loss giảm ngay lập tức.", "evidence_epochs": [11, 15], "confidence": 0.9}, {"hypothesis_id": "h2", "rank": 2, "cause": "Thiếu chuẩn hóa kích hoạt làm hội tụ chậm", "mechanism": "Mạng không có batchnorm khiến phân bố đầu vào các lớp ẩn dễ lệch, làm giảm tốc độ hội tụ ngay cả khi cập nhật trọng số.", "evidence_epochs": [11, 15], "confidence": 0.45}]}
+GIẢI THÍCH: learning_rate 1e-7 quá nhỏ làm trọng số đóng băng; bằng chứng vòng 1 cho thấy tăng learning_rate kéo val_loss giảm ngay lập tức xuống 0.708. Giả thuyết dự phòng là thiếu batchnorm khiến phân bố đầu vào các lớp ẩn bị lệch và hội tụ chậm.
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "learning_rate cực nhỏ làm đóng băng cập nhật trọng số", "evidence_epochs": [11, 15], "confidence": 0.9}, {"hypothesis_id": "h2", "rank": 2, "cause": "Thiếu chuẩn hóa kích hoạt (batchnorm) làm hội tụ chậm", "evidence_epochs": [11, 15], "confidence": 0.45}]}

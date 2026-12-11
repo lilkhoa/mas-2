@@ -43,8 +43,8 @@ def test_controller_shrinks_horizon_and_rotates_family(tmp_path: Path):
     active = TrainingConfig()
     diag = DiagnosisOutput(
         hypotheses=[
-            Hypothesis(hypothesis_id="h1", rank=1, cause="Activation", mechanism="Vanishing", evidence_epochs=[1, 2], confidence=0.8),
-            Hypothesis(hypothesis_id="h2", rank=2, cause="LR", mechanism="Too small", evidence_epochs=[1, 2], confidence=0.7),
+            Hypothesis(hypothesis_id="h1", rank=1, cause="Activation", evidence_epochs=[1, 2], confidence=0.8),
+            Hypothesis(hypothesis_id="h2", rank=2, cause="LR", evidence_epochs=[1, 2], confidence=0.7),
         ],
     )
     plan = PlanOutput(
@@ -148,8 +148,8 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
                 eps = [e["epoch"] for e in payload["recent_events"]]
                 data = {
                     "hypotheses": [
-                        {"hypothesis_id": "h1", "rank": 1, "cause": "Reg", "mechanism": "No WD", "evidence_epochs": eps, "confidence": 0.7},
-                        {"hypothesis_id": "h2", "rank": 2, "cause": "Clip", "mechanism": "No clip", "evidence_epochs": eps, "confidence": 0.6},
+                        {"hypothesis_id": "h1", "rank": 1, "cause": "Reg", "evidence_epochs": eps, "confidence": 0.7},
+                        {"hypothesis_id": "h2", "rank": 2, "cause": "Clip", "evidence_epochs": eps, "confidence": 0.6},
                     ],
                 }
             elif role == "planner":

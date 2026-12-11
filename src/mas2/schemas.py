@@ -149,7 +149,6 @@ class Hypothesis(BaseModel):
     hypothesis_id: str
     rank: int = Field(ge=1, le=2)
     cause: str = Field(max_length=220)
-    mechanism: str = Field(max_length=320)
     evidence_epochs: list[int] = Field(min_length=1, max_length=10)
     confidence: float = Field(ge=0.0, le=1.0)
 

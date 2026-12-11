@@ -296,7 +296,7 @@ def _run_locked(
 
         comp_epoch = state["epoch"] + h
         cands_by_id = {c.trial_id: c for c in admission.approved}
-        hyp_map = {h_item.hypothesis_id: f"{h_item.cause}: {h_item.mechanism}" for h_item in diagnosis.hypotheses}
+        hyp_map = {h_item.hypothesis_id: h_item.cause for h_item in diagnosis.hypotheses}
         verdict, eval_meta = evaluate_round(
             spec,
             ctrl_seg.events if ctrl_seg.status == "COMPLETE" else [],
