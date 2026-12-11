@@ -17,7 +17,7 @@ policy:
   max_epochs: 10
   budget_seconds: 120.0
   max_trials: 1
-  max_verification_epochs: 4
+  verification_epochs: 4
   promotion_window: 2
   intervention_cooldown_epochs: 2
   epoch_seconds_estimate: 1.0

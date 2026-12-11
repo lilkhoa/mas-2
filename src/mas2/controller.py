@@ -121,19 +121,10 @@ class AdmissionDecision:
 
 def choose_verification_horizon(
     policy: PolicyConfig,
-    epoch_estimate: float,
     remaining_epochs: int,
-    *,
-    numerical_error: bool = False,
 ) -> int:
-    """Deterministically choose verification horizon H based on speed and remaining epochs."""
-    if numerical_error:
-        target = min(5, policy.max_verification_epochs)
-    elif epoch_estimate <= 5.0 and policy.max_verification_epochs >= 8:
-        target = min(10, policy.max_verification_epochs)
-    else:
-        target = min(5, policy.max_verification_epochs)
-    return max(1, min(target, remaining_epochs))
+    """Use the fixed policy verification_epochs H, clamped to remaining_epochs."""
+    return max(1, min(policy.verification_epochs, remaining_epochs))
 
 
 def admit_candidates(
@@ -155,7 +146,7 @@ def admit_candidates(
     blocked = cooldown_blocks or {}
     deprioritized = deprioritized_families or set()
     floor_h = max(1, min_horizon if min_horizon is not None else policy.promotion_window)
-    top_h = min(requested_horizon, policy.max_verification_epochs, remaining_epochs)
+    top_h = min(requested_horizon, policy.verification_epochs, remaining_epochs)
 
     ordered = sorted(
         candidates,

@@ -169,7 +169,7 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
         train_samples=16, val_samples=16, observation_interval=1, window=2,
         training=TrainingConfig(learning_rate=0.0),
         policy=PolicyConfig(
-            max_epochs=12, budget_seconds=300.0, max_trials=1, max_verification_epochs=2,
+            max_epochs=12, budget_seconds=300.0, max_trials=1, verification_epochs=2,
             promotion_window=2, intervention_cooldown_epochs=2, epoch_seconds_estimate=4.0,
             worker_overhead_seconds=4.0,
         ),

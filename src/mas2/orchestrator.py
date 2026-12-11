@@ -241,7 +241,7 @@ def _run_locked(
             save()
             continue
 
-        req_h = choose_verification_horizon(policy, estimate, remaining, numerical_error=evidence.numerical_error)
+        req_h = choose_verification_horizon(policy, remaining)
 
         base_hash = config_hash(active)
         cooldown_blocks = memory.exact_cooldown_blocks(

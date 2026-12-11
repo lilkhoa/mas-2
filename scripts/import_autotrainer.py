@@ -161,7 +161,7 @@ def convert_case(
             "max_epochs": epochs,
             "budget_seconds": budget_seconds,
             "max_trials": 1,
-            "max_verification_epochs": 10,
+            "verification_epochs": 10,
             "promotion_window": 2,
             "min_gain": 0.005,
             "min_correct_gain": 3,

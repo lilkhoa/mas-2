@@ -54,7 +54,7 @@ class PolicyConfig(BaseModel):
     max_epochs: int = Field(default=50, ge=1, le=2000)
     budget_seconds: float = Field(default=900.0, gt=0.0)
     max_trials: int = Field(default=1, ge=0, le=3)
-    max_verification_epochs: int = Field(default=10, ge=2, le=50)
+    verification_epochs: int = Field(default=10, ge=2, le=50)
     promotion_window: int = Field(default=2, ge=1, le=5)
     min_gain: float = Field(default=0.005, ge=0.0, le=0.5)
     min_correct_gain: int = Field(default=3, ge=1, le=50)
