@@ -32,7 +32,7 @@ OUTPUT: {"proposals": [{"proposal_id": "p1", "hypothesis_id": "h1", "changes": {
 
 # Quy tắc
 
-- Luôn trả về đúng 2 phần theo thứ tự: dòng GIẢI THÍCH ở trên, dòng OUTPUT chứa JSON hợp lệ ở dưới (không thêm thought, reason, expected_effect hay verification_epochs vào trong JSON).
+- Luôn trả về đúng 2 phần theo thứ tự: dòng GIẢI THÍCH ở trên, dòng OUTPUT chứa JSON hợp lệ ở dưới.
 - Bắt buộc tạo đúng 3 phương án (p1, p2 cho h1 và p3 cho h2) tạo ra 3 cấu hình khác nhau và khác current_config.
 - Giữ thay đổi tối thiểu để cô lập nguyên nhân: mỗi changes ưu tiên chỉnh 1 tham số chính, tối đa 2 tham số nếu cơ chế bắt buộc phối hợp (ví dụ khi mô hình gặp numerical error hoặc trọng số đã hỏng cần đồng thời điều chỉnh learning_rate phù hợp loại optimizer và khởi tạo lại trọng số).
 - Mức thay đổi phải đủ rõ để tạo khác biệt quan sát được, tránh nhích vi mô. Viết số thập phân chuẩn như 0.01, 0.001, 0.0001; không dùng ký hiệu khoa học như 1e-4.

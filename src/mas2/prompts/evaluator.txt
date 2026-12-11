@@ -6,13 +6,13 @@ dataset: tên tập dữ liệu đang huấn luyện
 
 comparison_epoch: mốc epoch cuối cùng dùng để so sánh
 
-control_curve: kết quả từng epoch của phương án cũ (epoch, train_loss, val_loss, val_accuracy)
+control_curve: kết quả từng epoch của phương án cũ
 
 gray_zone_trials: danh sách các phương án mới cần cân nhắc, mỗi phương án gồm:
 - trial_id: mã định danh của phương án mới
 - diff: tham số đã thay đổi so với phương án cũ
 - hypothesis: giả thuyết nguyên nhân ban đầu
-- curve: kết quả từng epoch của phương án mới (epoch, train_loss, val_loss, val_accuracy)
+- curve: kết quả từng epoch của phương án mới
 
 # Output
 
