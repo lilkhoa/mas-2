@@ -137,14 +137,12 @@ class WindowEvidence(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# 3. Agent Outputs (Structured JSON Schemas)
+# 3. Agent Outputs (Clean JSON Schemas — explanation lives outside JSON)
 # ---------------------------------------------------------------------------
 
 class DetectionOutput(BaseModel):
-    thought: str = Field(max_length=400)
     status: Literal["ABSTAIN", "DIAGNOSED"]
     evidence_epochs: list[int] = Field(default_factory=list, max_length=10)
-    reason: str = Field(max_length=260)
 
 
 class Hypothesis(BaseModel):
@@ -157,24 +155,19 @@ class Hypothesis(BaseModel):
 
 
 class DiagnosisOutput(BaseModel):
-    thought: str = Field(max_length=400)
     hypotheses: list[Hypothesis] = Field(min_length=1, max_length=3)
-    reason: str = Field(max_length=260)
 
 
 class TrialProposal(BaseModel):
     proposal_id: str
     hypothesis_id: str
     changes: dict[str, Any]
-    reason: str = Field(max_length=220)
     expected_effect: str = Field(max_length=220)
 
 
 class PlanOutput(BaseModel):
-    thought: str = Field(max_length=400)
     verification_epochs: int = Field(ge=1, le=50)
     proposals: list[TrialProposal] = Field(min_length=1, max_length=3)
-    reason: str = Field(max_length=260)
 
 
 class CompiledCandidate(BaseModel):
@@ -186,7 +179,6 @@ class CompiledCandidate(BaseModel):
     config_hash: str
     training_config: TrainingConfig
     diff: dict[str, dict[str, Any]]
-    reason: str
     expected_effect: str
 
 
@@ -199,10 +191,8 @@ class EvalDecision(BaseModel):
 
 
 class LLMEvalOutput(BaseModel):
-    thought: str = Field(max_length=400)
     decision: Literal["PROMOTE", "KEEP_MAIN"]
     selected_branch: str
-    reason: str = Field(max_length=260)
 
 
 # ---------------------------------------------------------------------------

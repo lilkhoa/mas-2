@@ -42,20 +42,16 @@ def test_ema_epoch_estimate_adapts_downward():
 def test_controller_shrinks_horizon_and_rotates_family(tmp_path: Path):
     active = TrainingConfig()
     diag = DiagnosisOutput(
-        thought="Two distinct causes.",
-        reason="Compare arch vs opt.",
         hypotheses=[
             Hypothesis(hypothesis_id="h1", rank=1, cause="Activation", mechanism="Vanishing", evidence_epochs=[1, 2], confidence=0.8),
             Hypothesis(hypothesis_id="h2", rank=2, cause="LR", mechanism="Too small", evidence_epochs=[1, 2], confidence=0.7),
         ],
     )
     plan = PlanOutput(
-        thought="Propose two.",
         verification_epochs=5,
-        reason="Two proposals.",
         proposals=[
-            TrialProposal(proposal_id="p1", hypothesis_id="h1", changes={"hidden_activation": "relu"}, reason="Try relu", expected_effect="Higher acc"),
-            TrialProposal(proposal_id="p2", hypothesis_id="h2", changes={"learning_rate": 0.05}, reason="Try lr", expected_effect="Faster loss drop"),
+            TrialProposal(proposal_id="p1", hypothesis_id="h1", changes={"hidden_activation": "relu"}, expected_effect="Higher acc"),
+            TrialProposal(proposal_id="p2", hypothesis_id="h2", changes={"learning_rate": 0.05}, expected_effect="Faster loss drop"),
         ],
     )
     cands, req_h = compile_plan(active, plan, diag, min_h=2, max_h=10, remaining_epochs=20)
@@ -104,7 +100,7 @@ def test_evaluator_calls_llm_in_gray_zone_and_skips_llm_on_healthy():
     class MockGW:
         def structured(self, role, payload, schema_cls, prompt):
             calls.append(role)
-            return LLMEvalOutput(thought="Loss dropped sharply vs frozen control.", decision="PROMOTE", selected_branch="t1", reason="Real learning breakthrough."), {"latency_seconds": 0.1}
+            return LLMEvalOutput(decision="PROMOTE", selected_branch="t1"), {"explanation": "Real learning breakthrough.", "latency_seconds": 0.1}
 
     # Gray zone (020/021 Round 1): acc flat, but val_loss drops steeply 0.75 -> 0.7116 -> 0.7085 vs frozen 0.7508
     ctrl = [_m(9, 0.5067, 0.7508, "control"), _m(10, 0.5067, 0.7508, "control")]
@@ -147,12 +143,10 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
         def structured(self, role, payload, schema_cls, prompt):
             if role == "detection":
                 eps = [e["epoch"] for e in payload["recent_events"]]
-                data = {"thought": "Stalled.", "status": "DIAGNOSED", "evidence_epochs": eps, "reason": "Flat metrics."}
+                data = {"status": "DIAGNOSED", "evidence_epochs": eps}
             elif role == "diagnosis":
                 eps = [e["epoch"] for e in payload["recent_events"]]
                 data = {
-                    "thought": "Two causes.",
-                    "reason": "Test rotation.",
                     "hypotheses": [
                         {"hypothesis_id": "h1", "rank": 1, "cause": "Reg", "mechanism": "No WD", "evidence_epochs": eps, "confidence": 0.7},
                         {"hypothesis_id": "h2", "rank": 2, "cause": "Clip", "mechanism": "No clip", "evidence_epochs": eps, "confidence": 0.6},
@@ -160,17 +154,15 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
                 }
             elif role == "planner":
                 data = {
-                    "thought": "Two proposals.",
                     "verification_epochs": 2,
-                    "reason": "Compare both.",
                     "proposals": [
-                        {"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"weight_decay": 0.001}, "reason": "WD", "expected_effect": "Lower val_loss"},
-                        {"proposal_id": "p2", "hypothesis_id": "h2", "changes": {"grad_clip_norm": 5.0}, "reason": "Clip", "expected_effect": "Stable grad"},
+                        {"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"weight_decay": 0.001}, "expected_effect": "Lower val_loss"},
+                        {"proposal_id": "p2", "hypothesis_id": "h2", "changes": {"grad_clip_norm": 5.0}, "expected_effect": "Stable grad"},
                     ],
                 }
             else:
-                data = {"thought": "Keep main.", "decision": "KEEP_MAIN", "selected_branch": "main", "reason": "No gain."}
-            return schema_cls.model_validate(data), {"latency_seconds": 0.05}
+                data = {"decision": "KEEP_MAIN", "selected_branch": "main"}
+            return schema_cls.model_validate(data), {"explanation": f"Mock {role}", "latency_seconds": 0.05}
 
     spec = TaskConfig(
         dataset="synthetic", data_dir=str(tmp_path / "data"), device="cpu",
@@ -228,3 +220,22 @@ def test_collector_records_all_four_telemetry_groups_in_shared_memory(tmp_path: 
     assert e2.optimizer_steps == 8  # 16 samples / batch_size 4 = 4 steps/epoch * 2 epochs
     # Group 4: timing & resource
     assert e2.seconds > 0.0 and e2.num_gpus == 0
+
+
+def test_parse_explained_json_extracts_explanation_and_json():
+    from mas2.llm import parse_explained_json
+    from mas2.schemas import DetectionOutput
+
+    raw = (
+        "GIẢI THÍCH: Mô hình kẹt ở val_accuracy 0.503 và val_loss đứng yên 0.693.\n"
+        'OUTPUT: {"status": "DIAGNOSED", "evidence_epochs": [6, 10]}'
+    )
+    parsed, explanation = parse_explained_json(raw, DetectionOutput)
+    assert parsed.status == "DIAGNOSED"
+    assert parsed.evidence_epochs == [6, 10]
+    assert "0.503" in explanation
+
+    # Also handles markdown code fence cleanly
+    fenced = 'GIẢI THÍCH: Ổn định.\nOUTPUT:\n```json\n{"status": "ABSTAIN", "evidence_epochs": [1, 5]}\n```'
+    parsed2, exp2 = parse_explained_json(fenced, DetectionOutput)
+    assert parsed2.status == "ABSTAIN" and exp2 == "Ổn định."

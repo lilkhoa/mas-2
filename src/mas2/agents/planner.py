@@ -67,7 +67,6 @@ def compile_plan(
                 config_hash=cand_hash,
                 training_config=updated_cfg,
                 diff=diff,
-                reason=prop.reason,
                 expected_effect=prop.expected_effect,
             )
         )
@@ -126,6 +125,7 @@ def plan_trials(
             return candidates, horizon, {
                 "outcome": "planned",
                 "attempts": attempt + 1,
+                "explanation": meta.get("explanation", ""),
                 "plan": last_response,
                 "horizon": horizon,
                 "latency_seconds": round(total_latency, 3),

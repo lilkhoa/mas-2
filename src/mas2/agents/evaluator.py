@@ -160,6 +160,7 @@ def evaluate_round(
         try:
             llm_out, meta = gateway.structured("evaluator", payload, LLMEvalOutput, load_prompt("evaluator"))
             latency = meta.get("latency_seconds", 0.0)
+            explanation = meta.get("explanation", "") or f"LLM evaluator decided {llm_out.decision}."
             if llm_out.decision == "PROMOTE" and llm_out.selected_branch in gray_candidates:
                 winner = llm_out.selected_branch
                 gain = endpoints[winner].val_accuracy - base[comparison_epoch].val_accuracy
@@ -168,24 +169,26 @@ def evaluate_round(
                     selected_branch=winner,
                     gain=round(gain, 4),
                     mode="llm_gray_zone",
-                    reason=llm_out.reason,
+                    reason=explanation,
                 )
                 return dec, {
                     "mode": "llm_gray_zone",
                     "paired_gains": paired_gains,
                     "llm_output": llm_out.model_dump(),
+                    "explanation": explanation,
                     "latency_seconds": latency,
                 }
             dec = EvalDecision(
                 decision="KEEP_MAIN",
                 gain=0.0,
                 mode="llm_gray_zone",
-                reason=llm_out.reason,
+                reason=explanation,
             )
             return dec, {
                 "mode": "llm_gray_zone",
                 "paired_gains": paired_gains,
                 "llm_output": llm_out.model_dump(),
+                "explanation": explanation,
                 "latency_seconds": latency,
             }
         except LLMError as exc:

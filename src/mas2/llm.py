@@ -1,9 +1,10 @@
-"""Clean OpenAI-compatible vLLM client with JSON Schema structured output."""
+"""Clean OpenAI-compatible vLLM client supporting `GIẢI THÍCH: ... / OUTPUT: <json>` format."""
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import time
 from dataclasses import dataclass
 from typing import Any, TypeVar
@@ -39,26 +40,57 @@ class LLMSettings:
         )
 
 
-def _inline_refs(schema: dict[str, Any]) -> dict[str, Any]:
-    """Flatten Pydantic $defs/$ref so vLLM/XGrammar accepts the JSON schema cleanly."""
-    defs = schema.get("$defs", {})
+def _extract_first_json_object(text: str) -> str:
+    """Extract the first balanced JSON object `{...}` from text (ignoring optional code fences)."""
+    cleaned = re.sub(r"```(?:json)?", "", text, flags=re.IGNORECASE).replace("```", "")
+    start = cleaned.find("{")
+    if start == -1:
+        raise ValueError("No JSON object found in OUTPUT section.")
+    depth = 0
+    in_str = False
+    escape = False
+    for idx in range(start, len(cleaned)):
+        ch = cleaned[idx]
+        if in_str:
+            if escape:
+                escape = False
+            elif ch == "\\":
+                escape = True
+            elif ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    return cleaned[start : idx + 1]
+    raise ValueError("Unbalanced JSON object in OUTPUT section.")
 
-    def resolve(node: Any) -> Any:
-        if isinstance(node, list):
-            return [resolve(item) for item in node]
-        if not isinstance(node, dict):
-            return node
-        if "$ref" in node:
-            ref_name = node["$ref"].rsplit("/", 1)[-1]
-            merged = {**defs[ref_name], **{k: v for k, v in node.items() if k != "$ref"}}
-            return resolve(merged)
-        return {k: resolve(v) for k, v in node.items() if k != "$defs"}
 
-    return resolve(schema)
+def parse_explained_json(raw_text: str, schema_cls: type[T]) -> tuple[T, str]:
+    """Parse `GIẢI THÍCH: ... \\n OUTPUT: {...}` into `(validated_model, explanation)`."""
+    text = raw_text.strip()
+    out_match = re.search(r"(?:^|\n)\s*OUTPUT\s*:\s*", text, flags=re.IGNORECASE)
+    if out_match:
+        before = text[: out_match.start()].strip()
+        after = text[out_match.end() :].strip()
+        explanation = re.sub(r"^\s*GIẢI\s*THÍCH\s*:\s*", "", before, flags=re.IGNORECASE).strip()
+        json_str = _extract_first_json_object(after)
+    else:
+        # Graceful fallback if model returned pure JSON without markers
+        json_str = _extract_first_json_object(text)
+        before_json = text[: text.find("{")].strip()
+        explanation = re.sub(r"^\s*GIẢI\s*THÍCH\s*:\s*", "", before_json, flags=re.IGNORECASE).strip()
+
+    parsed = schema_cls.model_validate_json(json_str)
+    return parsed, explanation
 
 
 class LLMGateway:
-    """Thin HTTP client for OpenAI-compatible structured JSON completions."""
+    """Thin HTTP client for OpenAI-compatible completions returning `GIẢI THÍCH` + `OUTPUT` JSON."""
 
     def __init__(self, settings: LLMSettings):
         self.settings = settings
@@ -83,7 +115,6 @@ class LLMGateway:
         system_prompt: str,
     ) -> tuple[T, dict[str, Any]]:
         started = time.monotonic()
-        json_schema = _inline_refs(schema_cls.model_json_schema())
         body: dict[str, Any] = {
             "model": self.settings.model,
             "messages": [
@@ -92,13 +123,6 @@ class LLMGateway:
             ],
             "temperature": 0.6 if self.settings.enable_thinking else 0.0,
             "max_tokens": self.settings.max_output_tokens,
-            "response_format": {
-                "type": "json_schema",
-                "json_schema": {
-                    "name": f"mas2_{role}",
-                    "schema": json_schema,
-                },
-            },
             "chat_template_kwargs": {"enable_thinking": self.settings.enable_thinking},
         }
         headers = {"Authorization": f"Bearer {self.settings.api_key}"} if self.settings.api_key else {}
@@ -108,15 +132,16 @@ class LLMGateway:
                 resp.raise_for_status()
                 data = resp.json()
             raw_content = data["choices"][0]["message"]["content"]
-            parsed = schema_cls.model_validate_json(raw_content)
+            parsed, explanation = parse_explained_json(raw_content, schema_cls)
         except Exception as exc:
             latency = time.monotonic() - started
-            raise LLMError(f"[{role}] structured call failed after {latency:.2f}s: {exc}") from exc
+            raise LLMError(f"[{role}] completion/parse failed after {latency:.2f}s: {exc}") from exc
 
         latency = time.monotonic() - started
         meta = {
             "role": role,
             "model": self.settings.model,
+            "explanation": explanation,
             "latency_seconds": round(latency, 3),
             "usage": data.get("usage", {}),
         }

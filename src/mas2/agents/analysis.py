@@ -46,13 +46,8 @@ def analyze(
 
     # Stage 1: Detection (bypassed on deterministic NUMERICAL_ERROR)
     if evidence.numerical_error:
-        detection = DetectionOutput(
-            thought="Worker reported NUMERICAL_ERROR (NaN/Inf loss or gradient).",
-            status="DIAGNOSED",
-            evidence_epochs=evidence.epochs[-1:],
-            reason="Phát hiện lỗi tràn số (NUMERICAL_ERROR: loss/accuracy không hữu hạn).",
-        )
-        det_meta: dict[str, Any] = {"skipped": True, "reason": "numerical_error"}
+        detection = DetectionOutput(status="DIAGNOSED", evidence_epochs=evidence.epochs[-1:])
+        det_explanation = "Phát hiện lỗi numerical_error (loss/accuracy là null/NaN)."
     else:
         det_payload = {
             "dataset": spec.dataset,
@@ -66,13 +61,15 @@ def analyze(
                 "detection", det_payload, DetectionOutput, load_prompt("detection")
             )
             total_latency += det_meta.get("latency_seconds", 0.0)
+            det_explanation = det_meta.get("explanation", "")
         except LLMError as exc:
             return None, None, {"outcome": "detection_failed", "error": str(exc), "latency_seconds": total_latency}
 
+    det_summary = {**detection.model_dump(), "explanation": det_explanation}
     if detection.status == "ABSTAIN":
         return detection, None, {
             "outcome": "abstained",
-            "detection": detection.model_dump(),
+            "detection": det_summary,
             "latency_seconds": round(total_latency, 3),
         }
 
@@ -80,7 +77,7 @@ def analyze(
     diag_payload = {
         "dataset": spec.dataset,
         "model_summary": model_summary,
-        "detection": detection.model_dump(),
+        "detection": det_summary,
         "current_config": current_config.model_dump(),
         "recent_events": events_view,
         "training_progress": training_progress,
@@ -91,11 +88,12 @@ def analyze(
             "diagnosis", diag_payload, DiagnosisOutput, load_prompt("diagnosis")
         )
         total_latency += diag_meta.get("latency_seconds", 0.0)
+        diag_explanation = diag_meta.get("explanation", "")
     except LLMError as exc:
         return detection, None, {
             "outcome": "diagnosis_failed",
             "error": str(exc),
-            "detection": detection.model_dump(),
+            "detection": det_summary,
             "latency_seconds": round(total_latency, 3),
         }
 
@@ -106,7 +104,7 @@ def analyze(
 
     return detection, diagnosis, {
         "outcome": "diagnosed",
-        "detection": detection.model_dump(),
-        "diagnosis": diagnosis.model_dump(),
+        "detection": det_summary,
+        "diagnosis": {**diagnosis.model_dump(), "explanation": diag_explanation},
         "latency_seconds": round(total_latency, 3),
     }
