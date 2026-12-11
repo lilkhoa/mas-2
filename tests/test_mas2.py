@@ -1,0 +1,199 @@
+"""Unit and end-to-end tests for mas2."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+from mas2.agents.evaluator import evaluate_round
+from mas2.agents.planner import compile_plan
+from mas2.controller import BudgetLedger, admit_candidates, update_epoch_estimate
+from mas2.memory import SharedMemory
+from mas2.orchestrator import run_experiment
+from mas2.schemas import (
+    DiagnosisOutput,
+    EpochMetric,
+    Hypothesis,
+    LLMEvalOutput,
+    PlanOutput,
+    PolicyConfig,
+    TaskConfig,
+    TrainingConfig,
+    TrialProposal,
+)
+from mas2.training.datasets import prepare_dataset
+from mas2.training.worker import run_training_segment
+
+
+def _m(ep: int, acc: float, loss: float, branch: str = "main") -> EpochMetric:
+    return EpochMetric(epoch=ep, branch_id=branch, train_loss=loss, val_loss=loss, val_accuracy=acc, learning_rate=0.01, grad_norm=0.2)
+
+
+def test_ema_epoch_estimate_adapts_downward():
+    # First real measurement replaces an overly conservative initial guess (25s -> 12s)
+    est = update_epoch_estimate(25.0, segment_seconds=60.0, segment_epochs=5, has_measured=False)
+    assert abs(est - 12.0) < 1e-6
+    # Subsequent measurement smooths with EMA
+    est2 = update_epoch_estimate(est, segment_seconds=50.0, segment_epochs=5, has_measured=True, alpha=0.4)
+    assert abs(est2 - 11.2) < 1e-6
+
+
+def test_controller_shrinks_horizon_and_rotates_family(tmp_path: Path):
+    active = TrainingConfig()
+    diag = DiagnosisOutput(
+        thought="Two distinct causes.",
+        reason="Compare arch vs opt.",
+        hypotheses=[
+            Hypothesis(hypothesis_id="h1", rank=1, cause="Activation", mechanism="Vanishing", evidence_epochs=[1, 2], confidence=0.8),
+            Hypothesis(hypothesis_id="h2", rank=2, cause="LR", mechanism="Too small", evidence_epochs=[1, 2], confidence=0.7),
+        ],
+    )
+    plan = PlanOutput(
+        thought="Propose two.",
+        verification_epochs=5,
+        reason="Two proposals.",
+        proposals=[
+            TrialProposal(proposal_id="p1", hypothesis_id="h1", changes={"hidden_activation": "relu"}, reason="Try relu", expected_effect="Higher acc"),
+            TrialProposal(proposal_id="p2", hypothesis_id="h2", changes={"learning_rate": 0.05}, reason="Try lr", expected_effect="Faster loss drop"),
+        ],
+    )
+    cands, req_h = compile_plan(active, plan, diag, min_h=2, max_h=10, remaining_epochs=20)
+    assert req_h == 5
+
+    mem = SharedMemory(tmp_path / "mem.sqlite")
+    mem.record("ctx", 1, cands[0].base_config_hash, "other-arch", status="REJECT", diff={"hidden_activation": {"before": "keep", "after": "selu"}}, verification_epochs=5)
+    deprioritized = mem.recently_rejected_families("ctx", cands[0].base_config_hash, round_id=2, cooldown_rounds=2)
+
+    # Budget only allows H=3 (not H=5): with epoch_est=10s, overhead=5s, margin=0.2 -> H=3 needs (35+35+15)*1.2 = 102s
+    ledger = BudgetLedger(total_seconds=115.0)
+    policy = PolicyConfig(max_trials=1, promotion_window=2, worker_overhead_seconds=5.0, safety_margin=0.2)
+    adm = admit_candidates(
+        cands, req_h, ledger=ledger, policy=policy, epoch_estimate=10.0,
+        remaining_epochs=20, round_id=2, current_config=active, train_samples=64,
+        deprioritized_families=deprioritized,
+    )
+    assert adm.horizon == 3
+    assert len(adm.approved) == 1
+    assert adm.approved[0].proposal_id == "p2"  # Rotated from architecture to optimization!
+
+
+def test_evaluator_rejects_flatline_random_init_trap():
+    spec = TaskConfig(dataset="circle", val_samples=300)
+    ctrl = [_m(9, 0.4867, 0.7952, "control"), _m(10, 0.4867, 0.7952, "control")]
+    # Reinitialized relu sits completely flat at ln(2) ~ 0.6936 with +3 lucky samples -> must KEEP_MAIN!
+    flat_trial = [_m(1, 0.4967, 0.6936, "t1"), _m(9, 0.4967, 0.6936, "t1"), _m(10, 0.4967, 0.6936, "t1")]
+    verdict, _ = evaluate_round(spec, ctrl, "COMPLETE", {"t1": (flat_trial, True)}, {}, 10, {}, gateway=None)
+    assert verdict.decision == "KEEP_MAIN"
+
+
+def test_evaluator_promotes_selu_with_strong_acc_and_dropping_loss():
+    spec = TaskConfig(dataset="circle", val_samples=300)
+    ctrl = [_m(9, 0.4967, 0.6932, "control"), _m(10, 0.4967, 0.6932, "control")]
+    # Mirrors 023 selu: +5.67% acc on both epochs and loss plummeting 0.78 -> 0.7035 -> 0.6971
+    selu_trial = [_m(1, 0.49, 0.78, "t1"), _m(9, 0.5533, 0.7035, "t1"), _m(10, 0.5533, 0.6971, "t1")]
+    verdict, _ = evaluate_round(spec, ctrl, "COMPLETE", {"t1": (selu_trial, True)}, {}, 10, {}, gateway=None)
+    assert verdict.decision == "PROMOTE"
+    assert verdict.mode == "fast_path"
+
+
+def test_evaluator_calls_llm_in_gray_zone_and_skips_llm_on_healthy():
+    spec = TaskConfig(dataset="circle", val_samples=300)
+    calls = []
+
+    class MockGW:
+        def structured(self, role, payload, schema_cls, prompt):
+            calls.append(role)
+            return LLMEvalOutput(thought="Loss dropped sharply vs frozen control.", decision="PROMOTE", selected_branch="t1", reason="Real learning breakthrough."), {"latency_seconds": 0.1}
+
+    # Gray zone (020/021 Round 1): acc flat, but val_loss drops steeply 0.75 -> 0.7116 -> 0.7085 vs frozen 0.7508
+    ctrl = [_m(9, 0.5067, 0.7508, "control"), _m(10, 0.5067, 0.7508, "control")]
+    lr_trial = [_m(1, 0.50, 0.7500, "t1"), _m(9, 0.4967, 0.7116, "t1"), _m(10, 0.5000, 0.7085, "t1")]
+    verdict, _ = evaluate_round(spec, ctrl, "COMPLETE", {"t1": (lr_trial, False)}, {}, 10, {}, gateway=MockGW())
+    assert verdict.decision == "PROMOTE"
+    assert verdict.mode == "llm_gray_zone"
+    assert calls == ["evaluator"]
+
+    # Healthy run where trial is worse -> must NOT call LLM (0 extra cost!)
+    calls.clear()
+    ctrl_h = [_m(9, 0.87, 0.41, "control"), _m(10, 0.87, 0.41, "control")]
+    bad_trial = [_m(1, 0.80, 0.55, "t1"), _m(9, 0.82, 0.49, "t1"), _m(10, 0.83, 0.48, "t1")]
+    verdict_h, _ = evaluate_round(spec, ctrl_h, "COMPLETE", {"t1": (bad_trial, False)}, {}, 10, {}, gateway=MockGW())
+    assert verdict_h.decision == "KEEP_MAIN"
+    assert verdict_h.mode == "fast_path"
+    assert calls == []
+
+
+def test_worker_keeps_val_loss_unsmoothed(tmp_path: Path):
+    spec = TaskConfig(
+        dataset="synthetic", data_dir=str(tmp_path / "data"), device="cpu",
+        train_samples=16, val_samples=16, training=TrainingConfig(learning_rate=0.1, batch_size=4),
+    )
+    prepare_dataset(spec)
+    # Train 3 epochs so logits are non-uniform, then compare smoothing=0 vs smoothing=0.2 at lr=0
+    pre = run_training_segment(spec, None, 3, "main", tmp_path / "pre", 60.0)
+    assert pre.status == "COMPLETE"
+    c1 = run_training_segment(spec, pre.checkpoint, 1, "c1", tmp_path / "c1", 60.0, training_config=TrainingConfig(learning_rate=0.0, batch_size=4))
+    c2 = run_training_segment(spec, pre.checkpoint, 1, "c2", tmp_path / "c2", 60.0, training_config=TrainingConfig(learning_rate=0.0, batch_size=4, label_smoothing=0.2))
+    assert c1.status == c2.status == "COMPLETE"
+    assert abs(c1.events[0].val_loss - c2.events[0].val_loss) < 1e-6
+    assert abs(c1.events[0].train_loss - c2.events[0].train_loss) > 1e-4
+
+
+def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path):
+    admitted_proposals = []
+
+    class FakeGW:
+        def structured(self, role, payload, schema_cls, prompt):
+            if role == "detection":
+                eps = [e["epoch"] for e in payload["recent_events"]]
+                data = {"thought": "Stalled.", "status": "DIAGNOSED", "evidence_epochs": eps, "reason": "Flat metrics."}
+            elif role == "diagnosis":
+                eps = [e["epoch"] for e in payload["recent_events"]]
+                data = {
+                    "thought": "Two causes.",
+                    "reason": "Test rotation.",
+                    "hypotheses": [
+                        {"hypothesis_id": "h1", "rank": 1, "cause": "Reg", "mechanism": "No WD", "evidence_epochs": eps, "confidence": 0.7},
+                        {"hypothesis_id": "h2", "rank": 2, "cause": "Clip", "mechanism": "No clip", "evidence_epochs": eps, "confidence": 0.6},
+                    ],
+                }
+            elif role == "planner":
+                data = {
+                    "thought": "Two proposals.",
+                    "verification_epochs": 2,
+                    "reason": "Compare both.",
+                    "proposals": [
+                        {"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"weight_decay": 0.001}, "reason": "WD", "expected_effect": "Lower val_loss"},
+                        {"proposal_id": "p2", "hypothesis_id": "h2", "changes": {"grad_clip_norm": 5.0}, "reason": "Clip", "expected_effect": "Stable grad"},
+                    ],
+                }
+            else:
+                data = {"thought": "Keep main.", "decision": "KEEP_MAIN", "selected_branch": "main", "reason": "No gain."}
+            return schema_cls.model_validate(data), {"latency_seconds": 0.05}
+
+    spec = TaskConfig(
+        dataset="synthetic", data_dir=str(tmp_path / "data"), device="cpu",
+        train_samples=16, val_samples=16, observation_interval=1, window=2,
+        training=TrainingConfig(learning_rate=0.0),
+        policy=PolicyConfig(
+            max_epochs=12, budget_seconds=300.0, max_trials=1, max_verification_epochs=4,
+            promotion_window=2, intervention_cooldown_epochs=2, epoch_seconds_estimate=4.0,
+            worker_overhead_seconds=4.0,
+        ),
+    )
+    run_dir = tmp_path / "run"
+    state = run_experiment(spec, run_dir, gateway=FakeGW())
+    assert state["status"] == "COMPLETED"
+    assert state["consecutive_rejects"] == 2
+    events = [json.loads(l) for l in (run_dir / "events.jsonl").read_text(encoding="utf-8").splitlines()]
+    for e in events:
+        if e["kind"] == "admission" and e["admission"]["approved"]:
+            admitted_proposals.append(e["admission"]["approved"][0]["proposal_id"])
+    assert admitted_proposals == ["p1", "p2"]
+
+    # Verify closed-loop memory stored full loss trajectory fields
+    mem = SharedMemory(run_dir / "memory.sqlite")
+    recs = mem.retrieve(f"synthetic:11:16:16:{state['model_summary']}", before_round=99, limit=10)
+    assert len(recs) == 2
+    assert all("trial_loss_start" in r and "trial_loss_end" in r and "ctrl_loss_end" in r for r in recs)

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+data/
+artifacts/
+results/
+tmp/
+*.egg-info/
+dist/
+build/
+benchmarks/autotrainer_50/converted/

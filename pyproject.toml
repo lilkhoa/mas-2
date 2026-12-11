@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mas2"
+version = "0.1.0"
+description = "Clean Multi-Agent System for Cost-Aware ML Training Diagnosis and Experiment Planning"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.6",
+    "PyYAML>=6.0",
+    "httpx>=0.27",
+    "filelock>=3.13",
+    "python-dotenv>=1.0",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+import = ["h5py>=3.10"]
+
+[project.scripts]
+mas2 = "mas2.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mas2 = ["prompts/*.txt"]
