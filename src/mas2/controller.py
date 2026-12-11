@@ -119,6 +119,23 @@ class AdmissionDecision:
         }
 
 
+def choose_verification_horizon(
+    policy: PolicyConfig,
+    epoch_estimate: float,
+    remaining_epochs: int,
+    *,
+    numerical_error: bool = False,
+) -> int:
+    """Deterministically choose verification horizon H based on speed and remaining epochs."""
+    if numerical_error:
+        target = min(5, policy.max_verification_epochs)
+    elif epoch_estimate <= 5.0 and policy.max_verification_epochs >= 8:
+        target = min(10, policy.max_verification_epochs)
+    else:
+        target = min(5, policy.max_verification_epochs)
+    return max(1, min(target, remaining_epochs))
+
+
 def admit_candidates(
     candidates: list[CompiledCandidate],
     requested_horizon: int,
@@ -142,7 +159,7 @@ def admit_candidates(
 
     ordered = sorted(
         candidates,
-        key=lambda c: (1 if patch_family(c.diff) in deprioritized else 0, c.hypothesis_rank),
+        key=lambda c: (1 if patch_family(c.diff) in deprioritized else 0, c.hypothesis_rank, c.proposal_order),
     )
 
     # Try requested horizon first; if budget cannot fit even 1 trial, dynamically shrink H down to floor_h

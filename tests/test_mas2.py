@@ -48,30 +48,30 @@ def test_controller_shrinks_horizon_and_rotates_family(tmp_path: Path):
         ],
     )
     plan = PlanOutput(
-        verification_epochs=5,
         proposals=[
             TrialProposal(proposal_id="p1", hypothesis_id="h1", changes={"hidden_activation": "relu"}, expected_effect="Higher acc"),
-            TrialProposal(proposal_id="p2", hypothesis_id="h2", changes={"learning_rate": 0.05}, expected_effect="Faster loss drop"),
+            TrialProposal(proposal_id="p2", hypothesis_id="h1", changes={"hidden_activation": "selu"}, expected_effect="Smooth grad"),
+            TrialProposal(proposal_id="p3", hypothesis_id="h2", changes={"learning_rate": 0.05}, expected_effect="Faster loss drop"),
         ],
     )
-    cands, req_h = compile_plan(active, plan, diag, min_h=2, max_h=10, remaining_epochs=20)
-    assert req_h == 5
+    cands = compile_plan(active, plan, diag)
+    assert len(cands) == 3
 
     mem = SharedMemory(tmp_path / "mem.sqlite")
-    mem.record("ctx", 1, cands[0].base_config_hash, "other-arch", status="REJECT", diff={"hidden_activation": {"before": "keep", "after": "selu"}}, verification_epochs=5)
+    mem.record("ctx", 1, cands[0].base_config_hash, "other-arch", status="REJECT", diff={"hidden_activation": {"before": "keep", "after": "tanh"}}, verification_epochs=5)
     deprioritized = mem.recently_rejected_families("ctx", cands[0].base_config_hash, round_id=2, cooldown_rounds=2)
 
     # Budget only allows H=3 (not H=5): with epoch_est=10s, overhead=5s, margin=0.2 -> H=3 needs (35+35+15)*1.2 = 102s
     ledger = BudgetLedger(total_seconds=115.0)
     policy = PolicyConfig(max_trials=1, promotion_window=2, worker_overhead_seconds=5.0, safety_margin=0.2)
     adm = admit_candidates(
-        cands, req_h, ledger=ledger, policy=policy, epoch_estimate=10.0,
+        cands, 5, ledger=ledger, policy=policy, epoch_estimate=10.0,
         remaining_epochs=20, round_id=2, current_config=active, train_samples=64,
         deprioritized_families=deprioritized,
     )
     assert adm.horizon == 3
     assert len(adm.approved) == 1
-    assert adm.approved[0].proposal_id == "p2"  # Rotated from architecture to optimization!
+    assert adm.approved[0].proposal_id == "p3"  # Rotated from architecture (p1, p2) to optimization (p3)!
 
 
 def test_evaluator_rejects_flatline_random_init_trap():
@@ -154,10 +154,10 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
                 }
             elif role == "planner":
                 data = {
-                    "verification_epochs": 2,
                     "proposals": [
                         {"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"weight_decay": 0.001}, "expected_effect": "Lower val_loss"},
-                        {"proposal_id": "p2", "hypothesis_id": "h2", "changes": {"grad_clip_norm": 5.0}, "expected_effect": "Stable grad"},
+                        {"proposal_id": "p2", "hypothesis_id": "h1", "changes": {"weight_decay": 0.01}, "expected_effect": "Stronger reg"},
+                        {"proposal_id": "p3", "hypothesis_id": "h2", "changes": {"grad_clip_norm": 5.0}, "expected_effect": "Stable grad"},
                     ],
                 }
             else:
@@ -169,7 +169,7 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
         train_samples=16, val_samples=16, observation_interval=1, window=2,
         training=TrainingConfig(learning_rate=0.0),
         policy=PolicyConfig(
-            max_epochs=12, budget_seconds=300.0, max_trials=1, max_verification_epochs=4,
+            max_epochs=12, budget_seconds=300.0, max_trials=1, max_verification_epochs=2,
             promotion_window=2, intervention_cooldown_epochs=2, epoch_seconds_estimate=4.0,
             worker_overhead_seconds=4.0,
         ),
@@ -182,7 +182,7 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
     for e in events:
         if e["kind"] == "admission" and e["admission"]["approved"]:
             admitted_proposals.append(e["admission"]["approved"][0]["proposal_id"])
-    assert admitted_proposals == ["p1", "p2"]
+    assert admitted_proposals == ["p1", "p3"]
 
     # Verify closed-loop memory stored full loss trajectory fields
     mem = SharedMemory(run_dir / "memory.sqlite")

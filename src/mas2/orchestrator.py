@@ -13,7 +13,7 @@ from mas2.agents.analysis import analyze
 from mas2.agents.evaluator import evaluate_round
 from mas2.agents.planner import plan_trials
 from mas2.collector import Collector
-from mas2.controller import BudgetLedger, admit_candidates, update_epoch_estimate
+from mas2.controller import BudgetLedger, admit_candidates, choose_verification_horizon, update_epoch_estimate
 from mas2.llm import LLMGateway, LLMSettings
 from mas2.memory import SharedMemory
 from mas2.schemas import (
@@ -232,24 +232,16 @@ def _run_locked(
             save()
             continue
 
-        # Adaptive minimum verification horizon: 10 epochs on fast datasets, promotion_window on slow ones
-        min_h = 1 if evidence.numerical_error else policy.promotion_window
-        if (
-            not evidence.numerical_error
-            and estimate <= 5.0
-            and policy.max_verification_epochs >= 8
-            and remaining >= policy.max_verification_epochs
-        ):
-            min_h = min(10, policy.max_verification_epochs)
-
-        candidates, req_h, plan_meta = plan_trials(
-            spec, diagnosis, active, model_summary, prev_records, remaining, min_h, gateway
+        candidates, plan_meta = plan_trials(
+            spec, diagnosis, active, model_summary, prev_records, remaining, gateway
         )
         state["llm_seconds"] += plan_meta.get("latency_seconds", 0.0)
         _append_event(log_path, "planning", round=round_id, metadata=plan_meta)
         if not candidates:
             save()
             continue
+
+        req_h = choose_verification_horizon(policy, estimate, remaining, numerical_error=evidence.numerical_error)
 
         base_hash = config_hash(active)
         cooldown_blocks = memory.exact_cooldown_blocks(

@@ -163,13 +163,13 @@ class TrialProposal(BaseModel):
 
 
 class PlanOutput(BaseModel):
-    verification_epochs: int = Field(ge=1, le=50)
-    proposals: list[TrialProposal] = Field(min_length=2, max_length=2)
+    proposals: list[TrialProposal] = Field(min_length=3, max_length=3)
 
 
 class CompiledCandidate(BaseModel):
     trial_id: str
     proposal_id: str
+    proposal_order: int = 1
     hypothesis_id: str
     hypothesis_rank: int
     base_config_hash: str
