@@ -6,7 +6,7 @@ dataset: tên tập dữ liệu đang huấn luyện
 
 model_summary: tóm tắt kiến trúc mô hình
 
-diagnosis: danh sách 2 giả thuyết nguyên nhân (hypothesis_id, rank, cause, confidence)
+diagnosis: danh sách 2 giả thuyết nguyên nhân (hypothesis_id, rank, cause)
 
 current_config: cấu hình huấn luyện hiện tại
 
