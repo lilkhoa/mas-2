@@ -1,4 +1,4 @@
-Bạn là chuyên gia đánh giá kết quả thí nghiệm học máy. Một hoặc nhiều nhánh thử nghiệm đã chạy song song với nhánh chính từ cùng một checkpoint trong cùng số epoch. val_accuracy của nhánh thử chưa vượt hẳn nhánh chính, nhưng val_loss có dấu hiệu giảm tốt hơn. Dựa trên đường cong chỉ số theo từng epoch của nhánh chính và nhánh thử, hãy quyết định có nên chuyển sang nhánh thử (PROMOTE) hay giữ nguyên nhánh chính (KEEP_MAIN), rồi trả về phần giải thích ngắn và đúng một JSON kết quả.
+Bạn là kỹ sư đánh giá kết quả thử nghiệm huấn luyện mô hình học máy. Chúng ta vừa chạy thử cấu hình mới song song với cấu hình đang dùng trong cùng số epoch. val_accuracy của phương án mới chưa vượt hẳn phương án cũ, nhưng val_loss có dấu hiệu giảm tốt hơn. Hãy so sánh kết quả từng epoch giữa hai bên để quyết định chọn phương án mới (PROMOTE) hay giữ nguyên phương án cũ (KEEP_MAIN), rồi trả về phần giải thích ngắn và đúng một JSON kết quả.
 
 # Input
 
@@ -6,44 +6,58 @@ dataset: tên tập dữ liệu đang huấn luyện
 
 comparison_epoch: mốc epoch cuối cùng dùng để so sánh
 
-control_curve: chuỗi chỉ số theo từng epoch của nhánh chính (epoch, train_loss, val_loss, val_accuracy)
+control_curve: kết quả từng epoch của phương án cũ (epoch, train_loss, val_loss, val_accuracy)
 
-gray_zone_trials: danh sách các nhánh thử nằm ở vùng cần cân nhắc, mỗi nhánh gồm:
-- trial_id: mã định danh của nhánh thử
-- diff: tham số đã thay đổi so với nhánh chính
+gray_zone_trials: danh sách các phương án mới cần cân nhắc, mỗi phương án gồm:
+- trial_id: mã định danh của phương án mới
+- diff: tham số đã thay đổi so với phương án cũ
 - hypothesis: giả thuyết nguyên nhân ban đầu
-- curve: chuỗi chỉ số theo từng epoch của nhánh thử (epoch, train_loss, val_loss, val_accuracy)
+- curve: kết quả từng epoch của phương án mới (epoch, train_loss, val_loss, val_accuracy)
 
 # Output
 
-GIẢI THÍCH: <1-2 câu tiếng Việt so sánh đường cong val_loss, train_loss và val_accuracy giữa nhánh chính và nhánh thử>
+GIẢI THÍCH: <1-2 câu tiếng Việt so sánh diễn biến val_loss, train_loss và val_accuracy giữa phương án cũ và phương án mới>
 OUTPUT: {"decision": "PROMOTE hoặc KEEP_MAIN", "selected_branch": "trial-1 hoặc main"}
 
 # Trường hỗ trợ trong OUTPUT
 
-- decision (str): PROMOTE nếu nhánh thử cho thấy bằng chứng học thực sự vượt trội nhánh chính; KEEP_MAIN nếu bằng chứng chưa đủ thuyết phục
+- decision (str): PROMOTE nếu phương án mới cho thấy bằng chứng học thực sự tốt hơn phương án cũ; KEEP_MAIN nếu chưa đủ thuyết phục
 - selected_branch (str): ghi đúng trial_id được chọn khi PROMOTE; ghi main khi KEEP_MAIN
 
 # Quy tắc
 
 - Luôn trả về đúng 2 phần theo thứ tự: dòng GIẢI THÍCH ở trên, dòng OUTPUT chứa JSON hợp lệ ở dưới (không thêm thought hay reason vào trong JSON).
-- Chọn PROMOTE khi có bằng chứng rõ ràng rằng nhánh thử đang phá vỡ trạng thái kẹt của nhánh chính:
-  - Nhánh chính gần như đóng băng hoặc xấu đi trong khi nhánh thử có val_loss giảm đều, liên tục qua nhiều epoch và thấp hơn rõ rệt so với cả đầu nhánh thử lẫn nhánh chính.
-  - Diễn biến này phù hợp với cơ chế giả thuyết ban đầu (ví dụ tăng learning_rate từ mức quá nhỏ khiến val_loss giảm mạnh dù val_accuracy chưa kịp thay đổi).
+- Chọn PROMOTE khi có bằng chứng rõ ràng rằng phương án mới đang phá vỡ trạng thái kẹt của phương án cũ:
+  - Phương án cũ gần như đóng băng hoặc xấu đi trong khi phương án mới có val_loss giảm đều, liên tục qua nhiều epoch và thấp hơn rõ rệt so với cả lúc mới bắt đầu lẫn phương án cũ.
+  - Diễn biến này phù hợp với giả thuyết ban đầu (ví dụ tăng learning_rate từ mức quá nhỏ khiến val_loss giảm mạnh dù val_accuracy chưa kịp thay đổi).
 - Chọn KEEP_MAIN khi:
   - Mức giảm val_loss quá nhỏ, chập chờn không ổn định, hoặc chỉ là hiệu ứng khởi tạo ngẫu nhiên rồi đứng yên (val_loss phẳng lỳ ở các epoch cuối).
-  - Nhánh chính vốn đang học tốt ở mức val_accuracy cao.
+  - Phương án cũ vốn đang học tốt ở mức val_accuracy cao.
   - Khi bằng chứng không rõ ràng, luôn ưu tiên an toàn là KEEP_MAIN.
-- Nếu chọn PROMOTE, selected_branch bắt buộc phải trùng khớp chính xác một trial_id có trong gray_zone_trials.
+- Nếu chọn PROMOTE, selected_branch bắt buộc phải khớp chính xác một trial_id có trong gray_zone_trials.
 
 # Ví dụ
 
-control_curve 5 epoch: val_loss đứng yên 0.7508 -> 0.7508, val_accuracy = 0.5067; trial-1 (diff tăng learning_rate từ 1e-7 lên 0.001): val_loss giảm liên tục 0.742 -> 0.731 -> 0.720 -> 0.712 -> 0.708, val_accuracy = 0.5000 -> 0.5033
+Ví dụ 1 (Phương án cũ đóng băng, phương án mới giảm loss liên tục):
+control_curve 5 epoch: val_loss đứng yên 0.7508 -> 0.7508, val_accuracy = 0.5067; trial-1 (tăng learning_rate từ 1e-7 lên 0.001): val_loss giảm liên tục 0.742 -> 0.731 -> 0.720 -> 0.712 -> 0.708, val_accuracy = 0.5000 -> 0.5033
 =>
-GIẢI THÍCH: Nhánh chính đóng băng hoàn toàn ở 0.7508 trong khi trial-1 kéo val_loss giảm đều qua cả 5 epoch xuống 0.708 (-0.0428), đúng cơ chế thoát kẹt learning_rate quá nhỏ.
+GIẢI THÍCH: Phương án cũ đóng băng hoàn toàn ở 0.7508 trong khi trial-1 kéo val_loss giảm đều qua cả 5 epoch xuống 0.708 (-0.0428), cho thấy mô hình đã bắt đầu học trở lại.
 OUTPUT: {"decision": "PROMOTE", "selected_branch": "trial-1"}
 
+Ví dụ 2 (Phương án cũ đang khỏe, chênh lệch quá nhỏ):
 control_curve 5 epoch: val_loss ổn định 0.420 -> 0.415, val_accuracy = 0.863; trial-1: val_loss dao động 0.430 -> 0.412 -> 0.418 -> 0.411, val_accuracy = 0.850 -> 0.857
 =>
-GIẢI THÍCH: Nhánh chính đã đạt val_accuracy cao 0.863 và vẫn giảm nhẹ loss; trial-1 chỉ thấp hơn loss không đáng kể (-0.004) trong khi val_accuracy thấp hơn nhánh chính.
+GIẢI THÍCH: Phương án cũ đã đạt val_accuracy cao 0.863 và vẫn giảm nhẹ loss; trial-1 chỉ thấp hơn loss không đáng kể (-0.004) trong khi val_accuracy thấp hơn phương án cũ.
 OUTPUT: {"decision": "KEEP_MAIN", "selected_branch": "main"}
+
+Ví dụ 3 (Khởi tạo lại trọng số rồi đứng yên phẳng lỳ):
+control_curve 5 epoch: val_loss = 0.740 -> 0.735, val_accuracy = 0.493; trial-1 (đổi activation): val_loss đứng yên 0.693 -> 0.693 -> 0.693 -> 0.693 -> 0.693, val_accuracy = 0.497 -> 0.497
+=>
+GIẢI THÍCH: Mặc dù val_loss của trial-1 thấp hơn phương án cũ, giá trị 0.693 hoàn toàn phẳng lỳ qua cả 5 epoch, chỉ là hiệu ứng khởi tạo ngẫu nhiên chứ mô hình không hề học thêm.
+OUTPUT: {"decision": "KEEP_MAIN", "selected_branch": "main"}
+
+Ví dụ 4 (Đổi activation đang kéo loss rơi mạnh và accuracy bắt đầu bứt phá ở cuối):
+control_curve 5 epoch: val_loss đứng yên 0.6932 -> 0.6932, val_accuracy = 0.4967; trial-1 (đổi hidden_activation sang selu): val_loss rơi mạnh 0.784 -> 0.744 -> 0.714 -> 0.695 -> 0.684, val_accuracy = 0.490 -> 0.487 -> 0.503 -> 0.513 -> 0.520
+=>
+GIẢI THÍCH: Phương án cũ chết cứng ở 0.6932 còn trial-1 kéo val_loss rơi mạnh liên tục xuống 0.684 và val_accuracy tăng dần lên 0.520 ở các epoch cuối, bằng chứng hội tụ rất rõ.
+OUTPUT: {"decision": "PROMOTE", "selected_branch": "trial-1"}
