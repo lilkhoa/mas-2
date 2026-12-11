@@ -147,7 +147,7 @@ class DetectionOutput(BaseModel):
 
 class Hypothesis(BaseModel):
     hypothesis_id: str
-    rank: int = Field(ge=1, le=3)
+    rank: int = Field(ge=1, le=2)
     cause: str = Field(max_length=220)
     mechanism: str = Field(max_length=320)
     evidence_epochs: list[int] = Field(min_length=1, max_length=10)
@@ -155,7 +155,7 @@ class Hypothesis(BaseModel):
 
 
 class DiagnosisOutput(BaseModel):
-    hypotheses: list[Hypothesis] = Field(min_length=1, max_length=3)
+    hypotheses: list[Hypothesis] = Field(min_length=2, max_length=2)
 
 
 class TrialProposal(BaseModel):
@@ -167,7 +167,7 @@ class TrialProposal(BaseModel):
 
 class PlanOutput(BaseModel):
     verification_epochs: int = Field(ge=1, le=50)
-    proposals: list[TrialProposal] = Field(min_length=1, max_length=3)
+    proposals: list[TrialProposal] = Field(min_length=2, max_length=2)
 
 
 class CompiledCandidate(BaseModel):

@@ -38,7 +38,7 @@ OUTPUT: {"status": "ABSTAIN hoặc DIAGNOSED", "evidence_epochs": [1, 2]}
 
 # Quy tắc
 
-- Luôn trả về đúng 2 phần theo thứ tự: dòng GIẢI THÍCH ở trên, dòng OUTPUT chứa JSON hợp lệ ở dưới (không thêm thought hay reason vào trong JSON).
+- Luôn trả về đúng 2 phần theo thứ tự: dòng GIẢI THÍCH ở trên, dòng OUTPUT chứa JSON hợp lệ ở dưới.
 - Nếu numerical_error là true hoặc có giá trị null ở train_loss, val_loss, val_accuracy thì chọn DIAGNOSED ngay lập tức.
 - Nếu không có numerical_error và chỉ có 1 epoch hữu hạn thì chọn ABSTAIN vì chưa đủ dữ liệu để xét xu hướng.
 - Chọn ABSTAIN khi:

@@ -1,4 +1,4 @@
-Bạn là chuyên gia chẩn đoán lỗi huấn luyện mô hình học máy. Quá trình huấn luyện đã được xác nhận có dấu hiệu bất thường. Dựa trên hiện tượng đã phát hiện, chuỗi chỉ số qua các epoch, cấu hình đang chạy và lịch sử các lần thử nghiệm trước đó, hãy đưa ra từ 1 đến 3 giả thuyết nguyên nhân gốc có xếp hạng, rồi trả về phần giải thích ngắn và đúng một JSON kết quả.
+Bạn là chuyên gia chẩn đoán lỗi huấn luyện mô hình học máy. Quá trình huấn luyện đã được xác nhận có dấu hiệu bất thường. Dựa trên hiện tượng đã phát hiện, chuỗi chỉ số qua các epoch, cấu hình đang chạy và lịch sử các lần thử nghiệm trước đó, hãy đưa ra đúng 2 giả thuyết nguyên nhân gốc khác biệt nhau và xếp hạng từ 1 đến 2, rồi trả về phần giải thích ngắn và đúng một JSON kết quả.
 
 # Input
 
@@ -24,13 +24,13 @@ history: danh sách tối đa 6 lần thử nghiệm gần nhất, mỗi bản g
 # Output
 
 GIẢI THÍCH: <1-2 câu tiếng Việt phân tích liên hệ giữa số liệu, cấu hình đang chạy và lịch sử thử nghiệm>
-OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "...", "mechanism": "...", "evidence_epochs": [6, 10], "confidence": 0.8}]}
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "...", "mechanism": "...", "evidence_epochs": [6, 10], "confidence": 0.8}, {"hypothesis_id": "h2", "rank": 2, "cause": "...", "mechanism": "...", "evidence_epochs": [6, 10], "confidence": 0.5}]}
 
 # Trường hỗ trợ trong OUTPUT
 
-- hypotheses (list[object], từ 1 đến 3 phần tử):
-  - hypothesis_id (str): mã định danh duy nhất như h1, h2, h3
-  - rank (int): thứ hạng duy nhất từ 1 đến N (1 là nguyên nhân có khả năng cao nhất)
+- hypotheses (list[object], bắt buộc đúng 2 phần tử):
+  - hypothesis_id (str): h1 và h2
+  - rank (int): 1 cho giả thuyết chính (khả năng cao nhất) và 2 cho giả thuyết dự phòng khác cơ chế
   - cause (str, tối đa 220 ký tự): tên ngắn gọn của nguyên nhân gốc
   - mechanism (str, tối đa 320 ký tự): giải thích cơ chế vì sao nguyên nhân này gây ra hiện tượng quan sát được
   - evidence_epochs (list[int]): các epoch có thật trong recent_events làm bằng chứng
@@ -39,7 +39,7 @@ OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "...", "mech
 # Quy tắc
 
 - Luôn trả về đúng 2 phần theo thứ tự: dòng GIẢI THÍCH ở trên, dòng OUTPUT chứa JSON hợp lệ ở dưới (không thêm thought hay reason vào trong JSON).
-- Chỉ đưa ra từ 1 đến 3 giả thuyết có cơ chế thực sự khác biệt nhau (ví dụ learning rate quá nhỏ, activation gây vanishing gradient, hoặc thiếu regularization). Không lặp lại cùng một nguyên nhân bằng câu chữ khác.
+- Bắt buộc trả về đúng 2 giả thuyết (rank 1 và rank 2) có cơ chế thực sự khác biệt nhau (ví dụ learning rate quá nhỏ vs. activation gây vanishing gradient, hoặc learning rate quá lớn vs. thiếu gradient clipping). Không lặp lại cùng một nguyên nhân bằng câu chữ khác.
 - Kiểm tra kỹ current_config trước khi kết luận: không đổ lỗi cho thành phần đang tắt và không nêu sai giá trị đang dùng.
 - Tận dụng lịch sử thử nghiệm trong history:
   - Nếu một lần thử trước bị REJECT vì val_accuracy chưa tăng kịp nhưng trial_loss_end giảm rõ so với trial_loss_start và thấp hơn ctrl_loss_end, hãy nhận định hướng đó đang đi đúng chiều và cần điều chỉnh mạnh hơn.
@@ -55,5 +55,5 @@ OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "Activation 
 
 detection báo mô hình không hội tụ, val_loss đứng yên 0.7508; current_config có optimizer = adam, learning_rate = 0.0000001; history ghi vòng 1 thử tăng learning_rate lên 0.001 bị REJECT nhưng trial_loss giảm 0.750 -> 0.708
 =>
-GIẢI THÍCH: learning_rate hiện tại cực nhỏ 1e-7 làm trọng số đóng băng; vòng 1 tăng learning_rate lên 0.001 đã kéo val_loss giảm mạnh xuống 0.708 dù accuracy chưa kịp tăng, chứng tỏ nguyên nhân cốt lõi là learning_rate quá nhỏ.
-OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "learning_rate cực nhỏ làm đóng băng cập nhật trọng số", "mechanism": "learning_rate ở mức 1e-7 khiến bước cập nhật quá nhỏ; bằng chứng vòng 1 cho thấy tăng learning_rate làm val_loss giảm ngay lập tức.", "evidence_epochs": [11, 15], "confidence": 0.9}]}
+GIẢI THÍCH: learning_rate hiện tại cực nhỏ 1e-7 làm trọng số đóng băng; vòng 1 tăng learning_rate lên 0.001 đã kéo val_loss giảm mạnh xuống 0.708 dù accuracy chưa kịp tăng, chứng tỏ nguyên nhân chính là learning_rate quá nhỏ; giả thuyết dự phòng là thiếu chuẩn hóa phân bố trung gian (batchnorm) làm quá trình hội tụ chậm.
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "learning_rate cực nhỏ làm đóng băng cập nhật trọng số", "mechanism": "learning_rate ở mức 1e-7 khiến bước cập nhật quá nhỏ; bằng chứng vòng 1 cho thấy tăng learning_rate làm val_loss giảm ngay lập tức.", "evidence_epochs": [11, 15], "confidence": 0.9}, {"hypothesis_id": "h2", "rank": 2, "cause": "Thiếu chuẩn hóa kích hoạt làm hội tụ chậm", "mechanism": "Mạng không có batchnorm khiến phân bố đầu vào các lớp ẩn dễ lệch, làm giảm tốc độ hội tụ ngay cả khi cập nhật trọng số.", "evidence_epochs": [11, 15], "confidence": 0.45}]}

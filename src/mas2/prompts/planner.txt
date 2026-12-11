@@ -23,13 +23,13 @@ repair_attempt (tùy chọn): lỗi xác thực từ lần đề xuất trước
 # Output
 
 GIẢI THÍCH: <1-2 câu tiếng Việt giải thích cách chọn tham số tối thiểu cho từng giả thuyết và số epoch kiểm chứng>
-OUTPUT: {"verification_epochs": 5, "proposals": [{"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"learning_rate": 0.001}, "expected_effect": "..."}]}
+OUTPUT: {"verification_epochs": 5, "proposals": [{"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"learning_rate": 0.001}, "expected_effect": "..."}, {"proposal_id": "p2", "hypothesis_id": "h2", "changes": {"grad_clip_norm": 1.0}, "expected_effect": "..."}]}
 
 # Trường hỗ trợ trong OUTPUT
 
 - verification_epochs (int): số epoch chạy thử chung cho cả nhánh chính và nhánh thử, nằm trong [min_verification_epochs, max_verification_epochs] và không vượt quá remaining_epochs
-- proposals (list[object], tương ứng 1-1 với từng giả thuyết trong diagnosis):
-  - proposal_id (str): mã định danh duy nhất như p1, p2, p3
+- proposals (list[object], bắt buộc đúng 2 phần tử tương ứng 1-1 với h1 và h2 trong diagnosis):
+  - proposal_id (str): p1 và p2
   - hypothesis_id (str): khớp chính xác với hypothesis_id trong diagnosis
   - changes (dict): chỉ gồm các tham số thay đổi với giá trị mới thực sự khác current_config
   - expected_effect (str, tối đa 220 ký tự): chỉ số dự kiến thay đổi (train_loss, val_loss, val_accuracy, grad_norm) và chiều biến động
@@ -53,7 +53,7 @@ diagnosis có 2 giả thuyết: h1 (vanishing gradient do mạng sâu sigmoid), 
 GIẢI THÍCH: Với h1 đổi hidden_activation sang relu để hết vanishing gradient; với h2 tăng learning_rate lên 0.01 để vượt vùng phẳng. Chọn 10 epoch để thay đổi activation kịp ổn định.
 OUTPUT: {"verification_epochs": 10, "proposals": [{"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"hidden_activation": "relu"}, "expected_effect": "grad_first_last_ratio tăng lên, val_loss giảm và val_accuracy tăng."}, {"proposal_id": "p2", "hypothesis_id": "h2", "changes": {"learning_rate": 0.01}, "expected_effect": "train_loss và val_loss giảm rõ rệt sau vài epoch."}]}
 
-diagnosis có 1 giả thuyết: h1 (numerical error do learning_rate 0.1 quá lớn với rmsprop trên CNN sâu); current_config có optimizer = rmsprop, learning_rate = 0.1, weight_init = keep; min_verification_epochs = 1, max_verification_epochs = 10, remaining_epochs = 50
+diagnosis có 2 giả thuyết: h1 (numerical error do learning_rate 0.1 quá lớn với rmsprop trên CNN sâu), h2 (thiếu gradient clipping khiến bước cập nhật bùng nổ); current_config có optimizer = rmsprop, learning_rate = 0.1, weight_init = keep, grad_clip_norm = null; min_verification_epochs = 1, max_verification_epochs = 10, remaining_epochs = 50
 =>
-GIẢI THÍCH: learning_rate 0.1 làm nổ gradient ngay đầu lượt chạy và có thể đã làm hỏng trọng số, nên hạ mạnh learning_rate xuống 0.001 kết hợp khởi tạo lại trọng số kaiming trong 5 epoch.
-OUTPUT: {"verification_epochs": 5, "proposals": [{"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"learning_rate": 0.001, "weight_init": "kaiming"}, "expected_effect": "Loss hữu hạn trở lại, val_loss giảm đều và val_accuracy vượt mức đoán ngẫu nhiên."}]}
+GIẢI THÍCH: Với h1 hạ mạnh learning_rate xuống 0.001 kết hợp khởi tạo lại trọng số kaiming; với h2 bật grad_clip_norm ở mức 1.0 kết hợp hạ learning_rate xuống 0.01 để kiểm soát độ lớn gradient trong 5 epoch.
+OUTPUT: {"verification_epochs": 5, "proposals": [{"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"learning_rate": 0.001, "weight_init": "kaiming"}, "expected_effect": "Loss hữu hạn trở lại, val_loss giảm đều và val_accuracy vượt mức đoán ngẫu nhiên."}, {"proposal_id": "p2", "hypothesis_id": "h2", "changes": {"learning_rate": 0.01, "grad_clip_norm": 1.0}, "expected_effect": "grad_norm được giới hạn ổn định, tránh NaN và val_loss giảm dần."}]}
