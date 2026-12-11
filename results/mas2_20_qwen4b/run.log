@@ -37,3 +37,19 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_50/convert
   0%|          | 0.00/4.54k [00:00<?, ?B/s]100%|██████████| 4.54k/4.54k [00:00<00:00, 16.8MB/s]
   PT base : best=0.9886 ep=70 status=COMPLETE t=877.015s
   MAS2    : best=0.9887 ep=68/70 r=16 worker=880.962s llm=61.744s
+[push] Synced case idx=3 (4/20) -> mas2-results
+[1/5] 001_Blob_explode_86c9fb50f69b (Blob/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=3.136s
+  MAS2    : best=None ep=0/320 r=2 worker=0.037s llm=0.0s
+[2/5] 002_CIFAR-10_explode_24f4eebff53e (CIFAR-10/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.875s
+  MAS2    : best=None ep=0/50 r=2 worker=3.258s llm=0.0s
+[3/5] 003_Circle_vanish_eab4125ad239 (Circle/vanish)
+  PT base : best=0.5033333333333333 ep=300 status=COMPLETE t=24.995s
+  MAS2    : best=0.8566666666666667 ep=300/300 r=29 worker=32.521s llm=315.385s
+[4/5] 004_MNIST_vanish_de9cba3530ce (MNIST/vanish)
+  PT base : best=0.9886 ep=70 status=COMPLETE t=877.015s
+  MAS2    : best=0.9887 ep=68/70 r=16 worker=880.962s llm=61.744s
+[5/5] 005_Circle_not_converge_863f97ee5552 (Circle/not_converge)
+  PT base : best=0.5566666666666666 ep=200 status=COMPLETE t=11.734s
+  MAS2    : best=0.8666666666666667 ep=200/200 r=33 worker=11.47s llm=233.35s
