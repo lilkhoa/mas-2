@@ -1,6 +1,6 @@
 {
   "mode": "both",
-  "count": 5,
+  "count": 6,
   "rows": [
     {
       "slug": "001_Blob_explode_86c9fb50f69b",
@@ -155,6 +155,37 @@
         "llm_seconds": 233.35,
         "wall_seconds": 245.428,
         "best_checkpoint": "/kaggle/working/results/mas2_20_qwen4b/005_Circle_not_converge_863f97ee5552/mas/segments/main-after-0180/epoch-0181.pt"
+      }
+    },
+    {
+      "slug": "006_CIFAR-10_not_converge_06ba28bc33d2",
+      "case_id": "CIFAR-10/repaired/double_random_2e42aee0-e0ba-475d-9c4a-06ba28bc33d2",
+      "dataset": "CIFAR-10",
+      "primary_issue": "not_converge",
+      "origin_best_acc": 0.12160000205039978,
+      "autotrainer_test_acc": 0.6955999732017517,
+      "max_epochs": 80,
+      "baseline": {
+        "mode": "baseline",
+        "status": "BUDGET_EXHAUSTED",
+        "epochs_completed": 74,
+        "best_accuracy": 0.2642,
+        "final_accuracy": 0.2642,
+        "best_val_loss": 2.0758854080200195,
+        "seconds": 899.815,
+        "best_checkpoint": "/kaggle/working/results/mas2_20_qwen4b/006_CIFAR-10_not_converge_06ba28bc33d2/baseline/epoch-0074.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "BUDGET_EXHAUSTED",
+        "reason": "Insufficient worker budget for another epoch.",
+        "epochs_completed": 73,
+        "rounds": 17,
+        "best_accuracy": 0.2632,
+        "worker_seconds": 885.246,
+        "llm_seconds": 64.567,
+        "wall_seconds": 951.851,
+        "best_checkpoint": "/kaggle/working/results/mas2_20_qwen4b/006_CIFAR-10_not_converge_06ba28bc33d2/mas/segments/main-after-0072/epoch-0073.pt"
       }
     }
   ]

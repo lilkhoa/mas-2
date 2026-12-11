@@ -1,0 +1,10 @@
+{
+  "mode": "baseline",
+  "status": "BUDGET_EXHAUSTED",
+  "epochs_completed": 74,
+  "best_accuracy": 0.2642,
+  "final_accuracy": 0.2642,
+  "best_val_loss": 2.0758854080200195,
+  "seconds": 899.815,
+  "best_checkpoint": "/kaggle/working/results/mas2_20_qwen4b/006_CIFAR-10_not_converge_06ba28bc33d2/baseline/epoch-0074.pt"
+}
