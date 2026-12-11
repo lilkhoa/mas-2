@@ -41,16 +41,42 @@ OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "..."}, {"hy
 - Tận dụng lịch sử thử nghiệm trong history:
   - Nếu một lần thử trước bị REJECT vì val_accuracy chưa tăng kịp nhưng trial_loss_end giảm rõ so với trial_loss_start và thấp hơn ctrl_loss_end, hãy nhận định hướng đó đang đi đúng chiều và cần điều chỉnh mạnh hơn.
   - Nếu một hướng trước đó bị REJECT với loss phẳng lỳ hoặc xấu đi, hạ ưu tiên hướng đó và đẩy nguyên nhân khác lên rank 1.
-- Không đề xuất chi tiết giá trị tham số mới (việc này thuộc bước lập kế hoạch).
+- Không đề xuất chi tiết giá trị tham số mới.
 
 # Ví dụ
 
+Ví dụ 1 (Vanishing gradient):
 detection báo mô hình kẹt ở val_accuracy 0.503 và grad_first_last_ratio = 0.0001; current_config có optimizer = adam, learning_rate = 0.001, hidden_activation = keep (mạng 13 lớp sigmoid), use_batchnorm = false; history rỗng
 =>
 GIẢI THÍCH: Mạng sâu 13 lớp dùng sigmoid không có batchnorm cùng grad_first_last_ratio 0.0001 làm đạo hàm giảm liên tiếp về lớp đầu (vanishing gradient). Ngoài ra, với gradient rất nhỏ thì learning_rate 0.001 có thể chưa đủ tạo bước cập nhật thoát vùng phẳng.
 OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "Activation bão hòa gây vanishing gradient"}, {"hypothesis_id": "h2", "rank": 2, "cause": "learning_rate hiện tại chưa đủ thoát vùng phẳng"}]}
 
+Ví dụ 2 (Slow convergence do learning_rate quá nhỏ, có phản hồi từ history):
 detection báo mô hình không hội tụ, val_loss đứng yên 0.7508; current_config có optimizer = adam, learning_rate = 0.0000001; history ghi vòng 1 thử tăng learning_rate lên 0.001 bị REJECT nhưng trial_loss giảm 0.750 -> 0.708
 =>
 GIẢI THÍCH: learning_rate 1e-7 quá nhỏ làm trọng số đóng băng; bằng chứng vòng 1 cho thấy tăng learning_rate kéo val_loss giảm ngay lập tức xuống 0.708. Giả thuyết dự phòng là thiếu batchnorm khiến phân bố đầu vào các lớp ẩn bị lệch và hội tụ chậm.
 OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "learning_rate cực nhỏ làm đóng băng cập nhật trọng số"}, {"hypothesis_id": "h2", "rank": 2, "cause": "Thiếu chuẩn hóa kích hoạt (batchnorm) làm hội tụ chậm"}]}
+
+Ví dụ 3 (Exploding gradient / numerical error):
+detection báo numerical_error tại epoch 1 khiến loss và accuracy bị null; current_config có optimizer = rmsprop, learning_rate = 0.1, grad_clip_norm = null, use_batchnorm = false (CNN 19 lớp)
+=>
+GIẢI THÍCH: learning_rate 0.1 quá lớn đối với optimizer rmsprop trên mạng CNN sâu không có batchnorm nên gây bùng nổ gradient ngay từ epoch đầu. Đồng thời việc tắt gradient clipping khiến bước cập nhật lớn không bị giới hạn và tràn thành NaN.
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "learning_rate quá lớn so với optimizer rmsprop gây exploding gradient"}, {"hypothesis_id": "h2", "rank": 2, "cause": "Thiếu gradient clipping để chặn bước cập nhật bùng nổ"}]}
+
+Ví dụ 4 (Dying ReLU):
+detection báo val_accuracy sụp về mức đoán ngẫu nhiên 0.10, val_loss đứng yên 2.303 và zero_grad_ratio = 0.94; current_config có optimizer = sgd, learning_rate = 0.1, hidden_activation = keep (CNN dùng relu)
+=>
+GIẢI THÍCH: zero_grad_ratio lên tới 0.94 kèm val_accuracy kẹt ở 0.10 cho thấy hầu hết neuron ReLU đã bị đẩy sang vùng âm và chết (dying ReLU) do learning_rate 0.1 quá lớn. Ngoài ra trọng số hiện tại đã rơi vào trạng thái bão hòa cần khởi tạo lại hoặc đổi sang activation không bị chết ở vùng âm.
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "learning_rate quá lớn gây dying ReLU làm phần lớn gradient bằng 0"}, {"hypothesis_id": "h2", "rank": 2, "cause": "Trọng số hiện tại bị bão hòa cần đổi activation hoặc khởi tạo lại trọng số"}]}
+
+Ví dụ 5 (Oscillating / unstable loss):
+detection báo val_loss dao động mạnh 1.25 -> 2.40 -> 1.18 -> 2.55 và grad_norm tăng vọt; current_config có optimizer = sgd, learning_rate = 0.1, momentum = 0.99, batch_size = 16, grad_clip_norm = null
+=>
+GIẢI THÍCH: Kết hợp learning_rate 0.1 và momentum rất cao 0.99 làm quán tính quá lớn, khiến bước cập nhật liên tục bật qua lại quanh cực tiểu. Bên cạnh đó batch_size nhỏ 16 và không có gradient clipping làm phương sai gradient giữa các batch rất cao.
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "learning_rate và momentum quá cao gây dao động mạnh quanh cực tiểu"}, {"hypothesis_id": "h2", "rank": 2, "cause": "batch_size nhỏ và thiếu gradient clipping làm nhiễu gradient quá lớn"}]}
+
+Ví dụ 6 (Overfitting):
+detection báo train_loss giảm liên tục 0.35 -> 0.08 nhưng val_loss tăng 0.52 -> 0.89 và val_accuracy giảm 0.78 -> 0.69; current_config có optimizer = adam, learning_rate = 0.001, weight_decay = 0.0, label_smoothing = 0.0, scheduler = none, early_stop_patience = null
+=>
+GIẢI THÍCH: train_loss tiến sát 0 trong khi val_loss tăng mạnh và val_accuracy suy giảm cho thấy mô hình đang học thuộc tập train do hoàn toàn không có regularization (weight_decay và label_smoothing đều bằng 0). Ngoài ra việc giữ nguyên learning_rate cố định và không có early stopping khiến mô hình tiếp tục quá khớp sau điểm tối ưu.
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "Thiếu regularization (weight_decay/label_smoothing) gây overfitting"}, {"hypothesis_id": "h2", "rank": 2, "cause": "Thiếu learning_rate scheduler hoặc early stopping khiến mô hình huấn luyện quá mức"}]}
