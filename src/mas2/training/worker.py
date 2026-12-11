@@ -119,6 +119,7 @@ def run_training_segment(
         scheduler.load_state_dict(previous["scheduler"])
 
     start_epoch = int(previous["epoch"]) if previous else 0
+    total_steps = int(previous.get("optimizer_steps", 0)) if previous else 0
     best_val_loss = float(previous.get("best_val_loss", float("inf"))) if previous else float("inf")
     bad_epochs = int(previous.get("bad_epochs", 0)) if previous else 0
     if previous and config_hash(cfg) != config_hash(old_cfg):
@@ -160,15 +161,45 @@ def run_training_segment(
     status = "COMPLETE"
     error_msg: str | None = None
 
+    num_gpus = 1 if device == "cuda" else 0
+
+    def _measure_pre_clip_gradients() -> tuple[float, float | None, float]:
+        """Measure pre-clip L2 grad norm, first/last weight layer grad ratio, and zero-grad fraction."""
+        sq_sum = 0.0
+        zero_elems = 0
+        total_elems = 0
+        layer_norms: list[float] = []
+        for name, param in model.named_parameters():
+            if param.grad is None:
+                continue
+            g = param.grad.detach()
+            gn_sq = float(g.pow(2).sum().item())
+            sq_sum += gn_sq
+            if param.ndim >= 2:  # weight matrices / conv kernels
+                layer_norms.append(math.sqrt(gn_sq))
+                zero_elems += int((g == 0).sum().item())
+                total_elems += g.numel()
+        total_norm = math.sqrt(sq_sum)
+        ratio = None
+        if len(layer_norms) >= 2 and layer_norms[-1] > 1e-12:
+            ratio = layer_norms[0] / layer_norms[-1]
+        zero_ratio = (zero_elems / total_elems) if total_elems > 0 else 0.0
+        return total_norm, ratio, zero_ratio
+
     for current in range(start_epoch + 1, target_epoch + 1):
         if time.monotonic() + 0.2 >= deadline:
             status = "BUDGET_EXHAUSTED"
             break
+        if device == "cuda":
+            torch.cuda.reset_peak_memory_stats()
         ep_start = time.monotonic()
         model.train()
         tr_loss_sum = 0.0
         tr_count = 0
         grad_sum = 0.0
+        ratio_sum = 0.0
+        ratio_count = 0
+        zero_ratio_sum = 0.0
         step_count = 0
         numerical = False
         optimizer.zero_grad(set_to_none=True)
@@ -187,20 +218,23 @@ def run_training_segment(
             tr_count += x.size(0)
 
             if (b_idx + 1) % cfg.gradient_accumulation == 0 or (b_idx + 1) == len(train_loader):
-                if cfg.grad_clip_norm is not None:
-                    gn = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip_norm))
-                else:
-                    norms = [p.grad.detach().norm(2).item() ** 2 for p in model.parameters() if p.grad is not None]
-                    gn = math.sqrt(sum(norms)) if norms else 0.0
-                if cfg.grad_clip_value is not None:
-                    torch.nn.utils.clip_grad_value_(model.parameters(), cfg.grad_clip_value)
-                if not math.isfinite(gn):
+                pre_norm, fl_ratio, z_ratio = _measure_pre_clip_gradients()
+                if not math.isfinite(pre_norm):
                     numerical = True
                     break
+                if cfg.grad_clip_norm is not None:
+                    torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.grad_clip_norm)
+                if cfg.grad_clip_value is not None:
+                    torch.nn.utils.clip_grad_value_(model.parameters(), cfg.grad_clip_value)
                 optimizer.step()
                 optimizer.zero_grad(set_to_none=True)
-                grad_sum += gn
+                grad_sum += pre_norm
+                if fl_ratio is not None and math.isfinite(fl_ratio):
+                    ratio_sum += fl_ratio
+                    ratio_count += 1
+                zero_ratio_sum += z_ratio
                 step_count += 1
+                total_steps += 1
 
         if numerical:
             status = "NUMERICAL_ERROR"
@@ -235,7 +269,10 @@ def run_training_segment(
         val_loss = val_loss_sum / val_count
         val_acc = val_correct / val_count
         grad_mean = grad_sum / max(step_count, 1)
+        fl_ratio_mean = (ratio_sum / ratio_count) if ratio_count > 0 else None
+        zero_ratio_mean = zero_ratio_sum / max(step_count, 1)
         cur_lr = float(optimizer.param_groups[0]["lr"])
+        peak_vram_mb = round(torch.cuda.max_memory_allocated() / (1024 ** 2), 2) if device == "cuda" else None
 
         if scheduler is not None:
             if isinstance(scheduler, torch.optim.lr_scheduler.ReduceLROnPlateau):
@@ -249,22 +286,8 @@ def run_training_segment(
         else:
             bad_epochs += 1
 
-        ep_sec = time.monotonic() - ep_start
-        events.append(
-            EpochMetric(
-                epoch=current,
-                branch_id=branch_id,
-                train_loss=tr_loss,
-                val_loss=val_loss,
-                val_accuracy=val_acc,
-                learning_rate=cur_lr,
-                grad_norm=grad_mean,
-                seconds=round(ep_sec, 4),
-                config_hash=cfg_h,
-            )
-        )
-
         # Save checkpoint at final epoch or new best accuracy
+        saved_ckpt_path: str | None = None
         need_save = (current == target_epoch) or (val_acc > best_acc) or (
             cfg.early_stop_patience is not None and bad_epochs >= cfg.early_stop_patience
         )
@@ -272,6 +295,7 @@ def run_training_segment(
             ckpt_path = out_dir / f"epoch-{current:04d}.pt"
             payload = {
                 "epoch": current,
+                "optimizer_steps": total_steps,
                 "config_hash": cfg_h,
                 "training_config": cfg.model_dump(mode="json"),
                 "model": model.state_dict(),
@@ -286,11 +310,34 @@ def run_training_segment(
                 "cuda_rng": torch.cuda.get_rng_state_all() if device == "cuda" else None,
             }
             torch.save(payload, ckpt_path)
-            ref = CheckpointRef(path=str(ckpt_path), epoch=current, config_hash=cfg_h, dataset_version=ds_version)
+            saved_ckpt_path = str(ckpt_path)
+            ref = CheckpointRef(path=saved_ckpt_path, epoch=current, config_hash=cfg_h, dataset_version=ds_version)
             last_ckpt = ref
             if val_acc > best_acc:
                 best_acc = val_acc
                 best_ckpt = ref
+
+        ep_sec = time.monotonic() - ep_start
+        events.append(
+            EpochMetric(
+                epoch=current,
+                branch_id=branch_id,
+                train_loss=tr_loss,
+                val_loss=val_loss,
+                val_accuracy=val_acc,
+                learning_rate=cur_lr,
+                grad_norm=grad_mean,
+                grad_first_last_ratio=fl_ratio_mean,
+                zero_grad_ratio=zero_ratio_mean,
+                numerical_error=False,
+                config_hash=cfg_h,
+                checkpoint_path=saved_ckpt_path,
+                optimizer_steps=total_steps,
+                seconds=round(ep_sec, 4),
+                num_gpus=num_gpus,
+                peak_vram_mb=peak_vram_mb,
+            )
+        )
 
         if cfg.early_stop_patience is not None and bad_epochs >= cfg.early_stop_patience:
             status = "EARLY_STOPPED"

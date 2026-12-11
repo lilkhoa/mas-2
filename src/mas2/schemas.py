@@ -96,15 +96,26 @@ class CheckpointRef(BaseModel):
 
 
 class EpochMetric(BaseModel):
+    # Group 1: Training & validation performance
     epoch: int
-    branch_id: str
     train_loss: float | None = None
     val_loss: float | None = None
     val_accuracy: float | None = None
     learning_rate: float | None = None
+    # Group 2: Gradient & numerical stability (measured BEFORE clipping)
     grad_norm: float | None = None
-    seconds: float = 0.0
+    grad_first_last_ratio: float | None = None
+    zero_grad_ratio: float | None = None
+    numerical_error: bool = False
+    # Group 3: Branch & checkpoint reference
+    branch_id: str
     config_hash: str = ""
+    checkpoint_path: str | None = None
+    optimizer_steps: int = 0
+    # Group 4: Resource & timing
+    seconds: float = 0.0
+    num_gpus: int = 0
+    peak_vram_mb: float | None = None
 
 
 class SegmentResult(BaseModel):

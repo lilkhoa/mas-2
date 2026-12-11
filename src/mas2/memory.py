@@ -29,6 +29,38 @@ class SharedMemory:
                 )
                 """
             )
+            db.execute(
+                """
+                CREATE TABLE IF NOT EXISTS epoch_metrics (
+                    context TEXT NOT NULL,
+                    branch_id TEXT NOT NULL,
+                    epoch INTEGER NOT NULL,
+                    metric_json TEXT NOT NULL,
+                    PRIMARY KEY (context, branch_id, epoch)
+                )
+                """
+            )
+
+    def record_epoch_metrics(self, context: str, metrics: list[dict[str, Any]]) -> None:
+        if not metrics:
+            return
+        with sqlite3.connect(self.path) as db:
+            db.executemany(
+                "INSERT OR REPLACE INTO epoch_metrics VALUES (?, ?, ?, ?)",
+                [
+                    (context, m["branch_id"], int(m["epoch"]), json.dumps(m, allow_nan=False))
+                    for m in metrics
+                ],
+            )
+
+    def retrieve_epoch_metrics(self, context: str, branch_id: str, limit: int | None = None) -> list[dict[str, Any]]:
+        with sqlite3.connect(self.path) as db:
+            rows = db.execute(
+                "SELECT metric_json FROM epoch_metrics WHERE context=? AND branch_id=? ORDER BY epoch ASC",
+                (context, branch_id),
+            ).fetchall()
+        records = [json.loads(r[0]) for r in rows]
+        return records[-limit:] if limit is not None else records
 
     def record(
         self,

@@ -197,3 +197,34 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
     recs = mem.retrieve(f"synthetic:11:16:16:{state['model_summary']}", before_round=99, limit=10)
     assert len(recs) == 2
     assert all("trial_loss_start" in r and "trial_loss_end" in r and "ctrl_loss_end" in r for r in recs)
+
+
+def test_collector_records_all_four_telemetry_groups_in_shared_memory(tmp_path: Path):
+    from mas2.collector import Collector
+
+    spec = TaskConfig(
+        dataset="synthetic", data_dir=str(tmp_path / "data"), device="cpu",
+        train_samples=16, val_samples=16,
+        training=TrainingConfig(learning_rate=0.05, batch_size=4, grad_clip_norm=0.01),
+    )
+    prepare_dataset(spec)
+    seg = run_training_segment(spec, None, 2, "main", tmp_path / "seg", 60.0)
+    assert seg.status == "COMPLETE" and len(seg.events) == 2
+
+    mem = SharedMemory(tmp_path / "mem.sqlite")
+    collector = Collector(mem)
+    collector.record_segment("ctx", seg, branch_id="main")
+    win = collector.build_window("ctx", branch_id="main", window=5)
+    assert win.epochs == [1, 2]
+    e2 = win.recent_events[-1]
+    # Group 1: performance
+    assert e2.train_loss is not None and e2.val_loss is not None and e2.val_accuracy is not None
+    # Group 2: pre-clip grad norm (> clip threshold 0.01), first/last layer ratio, zero-grad ratio
+    assert e2.grad_norm is not None and e2.grad_norm > 0.01
+    assert e2.grad_first_last_ratio is not None and e2.grad_first_last_ratio >= 0.0
+    assert e2.zero_grad_ratio is not None and 0.0 <= e2.zero_grad_ratio <= 1.0
+    # Group 3: branch, config_hash, checkpoint_path, cumulative optimizer_steps
+    assert e2.branch_id == "main" and e2.config_hash and e2.checkpoint_path is not None
+    assert e2.optimizer_steps == 8  # 16 samples / batch_size 4 = 4 steps/epoch * 2 epochs
+    # Group 4: timing & resource
+    assert e2.seconds > 0.0 and e2.num_gpus == 0

@@ -24,6 +24,8 @@ def _format_events(evidence: WindowEvidence) -> list[dict[str, Any]]:
             "val_loss": round(e.val_loss, 4) if e.val_loss is not None else None,
             "val_accuracy": round(e.val_accuracy, 4) if e.val_accuracy is not None else None,
             "grad_norm": round(e.grad_norm, 4) if e.grad_norm is not None else None,
+            "grad_first_last_ratio": round(e.grad_first_last_ratio, 4) if e.grad_first_last_ratio is not None else None,
+            "zero_grad_ratio": round(e.zero_grad_ratio, 4) if e.zero_grad_ratio is not None else None,
             "learning_rate": e.learning_rate,
         })
     return rows

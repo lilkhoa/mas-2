@@ -12,6 +12,7 @@ from filelock import FileLock
 from mas2.agents.analysis import analyze
 from mas2.agents.evaluator import evaluate_round
 from mas2.agents.planner import plan_trials
+from mas2.collector import Collector
 from mas2.controller import BudgetLedger, admit_candidates, update_epoch_estimate
 from mas2.llm import LLMGateway, LLMSettings
 from mas2.memory import SharedMemory
@@ -75,6 +76,7 @@ def _run_locked(
     state_path = directory / "state.json"
     log_path = directory / "events.jsonl"
     memory = SharedMemory(directory / "memory.sqlite")
+    collector = Collector(memory)
     policy = spec.policy
     device = resolve_device(spec.device)
     model_summary = describe_model(spec)
@@ -144,7 +146,8 @@ def _run_locked(
             return
         checkpoint = seg.checkpoint
         active = seg.training_config
-        history.extend(seg.events)
+        recorded = collector.record_segment(context_key, seg, branch_id="main")
+        history.extend(recorded)
         state["epoch"] = checkpoint.epoch
         accs = [e.val_accuracy for e in seg.events if e.val_accuracy is not None]
         if accs and max(accs) > state["best_accuracy"]:
@@ -179,10 +182,14 @@ def _run_locked(
                 save(status="NUMERICAL_ERROR", reason=seg.error or "Numerical error persisted after recovery.")
                 return state
             numerical_attempts += 1
-            failed_ev = EpochMetric(epoch=state["epoch"] + 1, branch_id="main", learning_rate=active.learning_rate, config_hash=config_hash(active))
-            recent = history[-(spec.window - 1):] if spec.window > 1 else []
-            recent = [*recent, failed_ev]
-            evidence = WindowEvidence(epochs=[e.epoch for e in recent], branch_id="main", recent_events=recent, numerical_error=True)
+            evidence = collector.build_window(
+                context_key,
+                branch_id="main",
+                window=spec.window,
+                numerical_error=True,
+                failed_epoch=state["epoch"] + 1,
+                active_config=active,
+            )
         elif seg.status == "EARLY_STOPPED":
             save(status="EARLY_STOPPED", reason="Early stopping criterion reached.")
             return state
@@ -197,8 +204,7 @@ def _run_locked(
             if state["epoch"] < state.get("next_analysis_epoch", 0):
                 _append_event(log_path, "observation_deferred", epoch=state["epoch"], next_epoch=state["next_analysis_epoch"])
                 continue
-            recent = history[-spec.window:]
-            evidence = WindowEvidence(epochs=[e.epoch for e in recent], branch_id="main", recent_events=recent, numerical_error=False)
+            evidence = collector.build_window(context_key, branch_id="main", window=spec.window, numerical_error=False)
 
         # --- MAS Round ---
         state["round"] += 1
