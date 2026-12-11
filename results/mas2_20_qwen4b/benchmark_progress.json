@@ -1,6 +1,6 @@
 {
   "mode": "both",
-  "count": 1,
+  "count": 2,
   "rows": [
     {
       "slug": "001_Blob_explode_86c9fb50f69b",
@@ -30,6 +30,37 @@
         "worker_seconds": 0.037,
         "llm_seconds": 0.0,
         "wall_seconds": 21.319,
+        "best_checkpoint": null
+      }
+    },
+    {
+      "slug": "002_CIFAR-10_explode_24f4eebff53e",
+      "case_id": "CIFAR-10/failed/double_random_64b9555c-7c0b-42be-8ab7-24f4eebff53e",
+      "dataset": "CIFAR-10",
+      "primary_issue": "explode",
+      "origin_best_acc": 0.10000000149011612,
+      "autotrainer_test_acc": "/data/zxy/DL_tools/DL_tools/code/AutoGeneration/lenet_cifar10/new_combine_set/double_random_64b9555c-7c0b-42be-8ab7-24f4eebff53e/monitor_tool_log/solution/gradient_explode_1596709213.6999664.log",
+      "max_epochs": 50,
+      "baseline": {
+        "mode": "baseline",
+        "status": "NUMERICAL_ERROR",
+        "epochs_completed": 0,
+        "best_accuracy": null,
+        "final_accuracy": null,
+        "best_val_loss": null,
+        "seconds": 2.875,
+        "best_checkpoint": null
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "NUMERICAL_ERROR",
+        "reason": "Non-finite loss or gradient at epoch 1.",
+        "epochs_completed": 0,
+        "rounds": 2,
+        "best_accuracy": null,
+        "worker_seconds": 3.258,
+        "llm_seconds": 0.0,
+        "wall_seconds": 20.677,
         "best_checkpoint": null
       }
     }

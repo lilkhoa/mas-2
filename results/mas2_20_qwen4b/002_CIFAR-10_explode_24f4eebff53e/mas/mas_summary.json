@@ -1,0 +1,12 @@
+{
+  "mode": "mas2",
+  "status": "NUMERICAL_ERROR",
+  "reason": "Non-finite loss or gradient at epoch 1.",
+  "epochs_completed": 0,
+  "rounds": 2,
+  "best_accuracy": null,
+  "worker_seconds": 3.258,
+  "llm_seconds": 0.0,
+  "wall_seconds": 20.677,
+  "best_checkpoint": null
+}
