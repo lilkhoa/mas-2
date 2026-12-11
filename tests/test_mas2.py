@@ -49,9 +49,9 @@ def test_controller_shrinks_horizon_and_rotates_family(tmp_path: Path):
     )
     plan = PlanOutput(
         proposals=[
-            TrialProposal(proposal_id="p1", hypothesis_id="h1", changes={"hidden_activation": "relu"}, expected_effect="Higher acc"),
-            TrialProposal(proposal_id="p2", hypothesis_id="h1", changes={"hidden_activation": "selu"}, expected_effect="Smooth grad"),
-            TrialProposal(proposal_id="p3", hypothesis_id="h2", changes={"learning_rate": 0.05}, expected_effect="Faster loss drop"),
+            TrialProposal(proposal_id="p1", hypothesis_id="h1", changes={"hidden_activation": "relu"}),
+            TrialProposal(proposal_id="p2", hypothesis_id="h1", changes={"hidden_activation": "selu"}),
+            TrialProposal(proposal_id="p3", hypothesis_id="h2", changes={"learning_rate": 0.05}),
         ],
     )
     cands = compile_plan(active, plan, diag)
@@ -155,9 +155,9 @@ def test_end_to_end_orchestration_closed_loop_memory_and_backoff(tmp_path: Path)
             elif role == "planner":
                 data = {
                     "proposals": [
-                        {"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"weight_decay": 0.001}, "expected_effect": "Lower val_loss"},
-                        {"proposal_id": "p2", "hypothesis_id": "h1", "changes": {"weight_decay": 0.01}, "expected_effect": "Stronger reg"},
-                        {"proposal_id": "p3", "hypothesis_id": "h2", "changes": {"grad_clip_norm": 5.0}, "expected_effect": "Stable grad"},
+                        {"proposal_id": "p1", "hypothesis_id": "h1", "changes": {"weight_decay": 0.001}},
+                        {"proposal_id": "p2", "hypothesis_id": "h1", "changes": {"weight_decay": 0.01}},
+                        {"proposal_id": "p3", "hypothesis_id": "h2", "changes": {"grad_clip_norm": 5.0}},
                     ],
                 }
             else:

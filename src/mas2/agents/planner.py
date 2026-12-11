@@ -61,7 +61,6 @@ def compile_plan(
                 config_hash=cand_hash,
                 training_config=updated_cfg,
                 diff=diff,
-                expected_effect=prop.expected_effect,
             )
         )
 

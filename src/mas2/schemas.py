@@ -159,7 +159,6 @@ class TrialProposal(BaseModel):
     proposal_id: str
     hypothesis_id: str
     changes: dict[str, Any]
-    expected_effect: str = Field(max_length=220)
 
 
 class PlanOutput(BaseModel):
@@ -176,7 +175,6 @@ class CompiledCandidate(BaseModel):
     config_hash: str
     training_config: TrainingConfig
     diff: dict[str, dict[str, Any]]
-    expected_effect: str
 
 
 class EvalDecision(BaseModel):
