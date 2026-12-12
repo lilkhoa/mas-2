@@ -1,6 +1,6 @@
 {
   "mode": "both",
-  "count": 6,
+  "count": 7,
   "rows": [
     {
       "slug": "001_Blob_explode_86c9fb50f69b",
@@ -186,6 +186,37 @@
         "llm_seconds": 61.786,
         "wall_seconds": 415.614,
         "best_checkpoint": "/kaggle/working/results/mas2_20_qwen4b_v2/006_CIFAR-10_not_converge_06ba28bc33d2/mas/segments/main-after-0075/epoch-0080.pt"
+      }
+    },
+    {
+      "slug": "007_Blob_unstable_27244f57a791",
+      "case_id": "Blob/repaired/double_random_1741609f-b7d2-4898-9db8-27244f57a791",
+      "dataset": "Blob",
+      "primary_issue": "unstable",
+      "origin_best_acc": 0.8600000143051147,
+      "autotrainer_test_acc": 0.8266666531562805,
+      "max_epochs": 200,
+      "baseline": {
+        "mode": "baseline",
+        "status": "COMPLETE",
+        "epochs_completed": 200,
+        "best_accuracy": 0.8533333333333334,
+        "final_accuracy": 0.8233333333333334,
+        "best_val_loss": 0.6950893354415894,
+        "seconds": 22.581,
+        "best_checkpoint": "/kaggle/working/results/mas2_20_qwen4b_v2/007_Blob_unstable_27244f57a791/baseline/epoch-0128.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "COMPLETED",
+        "reason": "Configured max_epochs reached.",
+        "epochs_completed": 200,
+        "rounds": 37,
+        "best_accuracy": 0.84,
+        "worker_seconds": 23.844,
+        "llm_seconds": 242.959,
+        "wall_seconds": 267.417,
+        "best_checkpoint": "/kaggle/working/results/mas2_20_qwen4b_v2/007_Blob_unstable_27244f57a791/mas/segments/main-after-0165/epoch-0166.pt"
       }
     }
   ]
