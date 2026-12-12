@@ -1,0 +1,12 @@
+{
+  "mode": "mas2",
+  "status": "COMPLETED",
+  "reason": "Configured max_epochs reached.",
+  "epochs_completed": 200,
+  "rounds": 18,
+  "best_accuracy": 0.8433333333333334,
+  "worker_seconds": 25.363,
+  "llm_seconds": 316.674,
+  "wall_seconds": 342.578,
+  "best_checkpoint": "/kaggle/working/results/mas2_next50_qwen4b/006_Blob_not_converge_59da2ccb9219/mas/segments/main-after-0195/epoch-0200.pt"
+}
