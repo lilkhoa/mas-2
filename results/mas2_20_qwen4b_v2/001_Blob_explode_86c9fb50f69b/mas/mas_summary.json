@@ -1,0 +1,12 @@
+{
+  "mode": "mas2",
+  "status": "NUMERICAL_ERROR",
+  "reason": "Control hit NUMERICAL_ERROR and no trial recovered.",
+  "epochs_completed": 0,
+  "rounds": 2,
+  "best_accuracy": null,
+  "worker_seconds": 0.055,
+  "llm_seconds": 77.371,
+  "wall_seconds": 77.465,
+  "best_checkpoint": null
+}

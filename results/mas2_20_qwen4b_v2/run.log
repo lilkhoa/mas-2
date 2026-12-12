@@ -1,0 +1,4 @@
+Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_50/converted/suite_manifest.json
+[1/1] 001_Blob_explode_86c9fb50f69b (Blob/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=3.17s
+  MAS2    : best=None ep=0/320 r=2 worker=0.055s llm=77.371s
