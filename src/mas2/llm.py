@@ -115,34 +115,53 @@ class LLMGateway:
         system_prompt: str,
     ) -> tuple[T, dict[str, Any]]:
         started = time.monotonic()
-        body: dict[str, Any] = {
-            "model": self.settings.model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
-            ],
-            "temperature": 0.6 if self.settings.enable_thinking else 0.0,
-            "max_tokens": self.settings.max_output_tokens,
-            "chat_template_kwargs": {"enable_thinking": self.settings.enable_thinking},
-        }
+        messages: list[dict[str, str]] = [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+        ]
         headers = {"Authorization": f"Bearer {self.settings.api_key}"} if self.settings.api_key else {}
-        try:
-            with httpx.Client(timeout=self.settings.timeout_seconds) as client:
-                resp = client.post(f"{self.settings.base_url}/chat/completions", json=body, headers=headers)
-                resp.raise_for_status()
-                data = resp.json()
-            raw_content = data["choices"][0]["message"]["content"]
-            parsed, explanation = parse_explained_json(raw_content, schema_cls)
-        except Exception as exc:
-            latency = time.monotonic() - started
-            raise LLMError(f"[{role}] completion/parse failed after {latency:.2f}s: {exc}") from exc
+        last_exc: Exception | None = None
+        data: dict[str, Any] = {}
+        for attempt in range(2):
+            body: dict[str, Any] = {
+                "model": self.settings.model,
+                "messages": messages,
+                "temperature": 0.6 if self.settings.enable_thinking else 0.0,
+                "max_tokens": self.settings.max_output_tokens,
+                "chat_template_kwargs": {"enable_thinking": self.settings.enable_thinking},
+            }
+            try:
+                with httpx.Client(timeout=self.settings.timeout_seconds) as client:
+                    resp = client.post(f"{self.settings.base_url}/chat/completions", json=body, headers=headers)
+                    resp.raise_for_status()
+                    data = resp.json()
+                raw_content = data["choices"][0]["message"]["content"]
+                parsed, explanation = parse_explained_json(raw_content, schema_cls)
+                latency = time.monotonic() - started
+                meta = {
+                    "role": role,
+                    "model": self.settings.model,
+                    "explanation": explanation,
+                    "latency_seconds": round(latency, 3),
+                    "usage": data.get("usage", {}),
+                }
+                return parsed, meta
+            except (httpx.HTTPError, KeyError, IndexError) as exc:
+                last_exc = exc
+                break
+            except Exception as exc:
+                last_exc = exc
+                if attempt == 0 and "raw_content" in locals():
+                    messages.append({"role": "assistant", "content": raw_content})
+                    messages.append({
+                        "role": "user",
+                        "content": (
+                            f"JSON ở OUTPUT không hợp lệ ({exc}). "
+                            "Hãy trả lại đúng định dạng gồm dòng GIẢI THÍCH: và dòng OUTPUT: <JSON hợp lệ đầy đủ trường>."
+                        ),
+                    })
+                    continue
+                break
 
         latency = time.monotonic() - started
-        meta = {
-            "role": role,
-            "model": self.settings.model,
-            "explanation": explanation,
-            "latency_seconds": round(latency, 3),
-            "usage": data.get("usage", {}),
-        }
-        return parsed, meta
+        raise LLMError(f"[{role}] completion/parse failed after {latency:.2f}s: {last_exc}") from last_exc

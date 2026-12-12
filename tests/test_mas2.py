@@ -239,3 +239,30 @@ def test_parse_explained_json_extracts_explanation_and_json():
     fenced = 'GIẢI THÍCH: Ổn định.\nOUTPUT:\n```json\n{"status": "ABSTAIN", "evidence_epochs": [1, 5]}\n```'
     parsed2, exp2 = parse_explained_json(fenced, DetectionOutput)
     assert parsed2.status == "ABSTAIN" and exp2 == "Ổn định."
+
+
+def test_rmsprop_momentum_toggle_resumes_without_keyerror(tmp_path: Path):
+    spec = TaskConfig(
+        dataset="synthetic",
+        train_samples=32,
+        val_samples=16,
+        device="cpu",
+        training=TrainingConfig(optimizer="rmsprop", learning_rate=0.01, momentum=0.0, batch_size=8),
+        policy=PolicyConfig(max_epochs=6, budget_seconds=60.0),
+    )
+    seg1 = run_training_segment(spec, None, 2, "main", tmp_path / "seg1", 30.0)
+    assert seg1.status == "COMPLETE" and seg1.checkpoint is not None
+    new_cfg = spec.training.model_copy(update={"momentum": 0.9})
+    seg2 = run_training_segment(spec, seg1.checkpoint, 2, "trial", tmp_path / "seg2", 30.0, training_config=new_cfg)
+    assert seg2.status == "COMPLETE" and len(seg2.events) == 2
+
+
+def test_diagnosis_output_fills_missing_rank():
+    diag = DiagnosisOutput.model_validate({
+        "hypotheses": [
+            {"hypothesis_id": "h1", "rank": 1, "cause": "LR too high"},
+            {"hypothesis_id": "h2", "cause": "Missing grad clipping"},
+        ]
+    })
+    assert [h.rank for h in diag.hypotheses] == [1, 2]
+

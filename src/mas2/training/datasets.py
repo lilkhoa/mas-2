@@ -43,6 +43,23 @@ def prepare_dataset(spec: TaskConfig) -> dict[str, Any]:
     return meta
 
 
+_DATASET_CACHE: dict[tuple[Any, ...], tuple[Dataset, Dataset]] = {}
+
+
+def _as_mnist_tensor_dataset(raw: Any) -> TensorDataset:
+    x = raw.data.float().unsqueeze(1) / 255.0
+    y = raw.targets.long()
+    return TensorDataset(x, y)
+
+
+def _as_cifar10_tensor_dataset(raw: Any, normalize: bool = False) -> TensorDataset:
+    x = torch.from_numpy(raw.data).permute(0, 3, 1, 2).float() / 255.0
+    if normalize:
+        x = (x - 0.5) / 0.5
+    y = torch.tensor(raw.targets, dtype=torch.long)
+    return TensorDataset(x, y)
+
+
 def load_datasets(spec: TaskConfig) -> tuple[Dataset, Dataset, str]:
     """Load deterministic (train_dataset, val_dataset, dataset_version) matching AUTOTRAINER splits."""
     meta = {
@@ -53,43 +70,54 @@ def load_datasets(spec: TaskConfig) -> tuple[Dataset, Dataset, str]:
     }
     version = _manifest_hash(meta)
     root = Path(spec.data_dir)
+    cache_key = (str(root.resolve()), spec.dataset, spec.seed, spec.train_samples, spec.val_samples)
+    if cache_key in _DATASET_CACHE:
+        tr_ds, va_ds = _DATASET_CACHE[cache_key]
+        return tr_ds, va_ds, version
 
     if spec.dataset == "blobs":
         from sklearn.datasets import make_blobs
         x, y = make_blobs(n_samples=1000, centers=3, n_features=2, cluster_std=2, random_state=2)
         x = ((x * 100) / 100).astype(np.float32)
         ds = TensorDataset(torch.from_numpy(x), torch.from_numpy(y.astype(np.int64)))
-        return Subset(ds, list(range(spec.train_samples))), Subset(ds, list(range(700, 700 + spec.val_samples))), version
+        pair = (Subset(ds, list(range(spec.train_samples))), Subset(ds, list(range(700, 700 + spec.val_samples))))
+        _DATASET_CACHE[cache_key] = pair
+        return pair[0], pair[1], version
 
     if spec.dataset == "circle":
         from sklearn.datasets import make_circles
         x, y = make_circles(n_samples=1000, noise=0.1, random_state=1)
         x = ((x * 100) / 100).astype(np.float32)
         ds = TensorDataset(torch.from_numpy(x), torch.from_numpy(y.astype(np.int64)))
-        return Subset(ds, list(range(spec.train_samples))), Subset(ds, list(range(700, 700 + spec.val_samples))), version
+        pair = (Subset(ds, list(range(spec.train_samples))), Subset(ds, list(range(700, 700 + spec.val_samples))))
+        _DATASET_CACHE[cache_key] = pair
+        return pair[0], pair[1], version
 
     if spec.dataset == "mnist":
-        from torchvision import datasets, transforms
-        tf = transforms.ToTensor()
+        from torchvision import datasets
         if spec.train_samples == 60000 and spec.val_samples == 10000:
-            tr = datasets.MNIST(str(root), train=True, download=False, transform=tf)
-            va = datasets.MNIST(str(root), train=False, download=False, transform=tf)
+            tr = _as_mnist_tensor_dataset(datasets.MNIST(str(root), train=True, download=False))
+            va = _as_mnist_tensor_dataset(datasets.MNIST(str(root), train=False, download=False))
+            _DATASET_CACHE[cache_key] = (tr, va)
             return tr, va, version
-        full = datasets.MNIST(str(root), train=True, download=False, transform=tf)
+        full = _as_mnist_tensor_dataset(datasets.MNIST(str(root), train=True, download=False))
         order = torch.randperm(len(full), generator=torch.Generator().manual_seed(spec.seed)).tolist()
-        return Subset(full, order[: spec.train_samples]), Subset(full, order[55000 : 55000 + spec.val_samples]), version
+        pair = (Subset(full, order[: spec.train_samples]), Subset(full, order[55000 : 55000 + spec.val_samples]))
+        _DATASET_CACHE[cache_key] = pair
+        return pair[0], pair[1], version
 
     if spec.dataset == "cifar10":
-        from torchvision import datasets, transforms
+        from torchvision import datasets
         if spec.train_samples == 50000 and spec.val_samples == 10000:
-            tf = transforms.ToTensor()
-            tr = datasets.CIFAR10(str(root), train=True, download=False, transform=tf)
-            va = datasets.CIFAR10(str(root), train=False, download=False, transform=tf)
+            tr = _as_cifar10_tensor_dataset(datasets.CIFAR10(str(root), train=True, download=False), normalize=False)
+            va = _as_cifar10_tensor_dataset(datasets.CIFAR10(str(root), train=False, download=False), normalize=False)
+            _DATASET_CACHE[cache_key] = (tr, va)
             return tr, va, version
-        tf = transforms.Compose([transforms.ToTensor(), transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
-        full = datasets.CIFAR10(str(root), train=True, download=False, transform=tf)
+        full = _as_cifar10_tensor_dataset(datasets.CIFAR10(str(root), train=True, download=False), normalize=True)
         order = torch.randperm(len(full), generator=torch.Generator().manual_seed(spec.seed)).tolist()
-        return Subset(full, order[: spec.train_samples]), Subset(full, order[45000 : 45000 + spec.val_samples]), version
+        pair = (Subset(full, order[: spec.train_samples]), Subset(full, order[45000 : 45000 + spec.val_samples]))
+        _DATASET_CACHE[cache_key] = pair
+        return pair[0], pair[1], version
 
     # Synthetic fallback for fast CPU unit/smoke tests
     gen = torch.Generator().manual_seed(spec.seed)

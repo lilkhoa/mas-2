@@ -109,7 +109,8 @@ def run_training_segment(
             model.load_state_dict(previous["model"])
 
     optimizer = _make_optimizer(model, cfg)
-    optimizer_reset = bool(previous and (old_cfg.optimizer != cfg.optimizer or arch_changed))
+    momentum_toggled = bool(previous and ((old_cfg.momentum > 0.0) != (cfg.momentum > 0.0)))
+    optimizer_reset = bool(previous and (old_cfg.optimizer != cfg.optimizer or arch_changed or momentum_toggled))
     if previous and not optimizer_reset:
         optimizer.load_state_dict(previous["optimizer"])
     _apply_optimizer_params(optimizer, cfg)

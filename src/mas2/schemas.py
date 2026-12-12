@@ -6,7 +6,7 @@ import hashlib
 import json
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 # ---------------------------------------------------------------------------
@@ -147,12 +147,19 @@ class DetectionOutput(BaseModel):
 
 class Hypothesis(BaseModel):
     hypothesis_id: str
-    rank: int = Field(ge=1, le=2)
+    rank: int | None = Field(default=None, ge=1, le=2)
     cause: str = Field(max_length=220)
 
 
 class DiagnosisOutput(BaseModel):
     hypotheses: list[Hypothesis] = Field(min_length=2, max_length=2)
+
+    @model_validator(mode="after")
+    def _fill_missing_ranks(self) -> "DiagnosisOutput":
+        for idx, h in enumerate(self.hypotheses, 1):
+            if h.rank is None:
+                h.rank = idx
+        return self
 
 
 class TrialProposal(BaseModel):
