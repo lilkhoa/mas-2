@@ -89,3 +89,28 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_next_50/co
 [7/7] 007_Blob_not_converge_e54b74c4bec8 (Blob/not_converge)
   PT base : best=0.3566666666666667 ep=200 status=COMPLETE t=12.379s
   MAS2    : best=0.8666666666666667 ep=200/200 r=33 worker=17.396s llm=330.557s
+[push] Synced case idx=6 (7/50) -> mas2-results
+[1/8] 001_Blob_explode_ed1b3a7c887d (Blob/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.934s
+  MAS2    : best=0.86 ep=300/300 r=37 worker=24.783s llm=438.29s
+[2/8] 002_Blob_healthy_e4013b96781f (Blob/healthy)
+  PT base : best=0.8533333333333334 ep=300 status=COMPLETE t=31.307s
+  MAS2    : best=0.8566666666666667 ep=300/300 r=30 worker=47.217s llm=598.426s
+[3/8] 003_Blob_not_converge_b5339ed502fa (Blob/not_converge)
+  PT base : best=0.4 ep=200 status=COMPLETE t=12.255s
+  MAS2    : best=0.8466666666666667 ep=200/200 r=31 worker=13.301s llm=341.846s
+[4/8] 004_Blob_not_converge_564b1544e640 (Blob/not_converge)
+  PT base : best=0.4 ep=200 status=COMPLETE t=12.257s
+  MAS2    : best=0.8333333333333334 ep=200/200 r=25 worker=13.944s llm=326.071s
+[5/8] 005_Blob_not_converge_0f1a3667fd0c (Blob/not_converge)
+  PT base : best=0.41333333333333333 ep=200 status=COMPLETE t=12.113s
+  MAS2    : best=0.8533333333333334 ep=200/200 r=27 worker=14.214s llm=366.43s
+[6/8] 006_Blob_not_converge_59da2ccb9219 (Blob/not_converge)
+  PT base : best=0.3566666666666667 ep=200 status=COMPLETE t=19.442s
+  MAS2    : best=0.8433333333333334 ep=200/200 r=18 worker=25.363s llm=316.674s
+[7/8] 007_Blob_not_converge_e54b74c4bec8 (Blob/not_converge)
+  PT base : best=0.3566666666666667 ep=200 status=COMPLETE t=12.379s
+  MAS2    : best=0.8666666666666667 ep=200/200 r=33 worker=17.396s llm=330.557s
+[8/8] 008_Blob_vanish_7fbb48a5ec2a (Blob/vanish)
+  PT base : best=0.33666666666666667 ep=340 status=COMPLETE t=28.408s
+  MAS2    : best=0.8533333333333334 ep=340/340 r=55 worker=35.09s llm=527.973s
