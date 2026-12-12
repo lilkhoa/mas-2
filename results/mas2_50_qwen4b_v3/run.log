@@ -854,3 +854,76 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_50/convert
 [23/23] 039_Blob_vanish_6b4efaad3300 (Blob/vanish)
   PT base : best=0.3566666666666667 ep=200 status=COMPLETE t=11.539s
   MAS2    : best=0.86 ep=200/200 r=11 worker=12.79s llm=220.327s
+[push] Synced case idx=38 (23/34) -> mas2-results
+[1/24] 001_Blob_explode_86c9fb50f69b (Blob/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=3.348s
+  MAS2    : best=0.8633333333333333 ep=320/320 r=39 worker=32.652s llm=404.069s
+[2/24] 006_CIFAR-10_not_converge_06ba28bc33d2 (CIFAR-10/not_converge)
+  PT base : best=0.269 ep=80 status=COMPLETE t=339.324s
+  MAS2    : best=0.269 ep=80/80 r=7 worker=479.503s llm=93.016s
+[3/24] 033_MNIST_explode_8206fe3bcb5a (MNIST/explode)
+  PT base : best=0.1135 ep=50 status=COMPLETE t=209.371s
+  MAS2    : best=0.1135 ep=50/50 r=3 worker=334.735s llm=89.754s
+[4/24] 037_MNIST_not_converge_a754441a5e43 (MNIST/not_converge)
+  PT base : best=0.6621 ep=100 status=COMPLETE t=429.556s
+  MAS2    : best=0.9913 ep=100/100 r=17 worker=517.481s llm=115.483s
+[5/24] 011_Blob_explode_53b2630a5486 (Blob/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.759s
+  MAS2    : best=0.86 ep=340/340 r=30 worker=31.686s llm=464.0s
+[6/24] 012_Blob_not_converge_6c04e00a1fa9 (Blob/not_converge)
+  PT base : best=0.41333333333333333 ep=200 status=COMPLETE t=12.316s
+  MAS2    : best=0.85 ep=200/200 r=31 worker=12.585s llm=276.783s
+[7/24] 013_Blob_not_converge_66c102a7acc5 (Blob/not_converge)
+  PT base : best=0.4 ep=200 status=COMPLETE t=12.456s
+  MAS2    : best=0.8333333333333334 ep=200/200 r=25 worker=14.168s llm=256.712s
+[8/24] 015_Blob_vanish_dc24443ad831 (Blob/vanish)
+  PT base : best=0.6866666666666666 ep=300 status=COMPLETE t=25.003s
+  MAS2    : best=0.69 ep=300/300 r=9 worker=35.242s llm=308.871s
+[9/24] 016_Blob_vanish_197315b2caed (Blob/vanish)
+  PT base : best=0.5933333333333334 ep=320 status=COMPLETE t=26.032s
+  MAS2    : best=0.8633333333333333 ep=320/320 r=16 worker=37.136s llm=433.952s
+[10/24] 017_Circle_explode_8e5c01c91505 (Circle/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.736s
+  MAS2    : best=0.8833333333333333 ep=420/420 r=45 worker=41.357s llm=406.305s
+[11/24] 018_Circle_explode_5ac3aa8a4955 (Circle/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.683s
+  MAS2    : best=0.8833333333333333 ep=440/440 r=32 worker=50.967s llm=583.583s
+[12/24] 019_Circle_explode_fcf47e1b04da (Circle/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.694s
+  MAS2    : best=0.87 ep=340/340 r=20 worker=31.833s llm=334.678s
+[13/24] 022_Circle_unstable_8917340b375e (Circle/unstable)
+  PT base : best=0.8833333333333333 ep=500 status=COMPLETE t=26.168s
+  MAS2    : best=0.88 ep=500/500 r=88 worker=28.2s llm=609.74s
+[14/24] 024_Circle_vanish_c8da2333c5bc (Circle/vanish)
+  PT base : best=0.5033333333333333 ep=300 status=COMPLETE t=26.031s
+  MAS2    : best=0.7133333333333334 ep=300/300 r=13 worker=35.021s llm=299.265s
+[15/24] 025_Blob_healthy_5ebd017bdfa9 (Blob/healthy)
+  PT base : best=0.85 ep=400 status=COMPLETE t=32.683s
+  MAS2    : best=0.8633333333333333 ep=400/400 r=45 worker=54.384s llm=615.715s
+[16/24] 026_Blob_healthy_04597f6b22b2 (Blob/healthy)
+  PT base : best=0.52 ep=200 status=COMPLETE t=17.64s
+  MAS2    : best=0.8533333333333334 ep=200/200 r=25 worker=26.577s llm=269.417s
+[17/24] 028_CIFAR-10_healthy_439b5e7e0b01 (CIFAR-10/healthy)
+  PT base : best=0.6889 ep=60 status=COMPLETE t=437.638s
+  MAS2    : best=0.6781 ep=60/60 r=6 worker=657.903s llm=85.942s
+[18/24] 029_Circle_healthy_fe4b32a19c91 (Circle/healthy)
+  PT base : best=0.8733333333333333 ep=500 status=COMPLETE t=29.189s
+  MAS2    : best=0.89 ep=500/500 r=58 worker=35.215s llm=512.319s
+[19/24] 030_MNIST_healthy_fc4fadd67524 (MNIST/healthy)
+  PT base : best=0.9116 ep=70 status=COMPLETE t=609.152s
+  MAS2    : best=0.9119 ep=70/70 r=13 worker=612.281s llm=56.044s
+[20/24] 031_Blob_healthy_848ae8ef650f (Blob/healthy)
+  PT base : best=0.85 ep=300 status=COMPLETE t=21.185s
+  MAS2    : best=0.85 ep=300/300 r=36 worker=25.511s llm=310.175s
+[21/24] 032_CIFAR-10_healthy_159f5c29b186 (CIFAR-10/healthy)
+  PT base : best=0.6941 ep=60 status=COMPLETE t=259.468s
+  MAS2    : best=0.7182 ep=60/60 r=5 worker=429.212s llm=83.481s
+[22/24] 035_Blob_explode_4f8d170addab (Blob/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.634s
+  MAS2    : best=0.8633333333333333 ep=380/380 r=23 worker=43.941s llm=585.422s
+[23/24] 039_Blob_vanish_6b4efaad3300 (Blob/vanish)
+  PT base : best=0.3566666666666667 ep=200 status=COMPLETE t=11.539s
+  MAS2    : best=0.86 ep=200/200 r=11 worker=12.79s llm=220.327s
+[24/24] 040_Circle_unstable_791c9d83275a (Circle/unstable)
+  PT base : best=0.8766666666666667 ep=500 status=COMPLETE t=25.824s
+  MAS2    : best=0.88 ep=500/500 r=74 worker=31.569s llm=581.234s
