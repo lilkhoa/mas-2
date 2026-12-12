@@ -1,0 +1,10 @@
+{
+  "mode": "baseline",
+  "status": "COMPLETE",
+  "epochs_completed": 60,
+  "best_accuracy": 0.1,
+  "final_accuracy": 0.1,
+  "best_val_loss": 2.302590203857422,
+  "seconds": 372.367,
+  "best_checkpoint": "/kaggle/working/results/mas2_50_qwen4b_v3/042_CIFAR-10_vanish_43e9fe86ddba/baseline/epoch-0001.pt"
+}
