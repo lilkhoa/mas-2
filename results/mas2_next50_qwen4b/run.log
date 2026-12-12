@@ -2,3 +2,10 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_next_50/co
 [1/1] 001_Blob_explode_ed1b3a7c887d (Blob/explode)
   PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.934s
   MAS2    : best=0.86 ep=300/300 r=37 worker=24.783s llm=438.29s
+[push] Synced case idx=0 (1/50) -> mas2-results
+[1/2] 001_Blob_explode_ed1b3a7c887d (Blob/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=2.934s
+  MAS2    : best=0.86 ep=300/300 r=37 worker=24.783s llm=438.29s
+[2/2] 002_Blob_healthy_e4013b96781f (Blob/healthy)
+  PT base : best=0.8533333333333334 ep=300 status=COMPLETE t=31.307s
+  MAS2    : best=0.8566666666666667 ep=300/300 r=30 worker=47.217s llm=598.426s
