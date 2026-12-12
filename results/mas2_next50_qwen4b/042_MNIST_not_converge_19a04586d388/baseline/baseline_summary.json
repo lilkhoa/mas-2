@@ -1,0 +1,10 @@
+{
+  "mode": "baseline",
+  "status": "COMPLETE",
+  "epochs_completed": 80,
+  "best_accuracy": 0.5783,
+  "final_accuracy": 0.5783,
+  "best_val_loss": 1.59775953540802,
+  "seconds": 347.694,
+  "best_checkpoint": "/kaggle/working/results/mas2_next50_qwen4b/042_MNIST_not_converge_19a04586d388/baseline/epoch-0080.pt"
+}
