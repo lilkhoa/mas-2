@@ -212,3 +212,40 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_50/convert
 [11/11] 014_Blob_not_converge_ca84ea7daac5 (Blob/not_converge)
   PT base : best=0.3566666666666667 ep=200 status=COMPLETE t=19.534s
   MAS2    : best=0.75 ep=200/200 r=26 worker=30.789s llm=405.369s
+[push] Synced case idx=13 (11/20) -> mas2-results
+[1/12] 001_Blob_explode_86c9fb50f69b (Blob/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=3.17s
+  MAS2    : best=None ep=0/320 r=2 worker=0.055s llm=77.371s
+[2/12] 002_CIFAR-10_explode_24f4eebff53e (CIFAR-10/explode)
+  PT base : best=None ep=0 status=NUMERICAL_ERROR t=3.552s
+  MAS2    : best=0.6911 ep=50/50 r=4 worker=543.71s llm=184.359s
+[3/12] 003_Circle_vanish_eab4125ad239 (Circle/vanish)
+  PT base : best=0.5033333333333333 ep=300 status=COMPLETE t=25.941s
+  MAS2    : best=0.8566666666666667 ep=300/300 r=23 worker=34.134s llm=414.136s
+[4/12] 004_MNIST_vanish_de9cba3530ce (MNIST/vanish)
+  PT base : best=0.9891 ep=70 status=COMPLETE t=470.603s
+  MAS2    : best=0.9895 ep=70/70 r=11 worker=574.329s llm=126.653s
+[5/12] 005_Circle_not_converge_863f97ee5552 (Circle/not_converge)
+  PT base : best=0.5566666666666666 ep=200 status=COMPLETE t=12.577s
+  MAS2    : best=0.8666666666666667 ep=200/200 r=33 worker=12.256s llm=315.044s
+[6/12] 006_CIFAR-10_not_converge_06ba28bc33d2 (CIFAR-10/not_converge)
+  PT base : best=0.269 ep=80 status=COMPLETE t=354.713s
+  MAS2    : best=0.2691 ep=80/80 r=15 worker=351.723s llm=61.786s
+[7/12] 007_Blob_unstable_27244f57a791 (Blob/unstable)
+  PT base : best=0.8533333333333334 ep=200 status=COMPLETE t=22.581s
+  MAS2    : best=0.84 ep=200/200 r=37 worker=23.844s llm=242.959s
+[8/12] 008_CIFAR-10_unstable_c73831df2399 (CIFAR-10/unstable)
+  PT base : best=0.6526 ep=50 status=COMPLETE t=215.917s
+  MAS2    : best=0.6549 ep=50/50 r=4 worker=306.276s llm=56.891s
+[9/12] 009_Circle_healthy_297b1bb9367e (Circle/healthy)
+  PT base : best=0.87 ep=200 status=COMPLETE t=18.555s
+  MAS2    : best=0.87 ep=200/200 r=11 worker=22.614s llm=216.213s
+[10/12] 010_MNIST_healthy_256998b82423 (MNIST/healthy)
+  PT base : best=0.9898 ep=90 status=COMPLETE t=815.479s
+  MAS2    : best=0.99 ep=73/90 r=9 worker=888.503s llm=215.332s
+[11/12] 014_Blob_not_converge_ca84ea7daac5 (Blob/not_converge)
+  PT base : best=0.3566666666666667 ep=200 status=COMPLETE t=19.534s
+  MAS2    : best=0.75 ep=200/200 r=26 worker=30.789s llm=405.369s
+[12/12] 020_Circle_not_converge_99c34e72dc2a (Circle/not_converge)
+  PT base : best=0.5066666666666667 ep=200 status=COMPLETE t=13.108s
+  MAS2    : best=0.8833333333333333 ep=200/200 r=37 worker=12.832s llm=283.164s
