@@ -1,0 +1,3470 @@
+{
+  "schema_version": 1,
+  "source": "shiningrain/AUTOTRAINER 2022_rawdata.tar.gz (next 50 cases from benchmark_100, cases 51..100)",
+  "count": 50,
+  "cases": [
+    {
+      "case_id": "Blob/repaired/model_e73037c2-7119-414c-88e9-ed1b3a7c887d",
+      "dataset_dir": "Blob",
+      "status_dir": "repaired",
+      "name": "model_e73037c2-7119-414c-88e9-ed1b3a7c887d",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Blob/repaired/model_e73037c2-7119-414c-88e9-ed1b3a7c887d",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "simplednn_blob",
+        "epoch": 300,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_blob",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 300,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8166666626930237,
+      "origin_best_acc": 0.49666666984558105,
+      "primary_issue": "explode",
+      "model_h5_sha256": "7ebcc3413bb151982e5d4e0f92be47737087f4fd9fd72149660652345f284648",
+      "config_pkl_sha256": "454d3f462bbe80f6aa7a274bc27b8b3a8d35650992f87d2e96160bc430e1869e"
+    },
+    {
+      "case_id": "Blob/normal/model_random_b911149a-ea10-449a-b024-e4013b96781f",
+      "dataset_dir": "Blob",
+      "status_dir": "normal",
+      "name": "model_random_b911149a-ea10-449a-b024-e4013b96781f",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Blob/normal/model_random_b911149a-ea10-449a-b024-e4013b96781f",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "simplednn_blob",
+        "epoch": 300,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_blob",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 300,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 19,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "primary_issue": "healthy",
+      "model_h5_sha256": "7434203dfe4166ece68e031edfc93ecc791cd28daaac990484b69c5d344e933b",
+      "config_pkl_sha256": "454d3f462bbe80f6aa7a274bc27b8b3a8d35650992f87d2e96160bc430e1869e"
+    },
+    {
+      "case_id": "Blob/repaired/config_random_07eb9116-1515-4602-9fd3-b5339ed502fa",
+      "dataset_dir": "Blob",
+      "status_dir": "repaired",
+      "name": "config_random_07eb9116-1515-4602-9fd3-b5339ed502fa",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Blob/repaired/config_random_07eb9116-1515-4602-9fd3-b5339ed502fa",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_blob",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 200,
+        "batchsize": 64,
+        "opt_kwargs": {
+          "lr": 1e-06,
+          "beta_1": 0.2201,
+          "beta_2": 0.6319
+        }
+      },
+      "raw_dataset": "simplednn_blob",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 64,
+      "epochs": 200,
+      "learning_rate": 1e-06,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 7,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8266666531562805,
+      "origin_best_acc": 0.4000000059604645,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "5a9aa94753e00347c791ff7cc502a8007e8363d3de7c0cf0a09eb188e1dfe725",
+      "config_pkl_sha256": "1081326dd6af1d98e00884c361d112de632c1c0a5fe1b759738cf4fedb6afae6"
+    },
+    {
+      "case_id": "Blob/repaired/config_random_08e65684-75c4-4313-9b02-564b1544e640",
+      "dataset_dir": "Blob",
+      "status_dir": "repaired",
+      "name": "config_random_08e65684-75c4-4313-9b02-564b1544e640",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Blob/repaired/config_random_08e65684-75c4-4313-9b02-564b1544e640",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_blob",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 200,
+        "batchsize": 512,
+        "opt_kwargs": {
+          "lr": 1e-06,
+          "beta_1": 0.9962,
+          "beta_2": 0.227
+        }
+      },
+      "raw_dataset": "simplednn_blob",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 512,
+      "epochs": 200,
+      "learning_rate": 1e-06,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 7,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.800000011920929,
+      "origin_best_acc": 0.38999998569488525,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "5a9aa94753e00347c791ff7cc502a8007e8363d3de7c0cf0a09eb188e1dfe725",
+      "config_pkl_sha256": "c7487a297050f1044cce13f36511a2a93c8ca4ba81987097ff49c7fb71fd34fc"
+    },
+    {
+      "case_id": "Blob/repaired/config_random_8e4ab4af-5515-479c-b094-0f1a3667fd0c",
+      "dataset_dir": "Blob",
+      "status_dir": "repaired",
+      "name": "config_random_8e4ab4af-5515-479c-b094-0f1a3667fd0c",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Blob/repaired/config_random_8e4ab4af-5515-479c-b094-0f1a3667fd0c",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_blob",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 200,
+        "batchsize": 128,
+        "opt_kwargs": {
+          "lr": 1e-05,
+          "beta_1": 0.06,
+          "beta_2": 0.3418
+        }
+      },
+      "raw_dataset": "simplednn_blob",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 128,
+      "epochs": 200,
+      "learning_rate": 1e-05,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 7,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8233333230018616,
+      "origin_best_acc": 0.40666666626930237,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "5a9aa94753e00347c791ff7cc502a8007e8363d3de7c0cf0a09eb188e1dfe725",
+      "config_pkl_sha256": "2a7c60e57cd6604702b80ab5b2006a0d5c968502add01ca1a49f4d54b7ffcdcd"
+    },
+    {
+      "case_id": "Blob/repaired/double_random_5b4961a2-425c-478f-91b0-59da2ccb9219",
+      "dataset_dir": "Blob",
+      "status_dir": "repaired",
+      "name": "double_random_5b4961a2-425c-478f-91b0-59da2ccb9219",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Blob/repaired/double_random_5b4961a2-425c-478f-91b0-59da2ccb9219",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_blob",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 200,
+        "batchsize": 128,
+        "opt_kwargs": {
+          "lr": 1e-05,
+          "beta_1": 0.06,
+          "beta_2": 0.3418
+        }
+      },
+      "raw_dataset": "simplednn_blob",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 128,
+      "epochs": 200,
+      "learning_rate": 1e-05,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 16,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8133333325386047,
+      "origin_best_acc": 0.3566666543483734,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "56383377c926a0461829280b414cf773dd7dd4a8cfb0091c8fefaa11906cda4c",
+      "config_pkl_sha256": "2a7c60e57cd6604702b80ab5b2006a0d5c968502add01ca1a49f4d54b7ffcdcd"
+    },
+    {
+      "case_id": "Blob/repaired/double_random_5c106e52-a0e3-4313-a6db-e54b74c4bec8",
+      "dataset_dir": "Blob",
+      "status_dir": "repaired",
+      "name": "double_random_5c106e52-a0e3-4313-a6db-e54b74c4bec8",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Blob/repaired/double_random_5c106e52-a0e3-4313-a6db-e54b74c4bec8",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_blob",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 200,
+        "batchsize": 128,
+        "opt_kwargs": {
+          "lr": 1e-05,
+          "beta_1": 0.06,
+          "beta_2": 0.3418
+        }
+      },
+      "raw_dataset": "simplednn_blob",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 128,
+      "epochs": 200,
+      "learning_rate": 1e-05,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 7,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8266666531562805,
+      "origin_best_acc": 0.3566666543483734,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "61c0d1a3b8164be235a3054af46cd165df90eb52d83972c310fbe362ffcc0c8f",
+      "config_pkl_sha256": "2a7c60e57cd6604702b80ab5b2006a0d5c968502add01ca1a49f4d54b7ffcdcd"
+    },
+    {
+      "case_id": "Blob/repaired/model_bd4e58b7-3463-4768-a189-7fbb48a5ec2a",
+      "dataset_dir": "Blob",
+      "status_dir": "repaired",
+      "name": "model_bd4e58b7-3463-4768-a189-7fbb48a5ec2a",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Blob/repaired/model_bd4e58b7-3463-4768-a189-7fbb48a5ec2a",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "simplednn_blob",
+        "epoch": 340,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_blob",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 340,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 14,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "vanish"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8266666531562805,
+      "origin_best_acc": 0.503333330154419,
+      "primary_issue": "vanish",
+      "model_h5_sha256": "217c006e3a826bf31d05876bd0eade6b590527717377382964c779e201f889c5",
+      "config_pkl_sha256": "fef27fff34892ac31bca68eacb1c87a843ba5717dcf83ff1dcd7860b786d7ac6"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_4bc5fb07-4f8c-439e-abae-d42716aa1bda",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_4bc5fb07-4f8c-439e-abae-d42716aa1bda",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_4bc5fb07-4f8c-439e-abae-d42716aa1bda",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "cifar10",
+        "epoch": 60,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 60,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6714000105857849,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "explode",
+      "model_h5_sha256": "9639d6dcfdb1278b2748e8f91ab8ffc983ee83c2e8968a06ecc3fc5ac3d6d4c9",
+      "config_pkl_sha256": "4deb262d2c0c69e56fa9796366964e435f90c398e465f2af528162fb93f84b33"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_5f14d739-8760-4873-b05d-874280bae47b",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_5f14d739-8760-4873-b05d-874280bae47b",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_5f14d739-8760-4873-b05d-874280bae47b",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "cifar10",
+        "epoch": 50,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 50,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6743000149726868,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "explode",
+      "model_h5_sha256": "0b49beac5b4fdc69aff0d5c0de8c9a43454d5aa29b4ec93a9a5f7bb3f25d005e",
+      "config_pkl_sha256": "1b4d31ecf00c54ec28c6091a673a8c29142ce2d4ca5d6a2b909085724e4edfd2"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_635723ea-5401-488a-a03f-5c2c16eb5d31",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_635723ea-5401-488a-a03f-5c2c16eb5d31",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_635723ea-5401-488a-a03f-5c2c16eb5d31",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "cifar10",
+        "epoch": 80,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 80,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6636000275611877,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "explode",
+      "model_h5_sha256": "a12c54bb1c7ba6455db30cdc423e39d5404ab6d54baa387274dec2113101bef3",
+      "config_pkl_sha256": "985a2be9d66a4c7be71247a1205ca454d4877d721b9f8d0cb1f5a2d2b6bafa85"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_ca8d6662-12f2-43dc-84a9-4849fa29bde9",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_ca8d6662-12f2-43dc-84a9-4849fa29bde9",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_ca8d6662-12f2-43dc-84a9-4849fa29bde9",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "cifar10",
+        "epoch": 55,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 55,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6620000004768372,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "explode",
+      "model_h5_sha256": "6b71ae78f9bb470d755d06c57f8ae67e12d897ead51d4ed5721cd866becfc412",
+      "config_pkl_sha256": "6a868b27349d4a27845704a0c654dcace003dfdc065520bec919f5ec9fc43c4f"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_da019d09-7ed0-484d-88cb-65d0debf2956",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_da019d09-7ed0-484d-88cb-65d0debf2956",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_da019d09-7ed0-484d-88cb-65d0debf2956",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "cifar10",
+        "epoch": 75,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 75,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6722999811172485,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "explode",
+      "model_h5_sha256": "0d41dc2a180830ad7ba1597d6bd656d273c6e7e545330b7d5d25c3156a3ca10a",
+      "config_pkl_sha256": "f18a4dbdd055fffce9475a7b54e38d3205d35453276960a21a91db1541244c5d"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_f0250c41-e043-4189-af2d-9268d2c6a122",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_f0250c41-e043-4189-af2d-9268d2c6a122",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_f0250c41-e043-4189-af2d-9268d2c6a122",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "cifar10",
+        "epoch": 70,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 70,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6761000156402588,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "explode",
+      "model_h5_sha256": "d4d0fb71e942fe4409146f92db842df0ea319cba38384db20dfd0ca4e9c36a5b",
+      "config_pkl_sha256": "b254d292b88a76122a774fe9c047aabb8163961424454aa8ac0fb2c85c24fa00"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/double_random_835bf661-c6b0-4064-8f9f-90d8b2c3c13b",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "double_random_835bf661-c6b0-4064-8f9f-90d8b2c3c13b",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/double_random_835bf661-c6b0-4064-8f9f-90d8b2c3c13b",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "cifar10",
+        "loss": "categorical_crossentropy",
+        "optimizer": "RMSprop",
+        "epoch": 50,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 0.1,
+          "rho": 0.7053
+        }
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "rmsprop",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 50,
+      "learning_rate": 0.1,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6470000147819519,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "f3df6cafd87df586e1748e016fa1631fa8c969fb52783f2fd8b76d82d096d42b",
+      "config_pkl_sha256": "ddc4089c61f61d72e42063bd9f4039a7566e98140b717d8b89b119c8d604c1ba"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/double_random_8f48d80a-8400-43d2-a270-3f3dcec001e8",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "double_random_8f48d80a-8400-43d2-a270-3f3dcec001e8",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/double_random_8f48d80a-8400-43d2-a270-3f3dcec001e8",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "cifar10",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 50,
+        "batchsize": 128,
+        "opt_kwargs": {
+          "lr": 1e-07,
+          "beta_1": 0.9601,
+          "beta_2": 0.838
+        }
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 128,
+      "epochs": 50,
+      "learning_rate": 1e-07,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6575000286102295,
+      "origin_best_acc": 0.20350000262260437,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "f3df6cafd87df586e1748e016fa1631fa8c969fb52783f2fd8b76d82d096d42b",
+      "config_pkl_sha256": "c3ba639da5fd38f1023222e9e76d0005a82a8133b76d41d122491ccabb6a60f9"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/double_random_de52260a-6f71-4b7e-b1c5-cd8abf57a326",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "double_random_de52260a-6f71-4b7e-b1c5-cd8abf57a326",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/double_random_de52260a-6f71-4b7e-b1c5-cd8abf57a326",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "cifar10",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 50,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 0.01,
+          "beta_1": 0.9239,
+          "beta_2": 0.1461
+        }
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 50,
+      "learning_rate": 0.01,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6700999736785889,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "f3df6cafd87df586e1748e016fa1631fa8c969fb52783f2fd8b76d82d096d42b",
+      "config_pkl_sha256": "b247a390bd07cf22f8ec317f5c51571f6d3611a4b7b3b8fc09de1449350cf93d"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/double_random_e0ae1e11-fd38-418e-a5cb-5285c495aed1",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "double_random_e0ae1e11-fd38-418e-a5cb-5285c495aed1",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/double_random_e0ae1e11-fd38-418e-a5cb-5285c495aed1",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "cifar10",
+        "loss": "categorical_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 50,
+        "batchsize": 512,
+        "opt_kwargs": {
+          "lr": 1e-07,
+          "momentum": 0.837
+        }
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "sgd",
+      "loss": "categorical_crossentropy",
+      "batch_size": 512,
+      "epochs": 50,
+      "learning_rate": 1e-07,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.7028999924659729,
+      "origin_best_acc": 0.08250000327825546,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "f3df6cafd87df586e1748e016fa1631fa8c969fb52783f2fd8b76d82d096d42b",
+      "config_pkl_sha256": "94a37d5f9f1a5701699f0f735959db9a3e939d017b527c4762db6f21f9ca3168"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/double_random_e22c108d-7bfb-41a9-b5e7-3495910e496b",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "double_random_e22c108d-7bfb-41a9-b5e7-3495910e496b",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/double_random_e22c108d-7bfb-41a9-b5e7-3495910e496b",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "cifar10",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 50,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 0.01,
+          "beta_1": 0.9239,
+          "beta_2": 0.1461
+        }
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 50,
+      "learning_rate": 0.01,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6640999913215637,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "f8b0f1f5a4e1ade174ced181f8aa8e8d0e115b86d240140ab5b91956c4cf581f",
+      "config_pkl_sha256": "b247a390bd07cf22f8ec317f5c51571f6d3611a4b7b3b8fc09de1449350cf93d"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_9ebf5bd7-de6f-4108-ba21-625900d76b1f",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_9ebf5bd7-de6f-4108-ba21-625900d76b1f",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_9ebf5bd7-de6f-4108-ba21-625900d76b1f",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "cifar10",
+        "epoch": 70,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 128,
+      "epochs": 70,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 16,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "vanish"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.649399995803833,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "vanish",
+      "model_h5_sha256": "d7a23ce4d3c998a546b14ebcbc0124c4539f898d092ef9a334f154e8d96de511",
+      "config_pkl_sha256": "a81cfe7819d4a8769564512affa17bd540124b319ab40381a37720a4657bc1b6"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_b9f3dc4b-5394-4d21-8deb-b6a85645491a",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_b9f3dc4b-5394-4d21-8deb-b6a85645491a",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_b9f3dc4b-5394-4d21-8deb-b6a85645491a",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "cifar10",
+        "epoch": 60,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 128,
+      "epochs": 60,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 16,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "vanish"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6373000144958496,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "vanish",
+      "model_h5_sha256": "9b6b1b3e6a885ae0f6d93e3bb954be83f3f86ba0bad024797764eb3eef1ee33a",
+      "config_pkl_sha256": "dc39d5c0e18fa92021507e50df1a0f582767ffa24465205cf6b6d57951d5a2f4"
+    },
+    {
+      "case_id": "CIFAR-10/repaired/model_fff8290e-1d89-434f-ad4b-d2de10c507e9",
+      "dataset_dir": "CIFAR-10",
+      "status_dir": "repaired",
+      "name": "model_fff8290e-1d89-434f-ad4b-d2de10c507e9",
+      "case_path": "benchmarks/autotrainer_next_50/raw/CIFAR-10/repaired/model_fff8290e-1d89-434f-ad4b-d2de10c507e9",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "cifar10",
+        "epoch": 60,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "cifar10",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 60,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 16,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "vanish"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.6503000259399414,
+      "origin_best_acc": 0.10000000149011612,
+      "primary_issue": "vanish",
+      "model_h5_sha256": "c1bc48d85b74aadc061440103269dd3fa2d9803878b61de7ee8aa24f7da8a277",
+      "config_pkl_sha256": "4deb262d2c0c69e56fa9796366964e435f90c398e465f2af528162fb93f84b33"
+    },
+    {
+      "case_id": "Circle/repaired/model_0ae2cd88-25d4-493b-b9c3-49eced0bf206",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "model_0ae2cd88-25d4-493b-b9c3-49eced0bf206",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/model_0ae2cd88-25d4-493b-b9c3-49eced0bf206",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "simplednn_circle",
+        "epoch": 300,
+        "loss": "binary_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "adam",
+      "loss": "binary_crossentropy",
+      "batch_size": 128,
+      "epochs": 300,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8633333444595337,
+      "origin_best_acc": 0.0,
+      "primary_issue": "explode",
+      "model_h5_sha256": "6f7ba7db6053643192906a0cc0669872f7dc7a731d433f027c572fda61702b11",
+      "config_pkl_sha256": "bcd5d88f1e6269eeaa59b87bd9834d874472373c3cbf7dba4373d448ae2db393"
+    },
+    {
+      "case_id": "Circle/repaired/model_169a3fa1-9453-4c11-96e7-8d662b90a7e7",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "model_169a3fa1-9453-4c11-96e7-8d662b90a7e7",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/model_169a3fa1-9453-4c11-96e7-8d662b90a7e7",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "simplednn_circle",
+        "epoch": 380,
+        "loss": "binary_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "adam",
+      "loss": "binary_crossentropy",
+      "batch_size": 128,
+      "epochs": 380,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 12,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8299999833106995,
+      "origin_best_acc": 0.0,
+      "primary_issue": "explode",
+      "model_h5_sha256": "b25ed8e5e12a02ae553cb14b07baf077446fae5ad0b7b548fd5f0f5c43522d75",
+      "config_pkl_sha256": "454d118d57bbc211c27d93f908143e5f7c8905cea3473769794dbe42f651d1da"
+    },
+    {
+      "case_id": "Circle/repaired/model_205c07d5-7d0f-4af6-9ee6-a07e7a096c3f",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "model_205c07d5-7d0f-4af6-9ee6-a07e7a096c3f",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/model_205c07d5-7d0f-4af6-9ee6-a07e7a096c3f",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "simplednn_circle",
+        "epoch": 320,
+        "loss": "binary_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "adam",
+      "loss": "binary_crossentropy",
+      "batch_size": 128,
+      "epochs": 320,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8533333539962769,
+      "origin_best_acc": 0.0,
+      "primary_issue": "explode",
+      "model_h5_sha256": "9b4b4faa0177cca18890c2c8346d4ac8ed3dd745323675e0876e0511228eb616",
+      "config_pkl_sha256": "20f7d9fda9356390a447501379d679ab13e0d3c588636e67d1d74e132752b471"
+    },
+    {
+      "case_id": "Circle/repaired/model_d064a5da-efba-4c1d-9199-7a167995bcdb",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "model_d064a5da-efba-4c1d-9199-7a167995bcdb",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/model_d064a5da-efba-4c1d-9199-7a167995bcdb",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "simplednn_circle",
+        "epoch": 360,
+        "loss": "binary_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "adam",
+      "loss": "binary_crossentropy",
+      "batch_size": 128,
+      "epochs": 360,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 11,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "exponential",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.800000011920929,
+      "origin_best_acc": 0.0,
+      "primary_issue": "explode",
+      "model_h5_sha256": "2c9e3933e83853311a43718fd25ea6f2e2577d5845e16b78c6d5904d30d813c5",
+      "config_pkl_sha256": "07654770ba6dc411f96342d3556e76e7741745985cb46505d95ca5c199d47da1"
+    },
+    {
+      "case_id": "Circle/normal/model_random_41e9f616-8ad0-4e61-a40a-23206c764509",
+      "dataset_dir": "Circle",
+      "status_dir": "normal",
+      "name": "model_random_41e9f616-8ad0-4e61-a40a-23206c764509",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/normal/model_random_41e9f616-8ad0-4e61-a40a-23206c764509",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "simplednn_circle",
+        "epoch": 300,
+        "loss": "binary_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "adam",
+      "loss": "binary_crossentropy",
+      "batch_size": 128,
+      "epochs": 300,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 19,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "primary_issue": "healthy",
+      "model_h5_sha256": "a81b79b25e97184d91bc78345df54c932aa7234df71f7d1ab7f1efe19d6dbced",
+      "config_pkl_sha256": "bcd5d88f1e6269eeaa59b87bd9834d874472373c3cbf7dba4373d448ae2db393"
+    },
+    {
+      "case_id": "Circle/normal/model_random_d5a5f2d3-f05a-4843-b256-3ebd43bbb44c",
+      "dataset_dir": "Circle",
+      "status_dir": "normal",
+      "name": "model_random_d5a5f2d3-f05a-4843-b256-3ebd43bbb44c",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/normal/model_random_d5a5f2d3-f05a-4843-b256-3ebd43bbb44c",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "simplednn_circle",
+        "epoch": 300,
+        "loss": "binary_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "adam",
+      "loss": "binary_crossentropy",
+      "batch_size": 128,
+      "epochs": 300,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 7,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "primary_issue": "healthy",
+      "model_h5_sha256": "ff4b574d2d67a7660a55a6bbc7d1f9bcc588bb1f3f34a8e82ddcce5aeb697773",
+      "config_pkl_sha256": "bcd5d88f1e6269eeaa59b87bd9834d874472373c3cbf7dba4373d448ae2db393"
+    },
+    {
+      "case_id": "Circle/repaired/config_random_1c0ca52e-0059-45ae-a5c0-ae6fc6a9ea3d",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "config_random_1c0ca52e-0059-45ae-a5c0-ae6fc6a9ea3d",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/config_random_1c0ca52e-0059-45ae-a5c0-ae6fc6a9ea3d",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_circle",
+        "loss": "binary_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 500,
+        "batchsize": 32,
+        "opt_kwargs": {
+          "lr": 1e-06,
+          "momentum": 0.4423
+        }
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "sgd",
+      "loss": "binary_crossentropy",
+      "batch_size": 32,
+      "epochs": 500,
+      "learning_rate": 1e-06,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 7,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8633333444595337,
+      "origin_best_acc": 0.5066666603088379,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "45204ea78af9e8e9f278b7939f71c5dc799048a29c79f7e295a9f6851c24455d",
+      "config_pkl_sha256": "8e22f18d8ace7b392e96d7f5ba0e6cfe83c2c0f73b5041e89712a0445ef318be"
+    },
+    {
+      "case_id": "Circle/repaired/config_random_ae33f2bc-662d-4d80-bd99-8f1db9a9512a",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "config_random_ae33f2bc-662d-4d80-bd99-8f1db9a9512a",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/config_random_ae33f2bc-662d-4d80-bd99-8f1db9a9512a",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_circle",
+        "loss": "binary_crossentropy",
+        "optimizer": "RMSprop",
+        "epoch": 500,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 1e-07,
+          "rho": 0.2678
+        }
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "rmsprop",
+      "loss": "binary_crossentropy",
+      "batch_size": 256,
+      "epochs": 500,
+      "learning_rate": 1e-07,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 7,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8566666841506958,
+      "origin_best_acc": 0.5066666603088379,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "45204ea78af9e8e9f278b7939f71c5dc799048a29c79f7e295a9f6851c24455d",
+      "config_pkl_sha256": "c4c5e13b411e4b034c65f804c0b21485d460502cc6e4861cf8cdc1abc9df9745"
+    },
+    {
+      "case_id": "Circle/repaired/double_random_1255ff67-2de9-42d1-9ad7-dbadf659e295",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "double_random_1255ff67-2de9-42d1-9ad7-dbadf659e295",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/double_random_1255ff67-2de9-42d1-9ad7-dbadf659e295",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_circle",
+        "loss": "binary_crossentropy",
+        "optimizer": "RMSprop",
+        "epoch": 300,
+        "batchsize": 64,
+        "opt_kwargs": {
+          "lr": 1e-05,
+          "rho": 0.5255
+        }
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "rmsprop",
+      "loss": "binary_crossentropy",
+      "batch_size": 64,
+      "epochs": 300,
+      "learning_rate": 1e-05,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 19,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.846666693687439,
+      "origin_best_acc": 0.4866666793823242,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "1f1a751f43bdc381358108ac5f0a6d32ef30171e43f17c11ca002e5ad0fe3a9d",
+      "config_pkl_sha256": "c319c06a7152a8d93c0435df06537d1150fa07600d47583b2221623e65fb30c1"
+    },
+    {
+      "case_id": "Circle/repaired/double_random_55371783-c56b-480f-94d4-d961d4a0a71d",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "double_random_55371783-c56b-480f-94d4-d961d4a0a71d",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/double_random_55371783-c56b-480f-94d4-d961d4a0a71d",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_circle",
+        "loss": "binary_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 200,
+        "batchsize": 16,
+        "opt_kwargs": {
+          "lr": 0.0001,
+          "momentum": 0.0751
+        }
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "sgd",
+      "loss": "binary_crossentropy",
+      "batch_size": 16,
+      "epochs": 200,
+      "learning_rate": 0.0001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 7,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8633333444595337,
+      "origin_best_acc": 0.476666659116745,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "81b2314fe28b47632df43c1d32a1431c3bbe25582318160dcddbb80035fb5a68",
+      "config_pkl_sha256": "ea09b8551657967a52ba0736ab34816a0166b55b125d8ebf5cb54d513d660241"
+    },
+    {
+      "case_id": "Circle/repaired/double_random_6875b73e-a6e5-48a7-8b2a-03af05f47954",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "double_random_6875b73e-a6e5-48a7-8b2a-03af05f47954",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/double_random_6875b73e-a6e5-48a7-8b2a-03af05f47954",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_circle",
+        "loss": "binary_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 200,
+        "batchsize": 16,
+        "opt_kwargs": {
+          "lr": 0.0001,
+          "momentum": 0.0751
+        }
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "sgd",
+      "loss": "binary_crossentropy",
+      "batch_size": 16,
+      "epochs": 200,
+      "learning_rate": 0.0001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8366666436195374,
+      "origin_best_acc": 0.5266666412353516,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "ae8aef1fc80fdbf184d2fb3ade386703501f8e927adac9f40230d8b705f1e074",
+      "config_pkl_sha256": "ea09b8551657967a52ba0736ab34816a0166b55b125d8ebf5cb54d513d660241"
+    },
+    {
+      "case_id": "Circle/repaired/double_random_78e503f1-4f45-4eac-88e4-1398ebe4d5c0",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "double_random_78e503f1-4f45-4eac-88e4-1398ebe4d5c0",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/double_random_78e503f1-4f45-4eac-88e4-1398ebe4d5c0",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_circle",
+        "loss": "binary_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 500,
+        "batchsize": 32,
+        "opt_kwargs": {
+          "lr": 1e-06,
+          "momentum": 0.4423
+        }
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "sgd",
+      "loss": "binary_crossentropy",
+      "batch_size": 32,
+      "epochs": 500,
+      "learning_rate": 1e-06,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8666666746139526,
+      "origin_best_acc": 0.5199999809265137,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "ae8aef1fc80fdbf184d2fb3ade386703501f8e927adac9f40230d8b705f1e074",
+      "config_pkl_sha256": "8e22f18d8ace7b392e96d7f5ba0e6cfe83c2c0f73b5041e89712a0445ef318be"
+    },
+    {
+      "case_id": "Circle/repaired/double_random_f3b249c7-987d-4dd6-ad67-bd703113258f",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "double_random_f3b249c7-987d-4dd6-ad67-bd703113258f",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/double_random_f3b249c7-987d-4dd6-ad67-bd703113258f",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "simplednn_circle",
+        "loss": "binary_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 500,
+        "batchsize": 128,
+        "opt_kwargs": {
+          "lr": 1e-07,
+          "momentum": 0.9654
+        }
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "sgd",
+      "loss": "binary_crossentropy",
+      "batch_size": 128,
+      "epochs": 500,
+      "learning_rate": 1e-07,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 19,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "tanh",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge",
+        "unstable"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8233333230018616,
+      "origin_best_acc": 0.4866666793823242,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "1f1a751f43bdc381358108ac5f0a6d32ef30171e43f17c11ca002e5ad0fe3a9d",
+      "config_pkl_sha256": "40cbfab8143f9651505c781f1b5378b189c69178001fa56dfb3e03c972bfff8a"
+    },
+    {
+      "case_id": "Circle/repaired/model_dd8c879b-ae5d-4091-b307-95781009fbfb",
+      "dataset_dir": "Circle",
+      "status_dir": "repaired",
+      "name": "model_dd8c879b-ae5d-4091-b307-95781009fbfb",
+      "case_path": "benchmarks/autotrainer_next_50/raw/Circle/repaired/model_dd8c879b-ae5d-4091-b307-95781009fbfb",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 128,
+        "dataset": "simplednn_circle",
+        "epoch": 300,
+        "loss": "binary_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "simplednn_circle",
+      "optimizer": "adam",
+      "loss": "binary_crossentropy",
+      "batch_size": 128,
+      "epochs": 300,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "MLP",
+        "num_layers": 15,
+        "layer_types": [
+          "InputLayer",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense"
+        ],
+        "activations": [
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "vanish"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.8399999737739563,
+      "origin_best_acc": 0.503333330154419,
+      "primary_issue": "vanish",
+      "model_h5_sha256": "b224fe46c74fe582e19264867afdb826248c9d1e7b8d83b2a234b57b95f12207",
+      "config_pkl_sha256": "bcd5d88f1e6269eeaa59b87bd9834d874472373c3cbf7dba4373d448ae2db393"
+    },
+    {
+      "case_id": "MNIST/repaired/double_random_89ec8c20-9be0-4de8-bf31-394afc84393a",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "double_random_89ec8c20-9be0-4de8-bf31-394afc84393a",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/double_random_89ec8c20-9be0-4de8-bf31-394afc84393a",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 100,
+        "batchsize": 128,
+        "opt_kwargs": {
+          "lr": 1,
+          "momentum": 0.3166
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "sgd",
+      "loss": "categorical_crossentropy",
+      "batch_size": 128,
+      "epochs": 100,
+      "learning_rate": 1,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 22,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "explode",
+        "unstable"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9898999929428101,
+      "origin_best_acc": 0.09799999743700027,
+      "primary_issue": "explode",
+      "model_h5_sha256": "96cf12f2118abc118994f65b9d5d4eff68639a40ee99ac98c61502e5c84d72e8",
+      "config_pkl_sha256": "915f58388b03dff7aba5f3a3b8a5fae555faf31b85cb4c1ff5589dd19318b73a"
+    },
+    {
+      "case_id": "MNIST/normal/double_random_ea4bb6a5-b539-4d4a-8c64-113ccc8a03ab",
+      "dataset_dir": "MNIST",
+      "status_dir": "normal",
+      "name": "double_random_ea4bb6a5-b539-4d4a-8c64-113ccc8a03ab",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/normal/double_random_ea4bb6a5-b539-4d4a-8c64-113ccc8a03ab",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 100,
+        "batchsize": 64,
+        "opt_kwargs": {
+          "lr": 0.0001,
+          "beta_1": 0.9663,
+          "beta_2": 0.6435
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 64,
+      "epochs": 100,
+      "learning_rate": 0.0001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 13,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "primary_issue": "healthy",
+      "model_h5_sha256": "c8baf53368f8419cbd35d6791733113571e79a5862c34ca1b22d0cbbd074fc72",
+      "config_pkl_sha256": "f59df1f25f7fc3bdb51189dede31ffdce5ddd9fa837a6e70c0f89f70d813c882"
+    },
+    {
+      "case_id": "MNIST/normal/model_random_2b47eded-785e-4051-bae8-838fbdbafe80",
+      "dataset_dir": "MNIST",
+      "status_dir": "normal",
+      "name": "model_random_2b47eded-785e-4051-bae8-838fbdbafe80",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/normal/model_random_2b47eded-785e-4051-bae8-838fbdbafe80",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "mnist",
+        "epoch": 70,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 70,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 22,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "primary_issue": "healthy",
+      "model_h5_sha256": "96cf12f2118abc118994f65b9d5d4eff68639a40ee99ac98c61502e5c84d72e8",
+      "config_pkl_sha256": "e16741abfbde8d2da31100ac65f44bbc1db2b0ed9aaccda5e4c923354c61629d"
+    },
+    {
+      "case_id": "MNIST/repaired/config_random_55dafedc-e09c-499f-9cff-8ef4887b2427",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "config_random_55dafedc-e09c-499f-9cff-8ef4887b2427",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/config_random_55dafedc-e09c-499f-9cff-8ef4887b2427",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 50,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 1e-06,
+          "momentum": 0.8081
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "sgd",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 50,
+      "learning_rate": 1e-06,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9890999794006348,
+      "origin_best_acc": 0.16140000522136688,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "07c39b12f678d5bd8506af324f499653c4fa5808e7d16695b54c7e800da179aa",
+      "config_pkl_sha256": "7e020346b0b1dc35b981089ae71c990bc39f205b98ae2d1ff5d10a31b6a756d2"
+    },
+    {
+      "case_id": "MNIST/repaired/config_random_733a771d-e10b-4dc1-98bf-765c6fbb71f2",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "config_random_733a771d-e10b-4dc1-98bf-765c6fbb71f2",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/config_random_733a771d-e10b-4dc1-98bf-765c6fbb71f2",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 100,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 1,
+          "momentum": 0.3166
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "sgd",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 100,
+      "learning_rate": 1,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9905999898910522,
+      "origin_best_acc": 0.11349999904632568,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "07c39b12f678d5bd8506af324f499653c4fa5808e7d16695b54c7e800da179aa",
+      "config_pkl_sha256": "b907a936d13e4d7bdf3dd53344988603252b43b369992421ed3b6c7ad13c8e24"
+    },
+    {
+      "case_id": "MNIST/repaired/config_random_86fa1ba0-51ec-44e8-b240-19a04586d388",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "config_random_86fa1ba0-51ec-44e8-b240-19a04586d388",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/config_random_86fa1ba0-51ec-44e8-b240-19a04586d388",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "Adam",
+        "epoch": 80,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 1e-07,
+          "beta_1": 0.2937,
+          "beta_2": 0.8041
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 80,
+      "learning_rate": 1e-07,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.991100013256073,
+      "origin_best_acc": 0.16099999845027924,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "07c39b12f678d5bd8506af324f499653c4fa5808e7d16695b54c7e800da179aa",
+      "config_pkl_sha256": "53fd4e1abfd73bdb301f6a8991fa89d6d79f5b66bd6bab4e6d00e903dcda418e"
+    },
+    {
+      "case_id": "MNIST/repaired/config_random_89e709bb-be7b-4cfd-89f8-e0d2802cce02",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "config_random_89e709bb-be7b-4cfd-89f8-e0d2802cce02",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/config_random_89e709bb-be7b-4cfd-89f8-e0d2802cce02",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "RMSprop",
+        "epoch": 100,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 1,
+          "rho": 0.4183
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "rmsprop",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 100,
+      "learning_rate": 1,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9908000230789185,
+      "origin_best_acc": 0.11349999904632568,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "07c39b12f678d5bd8506af324f499653c4fa5808e7d16695b54c7e800da179aa",
+      "config_pkl_sha256": "07bd904366e7923cdb3fa0dc48c2d2ee85247fb854e20cc1812b88ef0d8a59e1"
+    },
+    {
+      "case_id": "MNIST/repaired/config_random_a5f6915b-6da7-419c-b825-cffcb986a658",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "config_random_a5f6915b-6da7-419c-b825-cffcb986a658",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/config_random_a5f6915b-6da7-419c-b825-cffcb986a658",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "RMSprop",
+        "epoch": 50,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 1e-07,
+          "rho": 0.2979
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "rmsprop",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 50,
+      "learning_rate": 1e-07,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9890999794006348,
+      "origin_best_acc": 0.11760000139474869,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "07c39b12f678d5bd8506af324f499653c4fa5808e7d16695b54c7e800da179aa",
+      "config_pkl_sha256": "6cd9945f67e28d760d42a799d9924378393c8482dae84f21a52351004cc75ce7"
+    },
+    {
+      "case_id": "MNIST/repaired/config_random_ff3663a9-e418-419a-b6e7-3a0059c7bff2",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "config_random_ff3663a9-e418-419a-b6e7-3a0059c7bff2",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/config_random_ff3663a9-e418-419a-b6e7-3a0059c7bff2",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "RMSprop",
+        "epoch": 100,
+        "batchsize": 256,
+        "opt_kwargs": {
+          "lr": 0.1,
+          "rho": 0.0817
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "rmsprop",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 100,
+      "learning_rate": 0.1,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 10,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9843000173568726,
+      "origin_best_acc": 0.11349999904632568,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "07c39b12f678d5bd8506af324f499653c4fa5808e7d16695b54c7e800da179aa",
+      "config_pkl_sha256": "3bd73ff55824bae3b72b74bc2836c7d0dd23622c84e3062f0f8a0d1e58017021"
+    },
+    {
+      "case_id": "MNIST/repaired/double_random_63f43c93-3915-4fde-bec1-24ec1fafbee1",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "double_random_63f43c93-3915-4fde-bec1-24ec1fafbee1",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/double_random_63f43c93-3915-4fde-bec1-24ec1fafbee1",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "RMSprop",
+        "epoch": 100,
+        "batchsize": 64,
+        "opt_kwargs": {
+          "lr": 0.01,
+          "rho": 0.6751
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "rmsprop",
+      "loss": "categorical_crossentropy",
+      "batch_size": 64,
+      "epochs": 100,
+      "learning_rate": 0.01,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 22,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9891999959945679,
+      "origin_best_acc": 0.11349999904632568,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "96cf12f2118abc118994f65b9d5d4eff68639a40ee99ac98c61502e5c84d72e8",
+      "config_pkl_sha256": "ddf14729889d206230c086eaab4b2ff10ce2b8daa371ba0fd708f324f90add03"
+    },
+    {
+      "case_id": "MNIST/repaired/double_random_8b7c6a29-e88c-4793-9310-04fc9170a7b8",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "double_random_8b7c6a29-e88c-4793-9310-04fc9170a7b8",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/double_random_8b7c6a29-e88c-4793-9310-04fc9170a7b8",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "dataset": "mnist",
+        "loss": "categorical_crossentropy",
+        "optimizer": "SGD",
+        "epoch": 100,
+        "batchsize": 128,
+        "opt_kwargs": {
+          "lr": 1,
+          "momentum": 0.3166
+        }
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "sgd",
+      "loss": "categorical_crossentropy",
+      "batch_size": 128,
+      "epochs": 100,
+      "learning_rate": 1,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 22,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "relu",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "not_converge"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9882000088691711,
+      "origin_best_acc": 0.09799999743700027,
+      "primary_issue": "not_converge",
+      "model_h5_sha256": "54be0d2cad61604b02dc75f75ac1c81b71525353097bb1acd4e7171392f127ab",
+      "config_pkl_sha256": "915f58388b03dff7aba5f3a3b8a5fae555faf31b85cb4c1ff5589dd19318b73a"
+    },
+    {
+      "case_id": "MNIST/repaired/model_70e5f698-61b6-412a-9bd3-23db18ef0ee3",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "model_70e5f698-61b6-412a-9bd3-23db18ef0ee3",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/model_70e5f698-61b6-412a-9bd3-23db18ef0ee3",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "mnist",
+        "epoch": 110,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 110,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 17,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "vanish"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.9810000061988831,
+      "origin_best_acc": 0.11349999904632568,
+      "primary_issue": "vanish",
+      "model_h5_sha256": "f81c1e063aeb11b4708a845c2f67e80b28e01b24090be50f68699966b229bbb9",
+      "config_pkl_sha256": "687ffcaebeed129025d4fa7188054b297281dd5668043dc5a618deb0673e9c25"
+    },
+    {
+      "case_id": "MNIST/repaired/model_97f07775-7c4a-4384-9b99-d374745862a3",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "model_97f07775-7c4a-4384-9b99-d374745862a3",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/model_97f07775-7c4a-4384-9b99-d374745862a3",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "mnist",
+        "epoch": 90,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 90,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 16,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "vanish"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.988099992275238,
+      "origin_best_acc": 0.11349999904632568,
+      "primary_issue": "vanish",
+      "model_h5_sha256": "422accbc472745aec3f271a78d2c0933e58372dabeffbb7273389f11ee6e271f",
+      "config_pkl_sha256": "71526ef07bfff33ed3a18b1f3588f183d075d1adc72ced9abbb0edfa5b5752db"
+    },
+    {
+      "case_id": "MNIST/repaired/model_ac055404-7aff-4621-929e-0f240d84c112",
+      "dataset_dir": "MNIST",
+      "status_dir": "repaired",
+      "name": "model_ac055404-7aff-4621-929e-0f240d84c112",
+      "case_path": "benchmarks/autotrainer_next_50/raw/MNIST/repaired/model_ac055404-7aff-4621-929e-0f240d84c112",
+      "has_h5": true,
+      "has_config": true,
+      "config": {
+        "batchsize": 256,
+        "dataset": "mnist",
+        "epoch": 150,
+        "loss": "categorical_crossentropy",
+        "opt_kwargs": {
+          "lr": 0.001
+        },
+        "optimizer": "Adam"
+      },
+      "raw_dataset": "mnist",
+      "optimizer": "adam",
+      "loss": "categorical_crossentropy",
+      "batch_size": 256,
+      "epochs": 150,
+      "learning_rate": 0.001,
+      "model": {
+        "model_class": "Model",
+        "is_linear_chain": true,
+        "architecture_type": "CNN",
+        "num_layers": 18,
+        "layer_types": [
+          "InputLayer",
+          "Conv2D",
+          "MaxPooling2D",
+          "Conv2D",
+          "MaxPooling2D",
+          "Flatten",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Dense",
+          "Activation"
+        ],
+        "activations": [
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "sigmoid",
+          "linear",
+          "softmax"
+        ],
+        "convertible_sequential": true,
+        "unsupported_layers": []
+      },
+      "initial_issue": [
+        "vanish"
+      ],
+      "now_issue": [],
+      "autotrainer_test_acc": 0.991100013256073,
+      "origin_best_acc": 0.11349999904632568,
+      "primary_issue": "vanish",
+      "model_h5_sha256": "42be513c25a62cdf4a015f15a13ad529428fb03fc4587067d3144a5024a1429c",
+      "config_pkl_sha256": "ca812f4d75fcb6603b6472045f5f106b7b3edd309271bcbc65f61dec19bb4735"
+    }
+  ]
+}

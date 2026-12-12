@@ -83,7 +83,7 @@ MAS2_LLM_MAX_OUTPUT_TOKENS=1024
 MAS2_LLM_ENABLE_THINKING=false
 EOF
 
-CONVERTED_DIR="$ROOT/benchmarks/autotrainer_50/converted"
+CONVERTED_DIR="$(dirname "$ROOT/$SUITE_MANIFEST")/converted"
 python "$ROOT/scripts/import_autotrainer.py" \
   --manifest "$ROOT/$SUITE_MANIFEST" \
   --out-root "$CONVERTED_DIR" \
