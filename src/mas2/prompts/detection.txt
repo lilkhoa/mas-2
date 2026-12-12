@@ -47,6 +47,7 @@ OUTPUT: {"status": "ABSTAIN hoặc DIAGNOSED", "evidence_epochs": [1, 2]}
   - val_accuracy đã đạt mức cao và đi ngang ổn định quanh mức tốt nhất, kể cả khi đạt mức cao ngay từ các epoch đầu.
 - Chọn DIAGNOSED khi có dấu hiệu bất thường kéo dài:
   - Mô hình kẹt ở mức accuracy thấp, val_loss và val_accuracy hầu như không cải thiện.
+  - Hội tụ quá chậm so với tiến độ: đã hoàn thành từ 20-25% tổng số epoch trở lên nhưng val_accuracy vẫn ở mức rất thấp (gần mức đoán ngẫu nhiên hoặc kém xa mức hợp lý của bài toán) và chỉ nhích rất chậm qua mỗi epoch.
   - val_loss hoặc val_accuracy dao động mạnh kéo dài hoặc giảm liên tục.
   - Tín hiệu gradient bất thường rõ rệt (grad_norm cực nhỏ hoặc tăng vọt, grad_first_last_ratio quá nhỏ, zero_grad_ratio tiến sát 1).
   - Overfitting rõ rệt: train_loss tiếp tục giảm nhưng val_loss tăng liên tục và val_accuracy giảm dần.
@@ -74,3 +75,8 @@ recent_events có epoch 1: numerical_error = true, train_loss = null, val_loss =
 =>
 GIẢI THÍCH: Quá trình huấn luyện gặp numerical error tại epoch 1 khiến loss và accuracy đều là null.
 OUTPUT: {"status": "DIAGNOSED", "evidence_epochs": [1]}
+
+training_progress có completed_epochs = 25, max_epochs = 80, best_val_accuracy = 0.19; recent_events từ epoch 21 đến 25: val_loss giảm rất chậm 2.21 -> 2.18, val_accuracy chỉ nhích 0.175 -> 0.190
+=>
+GIẢI THÍCH: Đã đi qua hơn 30% tổng số epoch (25/80) nhưng val_accuracy vẫn ở mức rất thấp 0.19 và chỉ tăng khoảng 0.003 mỗi epoch, cho thấy tốc độ hội tụ quá chậm.
+OUTPUT: {"status": "DIAGNOSED", "evidence_epochs": [21, 25]}

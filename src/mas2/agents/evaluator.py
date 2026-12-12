@@ -26,8 +26,9 @@ def _has_intrinsic_progress(events: list[EpochMetric], reinitialized: bool) -> b
     if len(losses) < 2:
         return True
     if reinitialized:
-        # A newly initialized branch must actively decrease loss both overall and at the end
-        return losses[-1] < losses[0] - 1e-4 and losses[-1] < losses[-2] - 1e-5
+        # A newly initialized branch must show real overall loss drop (blocks flat-line random-init traps
+        # while allowing fast-converging branches whose final epoch plateaus after a large drop)
+        return losses[-1] < losses[0] - 1e-3
     return losses[-1] < losses[0] - 1e-5 or losses[-1] < losses[-2] - 1e-5
 
 

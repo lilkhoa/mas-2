@@ -38,6 +38,7 @@ OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "..."}, {"hy
 - Luôn trả về đúng 2 phần theo thứ tự: dòng GIẢI THÍCH ở trên, dòng OUTPUT chứa JSON hợp lệ ở dưới.
 - Bắt buộc trả về đúng 2 giả thuyết (rank 1 và rank 2) có cơ chế thực sự khác biệt nhau (ví dụ learning rate quá nhỏ vs. activation gây vanishing gradient, hoặc learning rate quá lớn vs. thiếu gradient clipping). Không lặp lại cùng một nguyên nhân bằng câu chữ khác.
 - Kiểm tra kỹ current_config trước khi kết luận: không đổ lỗi cho thành phần đang tắt và không nêu sai giá trị đang dùng.
+- Nếu numerical_error xảy ra ngay epoch 1 trong khi learning_rate vốn đã nhỏ (ví dụ <= 0.001) và model_summary chứa hàm kích hoạt tăng không bị chặn (như exponential), hãy ưu tiên giả thuyết do hàm kích hoạt không ổn định bên cạnh giả thuyết về tối ưu hóa.
 - Tận dụng lịch sử thử nghiệm trong history:
   - Nếu một lần thử trước bị REJECT vì val_accuracy chưa tăng kịp nhưng trial_loss_end giảm rõ so với trial_loss_start và thấp hơn ctrl_loss_end, hãy nhận định hướng đó đang đi đúng chiều và cần điều chỉnh mạnh hơn.
   - Nếu một hướng trước đó bị REJECT với loss phẳng lỳ hoặc xấu đi, hạ ưu tiên hướng đó và đẩy nguyên nhân khác lên rank 1.
@@ -80,3 +81,9 @@ detection báo train_loss giảm liên tục 0.35 -> 0.08 nhưng val_loss tăng 
 =>
 GIẢI THÍCH: train_loss tiến sát 0 trong khi val_loss tăng mạnh và val_accuracy suy giảm cho thấy mô hình đang học thuộc tập train do hoàn toàn không có regularization (weight_decay và label_smoothing đều bằng 0). Ngoài ra việc giữ nguyên learning_rate cố định và không có early stopping khiến mô hình tiếp tục quá khớp sau điểm tối ưu.
 OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "Thiếu regularization (weight_decay/label_smoothing) gây overfitting"}, {"hypothesis_id": "h2", "rank": 2, "cause": "Thiếu learning_rate scheduler hoặc early stopping khiến mô hình huấn luyện quá mức"}]}
+
+Ví dụ 7 (Numerical error do hàm kích hoạt tăng không bị chặn dù learning_rate nhỏ):
+detection báo numerical_error tại epoch 1 khiến loss và accuracy bị null; model_summary là MLP 9 lớp với hàm kích hoạt exponential ở các lớp ẩn; current_config có optimizer = adam, learning_rate = 0.001, hidden_activation = keep, grad_clip_norm = null
+=>
+GIẢI THÍCH: Dù learning_rate 0.001 ở mức tiêu chuẩn của Adam, việc xếp chồng nhiều lớp kích hoạt exponential không bị chặn làm giá trị kích hoạt tăng theo hàm mũ và tràn thành Inf/NaN ngay lần lan truyền đầu tiên. Ngoài ra việc tắt gradient clipping và không chuẩn hóa đầu ra các lớp ẩn càng dễ làm tràn số khi lan truyền ngược.
+OUTPUT: {"hypotheses": [{"hypothesis_id": "h1", "rank": 1, "cause": "Hàm kích hoạt exponential xếp chồng nhiều lớp gây tràn số ngay epoch đầu"}, {"hypothesis_id": "h2", "rank": 2, "cause": "Thiếu gradient clipping và batchnorm để giới hạn biên độ kích hoạt"}]}

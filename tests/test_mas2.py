@@ -12,6 +12,7 @@ from mas2.controller import BudgetLedger, admit_candidates, update_epoch_estimat
 from mas2.memory import SharedMemory
 from mas2.orchestrator import run_experiment
 from mas2.schemas import (
+    CompiledCandidate,
     DiagnosisOutput,
     EpochMetric,
     Hypothesis,
@@ -265,4 +266,25 @@ def test_diagnosis_output_fills_missing_rank():
         ]
     })
     assert [h.rank for h in diag.hypotheses] == [1, 2]
+
+
+def test_evaluator_promotes_fast_converged_reinitialized_branch():
+    """Case 033 regression: a reinitialized branch that jumped +86% acc and already converged must be PROMOTED."""
+    spec = TaskConfig(dataset="synthetic", train_samples=1000, val_samples=1000)
+    ctrl = [EpochMetric(epoch=ep, branch_id="control", val_loss=2.45, val_accuracy=0.11) for ep in range(6, 16)]
+    trial = [
+        EpochMetric(epoch=6, branch_id="trial-1", val_loss=0.35, val_accuracy=0.89),
+        EpochMetric(epoch=14, branch_id="trial-1", val_loss=0.080, val_accuracy=0.974),
+        EpochMetric(epoch=15, branch_id="trial-1", val_loss=0.082, val_accuracy=0.971),
+    ]
+    cand = CompiledCandidate(
+        trial_id="trial-1", proposal_id="p1", hypothesis_id="h1", hypothesis_rank=1,
+        base_config_hash="base", config_hash="new",
+        training_config=TrainingConfig(learning_rate=0.01, weight_init="kaiming"),
+        diff={"learning_rate": {"before": 1.0, "after": 0.01}, "weight_init": {"before": "keep", "after": "kaiming"}},
+    )
+    verdict, _ = evaluate_round(spec, ctrl, "COMPLETE", {"trial-1": (trial, True)}, {"trial-1": cand}, 15, {"h1": "dying ReLU"})
+    assert verdict.decision == "PROMOTE"
+    assert verdict.selected_branch == "trial-1"
+
 

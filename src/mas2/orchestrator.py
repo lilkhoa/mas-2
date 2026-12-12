@@ -178,7 +178,7 @@ def _run_locked(
         save()
 
         if seg.status == "NUMERICAL_ERROR":
-            if numerical_attempts >= 2:
+            if numerical_attempts >= 3:
                 save(status="NUMERICAL_ERROR", reason=seg.error or "Numerical error persisted after recovery.")
                 return state
             numerical_attempts += 1
