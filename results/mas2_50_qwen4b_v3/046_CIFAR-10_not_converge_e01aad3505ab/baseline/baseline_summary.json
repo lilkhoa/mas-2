@@ -1,0 +1,10 @@
+{
+  "mode": "baseline",
+  "status": "COMPLETE",
+  "epochs_completed": 50,
+  "best_accuracy": 0.1053,
+  "final_accuracy": 0.1,
+  "best_val_loss": 2.309130553436279,
+  "seconds": 209.839,
+  "best_checkpoint": "/kaggle/working/results/mas2_50_qwen4b_v3/046_CIFAR-10_not_converge_e01aad3505ab/baseline/epoch-0001.pt"
+}
