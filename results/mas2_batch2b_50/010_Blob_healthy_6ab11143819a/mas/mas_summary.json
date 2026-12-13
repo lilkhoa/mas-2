@@ -1,0 +1,12 @@
+{
+  "mode": "mas2",
+  "status": "INCONCLUSIVE",
+  "reason": "Control ended with status=EARLY_STOPPED.",
+  "epochs_completed": 245,
+  "rounds": 33,
+  "best_accuracy": 0.8566666666666667,
+  "worker_seconds": 27.473,
+  "llm_seconds": 430.719,
+  "wall_seconds": 458.914,
+  "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/010_Blob_healthy_6ab11143819a/mas/segments/main-after-0045/epoch-0049.pt"
+}

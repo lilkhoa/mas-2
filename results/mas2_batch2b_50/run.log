@@ -147,3 +147,34 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_batch2_100
   0%|          | 0.00/4.54k [00:00<?, ?B/s]100%|██████████| 4.54k/4.54k [00:00<00:00, 12.9MB/s]
   PT base : best=0.9244 ep=70 status=COMPLETE t=373.45s
   MAS2    : best=0.9243 ep=70/70 r=13 worker=372.711s llm=65.735s
+[push] Synced case idx=8 (9/50) -> mas2-results-batch2b
+[1/10] 001_Circle_healthy_954956d6b131 (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=17.447s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=55 worker=17.791s llm=384.947s
+[2/10] 002_CIFAR-10_healthy_7bfbec39be2a (CIFAR-10/healthy)
+  PT base : best=0.683 ep=60 status=COMPLETE t=475.947s
+  MAS2    : best=0.6869 ep=60/60 r=5 worker=859.362s llm=89.775s
+[3/10] 003_Circle_healthy_58154c944d5e (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=26.183s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=48 worker=39.643s llm=450.663s
+[4/10] 004_CIFAR-10_healthy_3dfd3979988b (CIFAR-10/healthy)
+  PT base : best=0.6732 ep=60 status=COMPLETE t=415.726s
+  MAS2    : best=0.682 ep=60/60 r=6 worker=693.021s llm=95.028s
+[5/10] 005_Circle_healthy_628709286018 (Circle/healthy)
+  PT base : best=0.88 ep=500 status=COMPLETE t=27.296s
+  MAS2    : best=0.8866666666666667 ep=500/500 r=65 worker=23.804s llm=693.875s
+[6/10] 006_CIFAR-10_healthy_02eaa6585b96 (CIFAR-10/healthy)
+  PT base : best=0.6824 ep=60 status=COMPLETE t=249.164s
+  MAS2    : best=0.6825 ep=60/60 r=5 worker=373.613s llm=80.232s
+[7/10] 007_Circle_healthy_58cdaca9bb34 (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=17.274s
+  MAS2    : best=0.88 ep=300/300 r=53 worker=19.152s llm=362.441s
+[8/10] 008_Blob_healthy_32383d6e7117 (Blob/healthy)
+  PT base : best=0.8466666666666667 ep=300 status=COMPLETE t=16.695s
+  MAS2    : best=0.8466666666666667 ep=300/300 r=31 worker=19.254s llm=340.654s
+[9/10] 009_MNIST_healthy_95475f679829 (MNIST/healthy)
+  PT base : best=0.9244 ep=70 status=COMPLETE t=373.45s
+  MAS2    : best=0.9243 ep=70/70 r=13 worker=372.711s llm=65.735s
+[10/10] 010_Blob_healthy_6ab11143819a (Blob/healthy)
+  PT base : best=0.8566666666666667 ep=300 status=COMPLETE t=24.199s
+  MAS2    : best=0.8566666666666667 ep=245/300 r=33 worker=27.473s llm=430.719s

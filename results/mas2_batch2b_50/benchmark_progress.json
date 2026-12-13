@@ -1,6 +1,6 @@
 {
   "mode": "both",
-  "count": 9,
+  "count": 10,
   "rows": [
     {
       "slug": "001_Circle_healthy_954956d6b131",
@@ -279,6 +279,37 @@
         "llm_seconds": 65.735,
         "wall_seconds": 438.73,
         "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/009_MNIST_healthy_95475f679829/mas/segments/main-after-0065/epoch-0070.pt"
+      }
+    },
+    {
+      "slug": "010_Blob_healthy_6ab11143819a",
+      "case_id": "Blob/normal/model_random_0dadd28b-8bdd-4d4e-83f7-6ab11143819a",
+      "dataset": "Blob",
+      "primary_issue": "healthy",
+      "origin_best_acc": null,
+      "autotrainer_test_acc": null,
+      "max_epochs": 300,
+      "baseline": {
+        "mode": "baseline",
+        "status": "COMPLETE",
+        "epochs_completed": 300,
+        "best_accuracy": 0.8566666666666667,
+        "final_accuracy": 0.83,
+        "best_val_loss": 0.696458075841268,
+        "seconds": 24.199,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/010_Blob_healthy_6ab11143819a/baseline/epoch-0049.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "INCONCLUSIVE",
+        "reason": "Control ended with status=EARLY_STOPPED.",
+        "epochs_completed": 245,
+        "rounds": 33,
+        "best_accuracy": 0.8566666666666667,
+        "worker_seconds": 27.473,
+        "llm_seconds": 430.719,
+        "wall_seconds": 458.914,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/010_Blob_healthy_6ab11143819a/mas/segments/main-after-0045/epoch-0049.pt"
       }
     }
   ]
