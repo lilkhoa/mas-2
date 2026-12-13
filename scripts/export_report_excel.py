@@ -52,6 +52,7 @@ def _load_all_100() -> list[dict[str, Any]]:
     v3 = _git_json("origin/mas2-results:results/mas2_50_qwen4b_v3/benchmark_progress.json")
     n50 = _git_json("origin/mas2-results:results/mas2_next50_qwen4b/benchmark_progress.json")
     f4 = _git_json("origin/mas2-results-final4:results/mas2_final4_qwen4b/benchmark_progress.json")
+    f3 = _git_json("origin/mas2-results-fix3:results/mas2_fix3_qwen4b/benchmark_progress.json")
 
     r1 = json.loads((ROOT / "results/rule_100_900s/part1_50/rule_progress.json").read_text(encoding="utf-8"))
     r2 = json.loads((ROOT / "results/rule_100_900s/part2_50/rule_progress.json").read_text(encoding="utf-8"))
@@ -63,9 +64,15 @@ def _load_all_100() -> list[dict[str, Any]]:
     order_ids = [c["case_id"] for c in (s50["cases"] + sn50["cases"])]
 
     mas_by_id: dict[str, dict[str, Any]] = {}
-    for src in (v2, v3, n50, f4):
+    for src in (v2, v3, n50, f4, f3):
         for r in src["rows"]:
-            mas_by_id[r["case_id"]] = r
+            cid = r["case_id"]
+            if cid in mas_by_id and "baseline" not in r and "baseline" in mas_by_id[cid]:
+                merged_row = dict(r)
+                merged_row["baseline"] = mas_by_id[cid]["baseline"]
+                mas_by_id[cid] = merged_row
+            else:
+                mas_by_id[cid] = r
 
     rule_by_id: dict[str, dict[str, Any]] = {}
     for src in (r1, r2):
@@ -203,8 +210,8 @@ def build_workbook(rows: list[dict[str, Any]]) -> Workbook:
         "Chỉ số đánh giá", "PyTorch gốc", "Rule-Based 900s (Final)", "Rule-Based 900s (Overall Best)", "MAS2 900s (Qwen3.5-4B)", "Nhận xét nhanh"
     ])
     summary_rows = [
-        ("Mean Accuracy — Toàn bộ 100 ca", pt_all, rf_all, ro_all, ms_all, "MAS2 cao nhất (vượt cả Rule Overall Best & +18.4pp vs Rule Final)", "0.00%"),
-        ("Mean Accuracy — 85 ca có lỗi (RQ1)", pt_f, rf_f, ro_f, ms_f, f"MAS2 vượt Rule Final +{(ms_f-rf_f)*100:.2f}pp; ngang AT offline ({at_f*100:.2f}%)", "0.00%"),
+        ("Mean Accuracy — Toàn bộ 100 ca", pt_all, rf_all, ro_all, ms_all, f"MAS2 cao nhất: vượt Rule Overall +{(ms_all-ro_all)*100:.2f}pp & Rule Final +{(ms_all-rf_all)*100:.2f}pp", "0.00%"),
+        ("Mean Accuracy — 85 ca có lỗi (RQ1)", pt_f, rf_f, ro_f, ms_f, f"MAS2 vượt cả Rule Overall (+{(ms_f-ro_f)*100:.2f}pp) lẫn AT offline (+{(ms_f-at_f)*100:.2f}pp, AT={at_f*100:.2f}%)", "0.00%"),
         ("Mean Accuracy — 15 ca Healthy (RQ2)", pt_h, rf_h, ro_h, ms_h, f"MAS2 +{(ms_h-pt_h)*100:.2f}pp so với PT gốc; Rule tụt dưới PT gốc", "0.00%"),
         ("Số ca lỗi kết thúc ở NaN / lỗi số học", 25, rule_nan, 0, mas_nan, "MAS2 phục hồi 100% ca NaN (0/85); Rule Final còn 16/85 NaN", "0"),
         ("Báo động giả trên 15 ca Healthy", 0, rule_false_h, rule_false_h, "0 bị hỏng", "Rule báo động giả 12/15 ca (80%) và làm hỏng 1 ca >2%", "@"),
@@ -439,7 +446,11 @@ def build_workbook(rows: list[dict[str, Any]]) -> Workbook:
     # SHEET 4: Highlights_and_Misses
     # =========================================================================
     ws4 = wb.create_sheet("Highlights_and_Misses")
-    ws4["A1"] = "TOP 15 TRƯỜNG HỢP MAS2 THẮNG ĐẬM NHẤT & 11 CA CÒN HẠN CHẾ (< AT - 4%)"
+    misses = sorted(
+        [x for x in faulty if x["at_acc"] is not None and (_v0(x["mas_acc"]) - x["at_acc"]) < -0.04],
+        key=lambda x: _v0(x["mas_acc"]) - x["at_acc"],
+    )
+    ws4["A1"] = f"TOP 15 TRƯỜNG HỢP MAS2 THẮNG ĐẬM NHẤT & {len(misses)} CA CÒN HẠN CHẾ (< AT - 4%)"
     ws4["A1"].font = TITLE_FONT
 
     ws4["A3"] = "A. TOP 15 TRƯỜNG HỢP MAS2 VƯỢT TRỘI NHẤT SO VỚI AUTOTRAINER"
@@ -473,13 +484,9 @@ def build_workbook(rows: list[dict[str, Any]]) -> Workbook:
             elif c_idx == 9 and isinstance(val, float):
                 cell.number_format = "+0.00%;-0.00%;0.00%"
 
-    ws4["A22"] = "B. 11 TRƯỜNG HỢP MAS2 CÒN THẤP HƠN AT > 4% (PHÂN TÍCH LỖI CHO ĐATN)"
+    ws4["A22"] = f"B. {len(misses)} TRƯỜNG HỢP MAS2 CÒN THẤP HƠN AT > 4% (PHÂN TÍCH LỖI CHO ĐATN)"
     ws4["A22"].font = SEC_FONT
     _style_header(ws4, 23, ["STT", "Case ID", "Dataset", "Issue", "PT Base", "AT Offline", "Rule 900s (Ov)", "MAS2 900s", "MAS2 - AT"])
-    misses = sorted(
-        [x for x in faulty if x["at_acc"] is not None and (_v0(x["mas_acc"]) - x["at_acc"]) < -0.04],
-        key=lambda x: _v0(x["mas_acc"]) - x["at_acc"],
-    )
     for i, item in enumerate(misses, 1):
         r = 23 + i
         vals = [
