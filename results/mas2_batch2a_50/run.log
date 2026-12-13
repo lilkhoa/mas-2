@@ -1,0 +1,4 @@
+Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_batch2_100/converted/suite_manifest.json
+[1/1] 001_Blob_healthy_84006478e285 (Blob/healthy)
+  PT base : best=0.65 ep=500 status=COMPLETE t=24.174s
+  MAS2    : best=0.86 ep=500/500 r=55 worker=33.577s llm=639.092s

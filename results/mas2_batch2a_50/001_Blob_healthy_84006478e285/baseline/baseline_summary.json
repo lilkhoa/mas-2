@@ -1,0 +1,10 @@
+{
+  "mode": "baseline",
+  "status": "COMPLETE",
+  "epochs_completed": 500,
+  "best_accuracy": 0.65,
+  "final_accuracy": 0.6233333333333333,
+  "best_val_loss": 0.9749353297551473,
+  "seconds": 24.174,
+  "best_checkpoint": "/kaggle/working/results/mas2_batch2a_50/001_Blob_healthy_84006478e285/baseline/epoch-0156.pt"
+}

@@ -1,0 +1,37 @@
+{
+  "mode": "both",
+  "count": 1,
+  "rows": [
+    {
+      "slug": "001_Blob_healthy_84006478e285",
+      "case_id": "Blob/normal/config_random_8fb9fd24-501c-4b9c-88b0-84006478e285",
+      "dataset": "Blob",
+      "primary_issue": "healthy",
+      "origin_best_acc": null,
+      "autotrainer_test_acc": null,
+      "max_epochs": 500,
+      "baseline": {
+        "mode": "baseline",
+        "status": "COMPLETE",
+        "epochs_completed": 500,
+        "best_accuracy": 0.65,
+        "final_accuracy": 0.6233333333333333,
+        "best_val_loss": 0.9749353297551473,
+        "seconds": 24.174,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2a_50/001_Blob_healthy_84006478e285/baseline/epoch-0156.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "COMPLETED",
+        "reason": "Configured max_epochs reached.",
+        "epochs_completed": 500,
+        "rounds": 55,
+        "best_accuracy": 0.86,
+        "worker_seconds": 33.577,
+        "llm_seconds": 639.092,
+        "wall_seconds": 674.375,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2a_50/001_Blob_healthy_84006478e285/mas/rounds/round-021/trial-3/epoch-0311.pt"
+      }
+    }
+  ]
+}
