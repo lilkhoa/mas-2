@@ -1,0 +1,12 @@
+{
+  "mode": "mas2",
+  "status": "EARLY_STOPPED",
+  "reason": "Early stopping criterion reached.",
+  "epochs_completed": 50,
+  "rounds": 5,
+  "best_accuracy": 0.7225,
+  "worker_seconds": 318.263,
+  "llm_seconds": 60.138,
+  "wall_seconds": 380.329,
+  "best_checkpoint": "/kaggle/working/results/mas2_batch2a_50/040_CIFAR-10_healthy_818a4e8cc287/mas/rounds/round-004/trial-1/epoch-0040.pt"
+}

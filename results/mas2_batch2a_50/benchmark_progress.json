@@ -1,6 +1,6 @@
 {
   "mode": "both",
-  "count": 39,
+  "count": 40,
   "rows": [
     {
       "slug": "001_Blob_healthy_84006478e285",
@@ -1209,6 +1209,37 @@
         "llm_seconds": 262.84,
         "wall_seconds": 289.153,
         "best_checkpoint": "/kaggle/working/results/mas2_batch2a_50/039_Circle_healthy_b29cc32ef707/mas/segments/main-after-0060/epoch-0065.pt"
+      }
+    },
+    {
+      "slug": "040_CIFAR-10_healthy_818a4e8cc287",
+      "case_id": "CIFAR-10/normal/model_random_a656667b-442f-4727-8f3c-818a4e8cc287",
+      "dataset": "CIFAR-10",
+      "primary_issue": "healthy",
+      "origin_best_acc": null,
+      "autotrainer_test_acc": null,
+      "max_epochs": 60,
+      "baseline": {
+        "mode": "baseline",
+        "status": "COMPLETE",
+        "epochs_completed": 60,
+        "best_accuracy": 0.6909,
+        "final_accuracy": 0.6611,
+        "best_val_loss": 0.9347039970397949,
+        "seconds": 253.825,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2a_50/040_CIFAR-10_healthy_818a4e8cc287/baseline/epoch-0017.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "EARLY_STOPPED",
+        "reason": "Early stopping criterion reached.",
+        "epochs_completed": 50,
+        "rounds": 5,
+        "best_accuracy": 0.7225,
+        "worker_seconds": 318.263,
+        "llm_seconds": 60.138,
+        "wall_seconds": 380.329,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2a_50/040_CIFAR-10_healthy_818a4e8cc287/mas/rounds/round-004/trial-1/epoch-0040.pt"
       }
     }
   ]
