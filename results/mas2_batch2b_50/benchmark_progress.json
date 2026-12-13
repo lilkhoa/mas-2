@@ -1,6 +1,6 @@
 {
   "mode": "both",
-  "count": 5,
+  "count": 6,
   "rows": [
     {
       "slug": "001_Circle_healthy_954956d6b131",
@@ -155,6 +155,37 @@
         "llm_seconds": 693.875,
         "wall_seconds": 719.45,
         "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/005_Circle_healthy_628709286018/mas/rounds/round-019/control/epoch-0140.pt"
+      }
+    },
+    {
+      "slug": "006_CIFAR-10_healthy_02eaa6585b96",
+      "case_id": "CIFAR-10/normal/double_random_3fc68974-a679-4712-9c0b-02eaa6585b96",
+      "dataset": "CIFAR-10",
+      "primary_issue": "healthy",
+      "origin_best_acc": null,
+      "autotrainer_test_acc": null,
+      "max_epochs": 60,
+      "baseline": {
+        "mode": "baseline",
+        "status": "COMPLETE",
+        "epochs_completed": 60,
+        "best_accuracy": 0.6824,
+        "final_accuracy": 0.6586,
+        "best_val_loss": 0.9674222620010376,
+        "seconds": 249.164,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/006_CIFAR-10_healthy_02eaa6585b96/baseline/epoch-0029.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "COMPLETED",
+        "reason": "Configured max_epochs reached.",
+        "epochs_completed": 60,
+        "rounds": 5,
+        "best_accuracy": 0.6825,
+        "worker_seconds": 373.613,
+        "llm_seconds": 80.232,
+        "wall_seconds": 455.637,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/006_CIFAR-10_healthy_02eaa6585b96/mas/segments/main-after-0040/epoch-0043.pt"
       }
     }
   ]
