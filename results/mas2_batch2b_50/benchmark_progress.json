@@ -1,0 +1,37 @@
+{
+  "mode": "both",
+  "count": 1,
+  "rows": [
+    {
+      "slug": "001_Circle_healthy_954956d6b131",
+      "case_id": "Circle/normal/model_random_6676f345-de5d-4d66-a16f-954956d6b131",
+      "dataset": "Circle",
+      "primary_issue": "healthy",
+      "origin_best_acc": null,
+      "autotrainer_test_acc": null,
+      "max_epochs": 300,
+      "baseline": {
+        "mode": "baseline",
+        "status": "COMPLETE",
+        "epochs_completed": 300,
+        "best_accuracy": 0.8766666666666667,
+        "final_accuracy": 0.86,
+        "best_val_loss": 0.3319834784666697,
+        "seconds": 17.447,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/001_Circle_healthy_954956d6b131/baseline/epoch-0127.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "COMPLETED",
+        "reason": "Configured max_epochs reached.",
+        "epochs_completed": 300,
+        "rounds": 55,
+        "best_accuracy": 0.8833333333333333,
+        "worker_seconds": 17.791,
+        "llm_seconds": 384.947,
+        "wall_seconds": 403.713,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/001_Circle_healthy_954956d6b131/mas/segments/main-after-0065/epoch-0066.pt"
+      }
+    }
+  ]
+}

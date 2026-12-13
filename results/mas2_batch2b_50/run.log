@@ -1,0 +1,4 @@
+Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_batch2_100/converted/suite_manifest.json
+[1/1] 001_Circle_healthy_954956d6b131 (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=17.447s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=55 worker=17.791s llm=384.947s
