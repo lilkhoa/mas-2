@@ -6,3 +6,10 @@ Converted 4/4 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_final_4/conv
   0%|          | 0.00/4.54k [00:00<?, ?B/s]100%|██████████| 4.54k/4.54k [00:00<00:00, 15.3MB/s]
   PT base : best=0.1135 ep=50 status=COMPLETE t=213.571s
   MAS2    : best=0.1135 ep=50/50 r=3 worker=341.687s llm=130.32s
+[push] Synced case idx=0 (1/2) -> mas2-results-final4
+[1/2] 001_MNIST_explode_8206fe3bcb5a (MNIST/explode)
+  PT base : best=0.1135 ep=50 status=COMPLETE t=213.571s
+  MAS2    : best=0.1135 ep=50/50 r=3 worker=341.687s llm=130.32s
+[2/2] 002_MNIST_explode_f38a9167c9c2 (MNIST/explode)
+  PT base : best=0.1135 ep=70 status=COMPLETE t=381.195s
+  MAS2    : best=0.99 ep=70/70 r=5 worker=620.989s llm=170.047s
