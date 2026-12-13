@@ -1,0 +1,39 @@
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.524}
+{"kind": "analysis", "round": 1, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [1, 5], "explanation": "Mô hình đang huấn luyện ổn định với xu hướng cải thiện rõ ràng: train_loss và val_loss giảm liên tục, val_accuracy tăng đều từ 0.699 lên 0.9098, không có dấu hiệu lỗi số học hay gradient bất thường."}, "latency_seconds": 4.42}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.26}
+{"kind": "analysis", "round": 2, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [6, 10], "explanation": "Mô hình đang học ổn định với val_accuracy tăng liên tục từ 0.9171 lên 0.9362 và val_loss giảm đều, không có dấu hiệu lỗi gradient hay quá trình huấn luyện bất thường."}, "latency_seconds": 4.105}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.519}
+{"kind": "analysis", "round": 3, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [11, 15], "explanation": "Mô hình đang học ổn định với val_accuracy tăng liên tục từ 0.9395 lên 0.9472 và val_loss giảm đều, không có dấu hiệu lỗi hay hội tụ bất thường."}, "latency_seconds": 4.043}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.902}
+{"kind": "analysis", "round": 4, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [16, 20], "explanation": "Mô hình đang cải thiện đều đặn với val_loss giảm liên tục và val_accuracy tăng dần về mức tốt nhất, không có dấu hiệu lỗi số học hay gradient bất thường."}, "latency_seconds": 3.677}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.68}
+{"kind": "analysis", "round": 5, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [21, 25], "explanation": "val_accuracy tăng đều từ 0.9574 lên 0.962 và val_loss giảm liên tục, gradient ổn định cho thấy mô hình đang học tốt."}, "latency_seconds": 3.817}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.468}
+{"kind": "analysis", "round": 6, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [26, 30], "explanation": "val_accuracy đang tăng đều từ 0.9633 lên 0.9669, val_loss giảm liên tục, gradient ổn định và không có lỗi số học, cho thấy mô hình đang học bình thường."}, "latency_seconds": 4.205}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.472}
+{"kind": "analysis", "round": 7, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [31, 35], "explanation": "Mô hình đang học ổn định với val_loss giảm liên tục và val_accuracy tăng đều từ 0.9669 lên 0.969, không có dấu hiệu lỗi gradient hay quá trình huấn luyện bất thường."}, "latency_seconds": 4.194}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.555}
+{"kind": "analysis", "round": 8, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [36, 40], "explanation": "val_accuracy đang tăng dần từ 0.9692 lên 0.9709 và val_loss giảm liên tục, gradient ổn định, không có dấu hiệu lỗi hay hội tụ bất thường."}, "latency_seconds": 4.042}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.675}
+{"kind": "analysis", "round": 9, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [41, 45], "explanation": "Mô hình đang học ổn định với val_accuracy duy trì ở mức cao 0.972 và cả train_loss lẫn val_loss đều giảm dần đều đặn qua các epoch, không có dấu hiệu lỗi hay hội tụ bất thường."}, "latency_seconds": 4.227}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.528}
+{"kind": "analysis", "round": 10, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [46, 50], "explanation": "Mô hình đang huấn luyện ổn định với val_accuracy duy trì ở mức rất cao (0.973-0.975) và val_loss giảm nhẹ đều đặn, không có dấu hiệu lỗi số học hay gradient bất thường."}, "latency_seconds": 4.41}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.512}
+{"kind": "analysis", "round": 11, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [51, 55], "explanation": "val_accuracy đang tăng dần và đạt mức tốt nhất 0.9762, cả train_loss và val_loss đều giảm đều đặn, không có dấu hiệu lỗi gradient hay overfitting."}, "latency_seconds": 4.024}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.662}
+{"kind": "analysis", "round": 12, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [56, 60], "explanation": "val_accuracy tăng đều từ 0.9767 lên 0.9782 và val_loss giảm liên tục, gradient ổn định, không có dấu hiệu lỗi hay hội tụ bất thường."}, "latency_seconds": 4.194}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.409}
+{"kind": "analysis", "round": 13, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [61, 65], "explanation": "Mô hình đang học ổn định với val_loss giảm liên tục và val_accuracy đạt mức cao nhất 0.9795, không có dấu hiệu lỗi số học hay gradient bất thường."}, "latency_seconds": 4.137}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.78}
+{"kind": "analysis", "round": 14, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [66, 70], "explanation": "Mô hình đang học ổn định với val_accuracy dao động nhẹ quanh mức tốt nhất 0.9803 và val_loss giảm dần, không có dấu hiệu lỗi gradient hay overfitting."}, "latency_seconds": 4.173}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.555}
+{"kind": "analysis", "round": 15, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [71, 75], "explanation": "val_accuracy duy trì ở mức rất cao (0.9806-0.981) và val_loss giảm nhẹ liên tục trong 5 epoch gần nhất, không có dấu hiệu lỗi gradient hay quá trình huấn luyện bất thường."}, "latency_seconds": 4.767}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.53}
+{"kind": "analysis", "round": 16, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [76, 80], "explanation": "val_accuracy đang tăng dần từ 0.9805 lên 0.9816 và val_loss giảm nhẹ, gradient ổn định với tỷ lệ đầu cuối hợp lý, không có dấu hiệu lỗi hay hội tụ bất thường."}, "latency_seconds": 4.718}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.591}
+{"kind": "analysis", "round": 17, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [81, 85], "explanation": "val_accuracy đã đạt mức rất cao (0.98+) và ổn định quanh mức tốt nhất 0.9822 trong 5 epoch gần nhất, không có dấu hiệu overfitting hay gradient bất thường."}, "latency_seconds": 4.67}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.414}
+{"kind": "analysis", "round": 18, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [86, 90], "explanation": "val_accuracy đã đạt mức tốt nhất 0.9825 và duy trì ổn định quanh mức cao này trong 5 epoch gần nhất, không có dấu hiệu lỗi gradient hay overfitting."}, "latency_seconds": 4.493}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.629}
+{"kind": "analysis", "round": 19, "metadata": {"outcome": "abstained", "detection": {"status": "ABSTAIN", "evidence_epochs": [91, 95], "explanation": "Mô hình đang huấn luyện ổn định với val_accuracy duy trì ở mức rất cao (~0.982) và các chỉ số gradient bình thường, không có dấu hiệu lỗi hay hội tụ bất thường."}, "latency_seconds": 4.588}}
+{"kind": "segment", "status": "COMPLETE", "epochs": 5, "seconds": 20.491}
