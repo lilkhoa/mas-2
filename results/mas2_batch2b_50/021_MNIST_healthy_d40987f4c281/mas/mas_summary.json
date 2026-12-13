@@ -1,0 +1,12 @@
+{
+  "mode": "mas2",
+  "status": "BUDGET_EXHAUSTED",
+  "reason": "Insufficient worker budget for another epoch.",
+  "epochs_completed": 97,
+  "rounds": 21,
+  "best_accuracy": 0.9879,
+  "worker_seconds": 888.772,
+  "llm_seconds": 136.356,
+  "wall_seconds": 1025.535,
+  "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/021_MNIST_healthy_d40987f4c281/mas/segments/main-after-0095/epoch-0096.pt"
+}
