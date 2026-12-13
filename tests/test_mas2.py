@@ -288,3 +288,40 @@ def test_evaluator_promotes_fast_converged_reinitialized_branch():
     assert verdict.selected_branch == "trial-1"
 
 
+def test_rule_baseline_recovers_numerical_error_and_respects_budget(tmp_path: Path):
+    from mas2.rule_baseline import run_rule_baseline
+    from mas2.schemas import CheckpointRef, SegmentResult
+
+    spec = TaskConfig(
+        dataset="synthetic",
+        train_samples=32,
+        val_samples=16,
+        device="cpu",
+        observation_interval=2,
+        training=TrainingConfig(optimizer="sgd", learning_rate=0.01, batch_size=8),
+        policy=PolicyConfig(max_epochs=6, budget_seconds=60.0),
+    )
+
+    calls = {"n": 0}
+
+    def fake_worker(s, start, epochs, branch_id, out_dir, budget_seconds, training_config=None):
+        calls["n"] += 1
+        cfg = training_config or s.training
+        # Fail with NUMERICAL_ERROR until grad_clip_norm is enabled (1st priority solution for explode)
+        if cfg.grad_clip_norm is None:
+            return SegmentResult(status="NUMERICAL_ERROR", events=[], seconds=1.0, training_config=cfg)
+        start_ep = start.epoch if start else 0
+        evs = [_m(start_ep + k, 0.75 + 0.02 * (start_ep + k), 0.50 - 0.05 * (start_ep + k), branch_id) for k in range(1, epochs + 1)]
+        ckpt = CheckpointRef(path=str(out_dir / "fake.pt"), epoch=start_ep + epochs, config_hash="h", dataset_version="v")
+        return SegmentResult(status="COMPLETE", events=evs, checkpoint=ckpt, training_config=cfg, seconds=1.0)
+
+    res = run_rule_baseline(spec, tmp_path / "rule_run", worker_fn=fake_worker)
+    assert res["status"] == "COMPLETED"
+    assert res["interventions"] == 1
+    assert res["applied_patches"][0]["symptom"] == "explode"
+    assert res["applied_patches"][0]["patch"] == {"grad_clip_norm": 1.0}
+    assert res["best_accuracy"] >= 0.80
+    assert res["worker_seconds"] <= spec.policy.budget_seconds
+
+
+
