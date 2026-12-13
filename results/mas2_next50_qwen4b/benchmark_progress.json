@@ -1,6 +1,6 @@
 {
   "mode": "both",
-  "count": 46,
+  "count": 47,
   "rows": [
     {
       "slug": "001_Blob_explode_ed1b3a7c887d",
@@ -1426,6 +1426,37 @@
         "llm_seconds": 173.887,
         "wall_seconds": 1066.485,
         "best_checkpoint": "/kaggle/working/results/mas2_next50_qwen4b/046_MNIST_not_converge_24ec1fafbee1/mas/segments/main-after-0076/epoch-0077.pt"
+      }
+    },
+    {
+      "slug": "047_MNIST_not_converge_04fc9170a7b8",
+      "case_id": "MNIST/repaired/double_random_8b7c6a29-e88c-4793-9310-04fc9170a7b8",
+      "dataset": "MNIST",
+      "primary_issue": "not_converge",
+      "origin_best_acc": 0.09799999743700027,
+      "autotrainer_test_acc": 0.9882000088691711,
+      "max_epochs": 100,
+      "baseline": {
+        "mode": "baseline",
+        "status": "NUMERICAL_ERROR",
+        "epochs_completed": 0,
+        "best_accuracy": null,
+        "final_accuracy": null,
+        "best_val_loss": null,
+        "seconds": 0.971,
+        "best_checkpoint": null
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "BUDGET_EXHAUSTED",
+        "reason": "Insufficient worker budget for another epoch.",
+        "epochs_completed": 86,
+        "rounds": 12,
+        "best_accuracy": 0.988,
+        "worker_seconds": 888.166,
+        "llm_seconds": 202.163,
+        "wall_seconds": 1090.71,
+        "best_checkpoint": "/kaggle/working/results/mas2_next50_qwen4b/047_MNIST_not_converge_04fc9170a7b8/mas/segments/main-after-0060/epoch-0062.pt"
       }
     }
   ]
