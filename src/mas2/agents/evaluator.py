@@ -96,7 +96,11 @@ def evaluate_round(
             g > 0 and (g >= threshold or isclose(g, threshold, rel_tol=0.0, abs_tol=1e-12))
             for g in gains
         )
-        loss_not_diverging = len(epochs) < 2 or tmap[epochs[-1]].val_loss <= tmap[epochs[-2]].val_loss + 0.02
+        loss_not_diverging = (
+            len(epochs) < 2
+            or tmap[epochs[-1]].val_loss <= tmap[epochs[-2]].val_loss + 0.02
+            or tmap[epochs[-1]].val_loss < base[epochs[-1]].val_loss
+        )
         if acc_win and intrinsic and loss_not_diverging:
             fast_eligible[tid] = gains
             continue

@@ -274,8 +274,8 @@ def test_evaluator_promotes_fast_converged_reinitialized_branch():
     ctrl = [EpochMetric(epoch=ep, branch_id="control", val_loss=2.45, val_accuracy=0.11) for ep in range(6, 16)]
     trial = [
         EpochMetric(epoch=6, branch_id="trial-1", val_loss=0.35, val_accuracy=0.89),
-        EpochMetric(epoch=14, branch_id="trial-1", val_loss=0.080, val_accuracy=0.974),
-        EpochMetric(epoch=15, branch_id="trial-1", val_loss=0.082, val_accuracy=0.971),
+        EpochMetric(epoch=14, branch_id="trial-1", val_loss=0.050, val_accuracy=0.989),
+        EpochMetric(epoch=15, branch_id="trial-1", val_loss=0.085, val_accuracy=0.974),
     ]
     cand = CompiledCandidate(
         trial_id="trial-1", proposal_id="p1", hypothesis_id="h1", hypothesis_rank=1,
