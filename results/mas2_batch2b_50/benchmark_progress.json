@@ -1,6 +1,6 @@
 {
   "mode": "both",
-  "count": 26,
+  "count": 27,
   "rows": [
     {
       "slug": "001_Circle_healthy_954956d6b131",
@@ -806,6 +806,37 @@
         "llm_seconds": 375.673,
         "wall_seconds": 393.993,
         "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/026_Blob_healthy_b1b6c8370126/mas/segments/main-after-0295/epoch-0299.pt"
+      }
+    },
+    {
+      "slug": "027_MNIST_healthy_1a20f846a7ae",
+      "case_id": "MNIST/normal/double_random_adf5e758-b5bd-459d-92ab-1a20f846a7ae",
+      "dataset": "MNIST",
+      "primary_issue": "healthy",
+      "origin_best_acc": null,
+      "autotrainer_test_acc": null,
+      "max_epochs": 100,
+      "baseline": {
+        "mode": "baseline",
+        "status": "COMPLETE",
+        "epochs_completed": 100,
+        "best_accuracy": 0.9839,
+        "final_accuracy": 0.9839,
+        "best_val_loss": 0.05304072266030126,
+        "seconds": 528.665,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/027_MNIST_healthy_1a20f846a7ae/baseline/epoch-0100.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "COMPLETED",
+        "reason": "Configured max_epochs reached.",
+        "epochs_completed": 100,
+        "rounds": 19,
+        "best_accuracy": 0.9837,
+        "worker_seconds": 558.792,
+        "llm_seconds": 100.439,
+        "wall_seconds": 659.598,
+        "best_checkpoint": "/kaggle/working/results/mas2_batch2b_50/027_MNIST_healthy_1a20f846a7ae/mas/segments/main-after-0095/epoch-0100.pt"
       }
     }
   ]

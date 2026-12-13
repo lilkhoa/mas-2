@@ -1082,3 +1082,85 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_batch2_100
 [26/26] 026_Blob_healthy_b1b6c8370126 (Blob/healthy)
   PT base : best=0.84 ep=300 status=COMPLETE t=16.457s
   MAS2    : best=0.84 ep=300/300 r=54 worker=17.336s llm=375.673s
+[push] Synced case idx=25 (26/50) -> mas2-results-batch2b
+[1/27] 001_Circle_healthy_954956d6b131 (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=17.447s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=55 worker=17.791s llm=384.947s
+[2/27] 002_CIFAR-10_healthy_7bfbec39be2a (CIFAR-10/healthy)
+  PT base : best=0.683 ep=60 status=COMPLETE t=475.947s
+  MAS2    : best=0.6869 ep=60/60 r=5 worker=859.362s llm=89.775s
+[3/27] 003_Circle_healthy_58154c944d5e (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=26.183s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=48 worker=39.643s llm=450.663s
+[4/27] 004_CIFAR-10_healthy_3dfd3979988b (CIFAR-10/healthy)
+  PT base : best=0.6732 ep=60 status=COMPLETE t=415.726s
+  MAS2    : best=0.682 ep=60/60 r=6 worker=693.021s llm=95.028s
+[5/27] 005_Circle_healthy_628709286018 (Circle/healthy)
+  PT base : best=0.88 ep=500 status=COMPLETE t=27.296s
+  MAS2    : best=0.8866666666666667 ep=500/500 r=65 worker=23.804s llm=693.875s
+[6/27] 006_CIFAR-10_healthy_02eaa6585b96 (CIFAR-10/healthy)
+  PT base : best=0.6824 ep=60 status=COMPLETE t=249.164s
+  MAS2    : best=0.6825 ep=60/60 r=5 worker=373.613s llm=80.232s
+[7/27] 007_Circle_healthy_58cdaca9bb34 (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=17.274s
+  MAS2    : best=0.88 ep=300/300 r=53 worker=19.152s llm=362.441s
+[8/27] 008_Blob_healthy_32383d6e7117 (Blob/healthy)
+  PT base : best=0.8466666666666667 ep=300 status=COMPLETE t=16.695s
+  MAS2    : best=0.8466666666666667 ep=300/300 r=31 worker=19.254s llm=340.654s
+[9/27] 009_MNIST_healthy_95475f679829 (MNIST/healthy)
+  PT base : best=0.9244 ep=70 status=COMPLETE t=373.45s
+  MAS2    : best=0.9243 ep=70/70 r=13 worker=372.711s llm=65.735s
+[10/27] 010_Blob_healthy_6ab11143819a (Blob/healthy)
+  PT base : best=0.8566666666666667 ep=300 status=COMPLETE t=24.199s
+  MAS2    : best=0.8566666666666667 ep=245/300 r=33 worker=27.473s llm=430.719s
+[11/27] 011_MNIST_healthy_103d4ab9a1c3 (MNIST/healthy)
+  PT base : best=0.9913 ep=70 status=COMPLETE t=313.848s
+  MAS2    : best=0.9911 ep=70/70 r=13 worker=314.962s llm=75.604s
+[12/27] 012_Blob_healthy_5e813ee6a4dc (Blob/healthy)
+  PT base : best=0.8433333333333334 ep=200 status=COMPLETE t=12.02s
+  MAS2    : best=0.85 ep=200/200 r=33 worker=13.517s llm=294.943s
+[13/27] 013_MNIST_healthy_7085e1435abe (MNIST/healthy)
+  PT base : best=0.9916 ep=70 status=COMPLETE t=460.35s
+  MAS2    : best=0.9909 ep=70/70 r=13 worker=488.213s llm=67.842s
+[14/27] 014_Blob_healthy_2027eb8af659 (Blob/healthy)
+  PT base : best=0.8233333333333334 ep=500 status=COMPLETE t=24.547s
+  MAS2    : best=0.8233333333333334 ep=500/500 r=60 worker=28.763s llm=588.766s
+[15/27] 015_MNIST_healthy_c36cacde25a1 (MNIST/healthy)
+  PT base : best=0.9911 ep=70 status=COMPLETE t=451.463s
+  MAS2    : best=0.991 ep=70/70 r=11 worker=508.681s llm=83.773s
+[16/27] 016_Blob_healthy_5101b03e11bb (Blob/healthy)
+  PT base : best=0.86 ep=400 status=COMPLETE t=21.17s
+  MAS2    : best=0.8533333333333334 ep=400/400 r=20 worker=26.18s llm=462.072s
+[17/27] 017_MNIST_healthy_7cc9e5780a76 (MNIST/healthy)
+  PT base : best=0.9915 ep=70 status=COMPLETE t=301.429s
+  MAS2    : best=0.991 ep=70/70 r=13 worker=308.896s llm=74.702s
+[18/27] 018_Blob_healthy_b33ca2111281 (Blob/healthy)
+  PT base : best=0.86 ep=400 status=COMPLETE t=40.513s
+  MAS2    : best=0.86 ep=400/400 r=30 worker=54.372s llm=429.448s
+[19/27] 019_MNIST_healthy_db3f2f379f83 (MNIST/healthy)
+  PT base : best=0.9903 ep=90 status=COMPLETE t=464.004s
+  MAS2    : best=0.9904 ep=90/90 r=17 worker=461.391s llm=92.852s
+[20/27] 020_Blob_healthy_5cbb4debf03a (Blob/healthy)
+  PT base : best=0.8466666666666667 ep=300 status=COMPLETE t=24.107s
+  MAS2    : best=0.8566666666666667 ep=300/300 r=40 worker=44.446s llm=490.729s
+[21/27] 021_MNIST_healthy_d40987f4c281 (MNIST/healthy)
+  PT base : best=0.9883 ep=100 status=COMPLETE t=860.741s
+  MAS2    : best=0.9879 ep=97/100 r=21 worker=888.772s llm=136.356s
+[22/27] 022_Blob_healthy_5870060bb11e (Blob/healthy)
+  PT base : best=0.8466666666666667 ep=300 status=COMPLETE t=16.725s
+  MAS2    : best=0.8466666666666667 ep=300/300 r=40 worker=18.479s llm=374.0s
+[23/27] 023_MNIST_healthy_ccbb4af805b2 (MNIST/healthy)
+  PT base : best=0.9836 ep=100 status=COMPLETE t=432.685s
+  MAS2    : best=0.9835 ep=100/100 r=19 worker=446.171s llm=100.637s
+[24/27] 024_Blob_healthy_4bf1528296da (Blob/healthy)
+  PT base : best=0.8466666666666667 ep=300 status=COMPLETE t=16.799s
+  MAS2    : best=0.8466666666666667 ep=300/300 r=54 worker=17.832s llm=382.322s
+[25/27] 025_MNIST_healthy_80067ee08f38 (MNIST/healthy)
+  PT base : best=0.9895 ep=90 status=COMPLETE t=562.828s
+  MAS2    : best=0.9894 ep=90/90 r=11 worker=751.365s llm=158.202s
+[26/27] 026_Blob_healthy_b1b6c8370126 (Blob/healthy)
+  PT base : best=0.84 ep=300 status=COMPLETE t=16.457s
+  MAS2    : best=0.84 ep=300/300 r=54 worker=17.336s llm=375.673s
+[27/27] 027_MNIST_healthy_1a20f846a7ae (MNIST/healthy)
+  PT base : best=0.9839 ep=100 status=COMPLETE t=528.665s
+  MAS2    : best=0.9837 ep=100/100 r=19 worker=558.792s llm=100.439s
