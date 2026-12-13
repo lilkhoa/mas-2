@@ -1,0 +1,37 @@
+{
+  "mode": "both",
+  "count": 1,
+  "rows": [
+    {
+      "slug": "001_MNIST_explode_8206fe3bcb5a",
+      "case_id": "MNIST/repaired/config_random_a9eccb22-fcff-4374-b032-8206fe3bcb5a",
+      "dataset": "MNIST",
+      "primary_issue": "explode",
+      "origin_best_acc": 0.11349999904632568,
+      "autotrainer_test_acc": 0.9732999801635742,
+      "max_epochs": 50,
+      "baseline": {
+        "mode": "baseline",
+        "status": "COMPLETE",
+        "epochs_completed": 50,
+        "best_accuracy": 0.1135,
+        "final_accuracy": 0.101,
+        "best_val_loss": 2.415630859375,
+        "seconds": 213.571,
+        "best_checkpoint": "/kaggle/working/results/mas2_final4_qwen4b/001_MNIST_explode_8206fe3bcb5a/baseline/epoch-0005.pt"
+      },
+      "mas": {
+        "mode": "mas2",
+        "status": "COMPLETED",
+        "reason": "Configured max_epochs reached.",
+        "epochs_completed": 50,
+        "rounds": 3,
+        "best_accuracy": 0.1135,
+        "worker_seconds": 341.687,
+        "llm_seconds": 130.32,
+        "wall_seconds": 472.213,
+        "best_checkpoint": "/kaggle/working/results/mas2_final4_qwen4b/001_MNIST_explode_8206fe3bcb5a/mas/segments/main-after-0000/epoch-0005.pt"
+      }
+    }
+  ]
+}
