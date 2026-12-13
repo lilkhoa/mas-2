@@ -91,17 +91,15 @@ def evaluate_round(
         paired_gains[tid] = [round(g, 4) for g in gains]
         intrinsic = _has_intrinsic_progress(raw_evs, reinitialized=reinit)
 
-        # Tier 1: Fast-Path PROMOTE (sustained accuracy win + intrinsic progress, no loss explosion)
+        # Tier 1: Fast-Path PROMOTE (sustained accuracy win + real loss progress)
+        # Real progress = internal loss drop OR >=20% relative val_loss reduction below control,
+        # which blocks flat-line random-init traps without rejecting fast-converged winners.
         acc_win = all(
             g > 0 and (g >= threshold or isclose(g, threshold, rel_tol=0.0, abs_tol=1e-12))
             for g in gains
         )
-        loss_not_diverging = (
-            len(epochs) < 2
-            or tmap[epochs[-1]].val_loss <= tmap[epochs[-2]].val_loss + 0.02
-            or tmap[epochs[-1]].val_loss < base[epochs[-1]].val_loss
-        )
-        if acc_win and intrinsic and loss_not_diverging:
+        clear_loss_advantage = endpoint.val_loss < base[comparison_epoch].val_loss * 0.8
+        if acc_win and (intrinsic or clear_loss_advantage):
             fast_eligible[tid] = gains
             continue
 

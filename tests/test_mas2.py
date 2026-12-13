@@ -269,13 +269,14 @@ def test_diagnosis_output_fills_missing_rank():
 
 
 def test_evaluator_promotes_fast_converged_reinitialized_branch():
-    """Case 033 regression: a reinitialized branch that jumped +86% acc and already converged must be PROMOTED."""
+    """Cases 033 & 006 regression: branch recovering immediately in ep 1 with huge loss advantage must PROMOTE."""
     spec = TaskConfig(dataset="synthetic", train_samples=1000, val_samples=1000)
-    ctrl = [EpochMetric(epoch=ep, branch_id="control", val_loss=2.45, val_accuracy=0.11) for ep in range(6, 16)]
+    ctrl = [EpochMetric(epoch=ep, branch_id="control", val_loss=3.06, val_accuracy=0.10) for ep in range(21, 31)]
+    # Exact 033 R2 pattern: ep 21 already 0.138 (96%), ep 30 also 0.138 (96%) -> losses[-1] == losses[0]
     trial = [
-        EpochMetric(epoch=6, branch_id="trial-1", val_loss=0.35, val_accuracy=0.89),
-        EpochMetric(epoch=14, branch_id="trial-1", val_loss=0.050, val_accuracy=0.989),
-        EpochMetric(epoch=15, branch_id="trial-1", val_loss=0.085, val_accuracy=0.974),
+        EpochMetric(epoch=21, branch_id="trial-1", val_loss=0.138, val_accuracy=0.96),
+        EpochMetric(epoch=29, branch_id="trial-1", val_loss=0.092, val_accuracy=0.98),
+        EpochMetric(epoch=30, branch_id="trial-1", val_loss=0.138, val_accuracy=0.96),
     ]
     cand = CompiledCandidate(
         trial_id="trial-1", proposal_id="p1", hypothesis_id="h1", hypothesis_rank=1,
@@ -283,7 +284,7 @@ def test_evaluator_promotes_fast_converged_reinitialized_branch():
         training_config=TrainingConfig(learning_rate=0.01, weight_init="kaiming"),
         diff={"learning_rate": {"before": 1.0, "after": 0.01}, "weight_init": {"before": "keep", "after": "kaiming"}},
     )
-    verdict, _ = evaluate_round(spec, ctrl, "COMPLETE", {"trial-1": (trial, True)}, {"trial-1": cand}, 15, {"h1": "dying ReLU"})
+    verdict, _ = evaluate_round(spec, ctrl, "COMPLETE", {"trial-1": (trial, True)}, {"trial-1": cand}, 30, {"h1": "dying ReLU"})
     assert verdict.decision == "PROMOTE"
     assert verdict.selected_branch == "trial-1"
 
