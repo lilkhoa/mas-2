@@ -52,3 +52,22 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_batch2_100
 [5/5] 005_Blob_healthy_e1577331bc72 (Blob/healthy)
   PT base : best=0.84 ep=200 status=COMPLETE t=21.593s
   MAS2    : best=0.84 ep=200/200 r=20 worker=24.776s llm=187.702s
+[push] Synced case idx=4 (5/50) -> mas2-results-batch2a
+[1/6] 001_Blob_healthy_84006478e285 (Blob/healthy)
+  PT base : best=0.65 ep=500 status=COMPLETE t=24.174s
+  MAS2    : best=0.86 ep=500/500 r=55 worker=33.577s llm=639.092s
+[2/6] 002_MNIST_healthy_e8c89826d72a (MNIST/healthy)
+  PT base : best=0.9903 ep=70 status=COMPLETE t=302.198s
+  MAS2    : best=0.9904 ep=70/70 r=11 worker=361.074s llm=63.493s
+[3/6] 003_Blob_healthy_491cc3dc87b4 (Blob/healthy)
+  PT base : best=0.83 ep=400 status=COMPLETE t=41.201s
+  MAS2    : best=0.86 ep=400/400 r=23 worker=61.875s llm=451.275s
+[4/6] 004_MNIST_healthy_70e31122b43c (MNIST/healthy)
+  PT base : best=0.9888 ep=100 status=COMPLETE t=636.476s
+  MAS2    : best=0.9885 ep=100/100 r=14 worker=855.495s llm=118.574s
+[5/6] 005_Blob_healthy_e1577331bc72 (Blob/healthy)
+  PT base : best=0.84 ep=200 status=COMPLETE t=21.593s
+  MAS2    : best=0.84 ep=200/200 r=20 worker=24.776s llm=187.702s
+[6/6] 006_MNIST_healthy_24562659475c (MNIST/healthy)
+  PT base : best=0.9914 ep=70 status=COMPLETE t=291.431s
+  MAS2    : best=0.991 ep=70/70 r=13 worker=304.31s llm=54.7s
