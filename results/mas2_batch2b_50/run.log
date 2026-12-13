@@ -33,3 +33,19 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_batch2_100
 [4/4] 004_CIFAR-10_healthy_3dfd3979988b (CIFAR-10/healthy)
   PT base : best=0.6732 ep=60 status=COMPLETE t=415.726s
   MAS2    : best=0.682 ep=60/60 r=6 worker=693.021s llm=95.028s
+[push] Synced case idx=3 (4/50) -> mas2-results-batch2b
+[1/5] 001_Circle_healthy_954956d6b131 (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=17.447s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=55 worker=17.791s llm=384.947s
+[2/5] 002_CIFAR-10_healthy_7bfbec39be2a (CIFAR-10/healthy)
+  PT base : best=0.683 ep=60 status=COMPLETE t=475.947s
+  MAS2    : best=0.6869 ep=60/60 r=5 worker=859.362s llm=89.775s
+[3/5] 003_Circle_healthy_58154c944d5e (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=26.183s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=48 worker=39.643s llm=450.663s
+[4/5] 004_CIFAR-10_healthy_3dfd3979988b (CIFAR-10/healthy)
+  PT base : best=0.6732 ep=60 status=COMPLETE t=415.726s
+  MAS2    : best=0.682 ep=60/60 r=6 worker=693.021s llm=95.028s
+[5/5] 005_Circle_healthy_628709286018 (Circle/healthy)
+  PT base : best=0.88 ep=500 status=COMPLETE t=27.296s
+  MAS2    : best=0.8866666666666667 ep=500/500 r=65 worker=23.804s llm=693.875s
