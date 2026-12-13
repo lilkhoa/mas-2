@@ -115,3 +115,35 @@ Converted 50/50 cases -> /kaggle/working/mas-2/benchmarks/autotrainer_batch2_100
 [8/8] 008_Blob_healthy_32383d6e7117 (Blob/healthy)
   PT base : best=0.8466666666666667 ep=300 status=COMPLETE t=16.695s
   MAS2    : best=0.8466666666666667 ep=300/300 r=31 worker=19.254s llm=340.654s
+[push] Synced case idx=7 (8/50) -> mas2-results-batch2b
+[1/9] 001_Circle_healthy_954956d6b131 (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=17.447s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=55 worker=17.791s llm=384.947s
+[2/9] 002_CIFAR-10_healthy_7bfbec39be2a (CIFAR-10/healthy)
+  PT base : best=0.683 ep=60 status=COMPLETE t=475.947s
+  MAS2    : best=0.6869 ep=60/60 r=5 worker=859.362s llm=89.775s
+[3/9] 003_Circle_healthy_58154c944d5e (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=26.183s
+  MAS2    : best=0.8833333333333333 ep=300/300 r=48 worker=39.643s llm=450.663s
+[4/9] 004_CIFAR-10_healthy_3dfd3979988b (CIFAR-10/healthy)
+  PT base : best=0.6732 ep=60 status=COMPLETE t=415.726s
+  MAS2    : best=0.682 ep=60/60 r=6 worker=693.021s llm=95.028s
+[5/9] 005_Circle_healthy_628709286018 (Circle/healthy)
+  PT base : best=0.88 ep=500 status=COMPLETE t=27.296s
+  MAS2    : best=0.8866666666666667 ep=500/500 r=65 worker=23.804s llm=693.875s
+[6/9] 006_CIFAR-10_healthy_02eaa6585b96 (CIFAR-10/healthy)
+  PT base : best=0.6824 ep=60 status=COMPLETE t=249.164s
+  MAS2    : best=0.6825 ep=60/60 r=5 worker=373.613s llm=80.232s
+[7/9] 007_Circle_healthy_58cdaca9bb34 (Circle/healthy)
+  PT base : best=0.8766666666666667 ep=300 status=COMPLETE t=17.274s
+  MAS2    : best=0.88 ep=300/300 r=53 worker=19.152s llm=362.441s
+[8/9] 008_Blob_healthy_32383d6e7117 (Blob/healthy)
+  PT base : best=0.8466666666666667 ep=300 status=COMPLETE t=16.695s
+  MAS2    : best=0.8466666666666667 ep=300/300 r=31 worker=19.254s llm=340.654s
+[9/9] 009_MNIST_healthy_95475f679829 (MNIST/healthy)
+  0%|          | 0.00/9.91M [00:00<?, ?B/s]  1%|          | 98.3k/9.91M [00:00<00:12, 811kB/s]  4%|▍         | 393k/9.91M [00:00<00:05, 1.75MB/s] 16%|█▌        | 1.61M/9.91M [00:00<00:01, 5.48MB/s] 66%|██████▌   | 6.55M/9.91M [00:00<00:00, 19.3MB/s]100%|██████████| 9.91M/9.91M [00:00<00:00, 18.0MB/s]
+  0%|          | 0.00/28.9k [00:00<?, ?B/s]100%|██████████| 28.9k/28.9k [00:00<00:00, 475kB/s]
+  0%|          | 0.00/1.65M [00:00<?, ?B/s]  6%|▌         | 98.3k/1.65M [00:00<00:01, 808kB/s] 24%|██▍       | 393k/1.65M [00:00<00:00, 1.76MB/s] 83%|████████▎ | 1.38M/1.65M [00:00<00:00, 4.63MB/s]100%|██████████| 1.65M/1.65M [00:00<00:00, 4.49MB/s]
+  0%|          | 0.00/4.54k [00:00<?, ?B/s]100%|██████████| 4.54k/4.54k [00:00<00:00, 12.9MB/s]
+  PT base : best=0.9244 ep=70 status=COMPLETE t=373.45s
+  MAS2    : best=0.9243 ep=70/70 r=13 worker=372.711s llm=65.735s
